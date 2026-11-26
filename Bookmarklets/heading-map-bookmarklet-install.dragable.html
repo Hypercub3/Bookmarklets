@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heading Map Bookmarklet — Installation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <span class="badge">Browser Bookmarklet · Desktop &amp; iPad</span>
+      <h1>Heading Map</h1>
+      <p class="lead">
+        A lightweight, pinned table of contents for any webpage. Scans visible
+        <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> elements into a collapsible,
+        clickable hierarchy that stays in view as you scroll.
+      </p>
+
+      <div class="install-box">
+        <a class="bookmarklet-btn" id="bm-link" href="javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener(&#x27;pointermove&#x27;,om);window.addEventListener(&#x27;pointerup&#x27;,ou);window.addEventListener(&#x27;pointercancel&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;pointermove&#x27;,om);window.removeEventListener(&#x27;pointerup&#x27;,ou);window.removeEventListener(&#x27;pointercancel&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();">
+          <span>&#9776;</span>
+          <span>Heading Map</span>
+        </a>
+        <button type="button" class="copy-btn" id="copy-btn">Copy Bookmarklet Code</button>
+        <p class="drag-hint">
+          <strong>Install (PC/Mac):</strong> Drag the <strong>Heading Map</strong> button above directly onto your browser's bookmarks bar.
+          <br>
+          <strong>Install (iPad):</strong> Tap <strong>Copy Bookmarklet Code</strong>, bookmark any page, then edit that bookmark and replace its URL with the copied code.
+          <br>
+          <strong>Test it now:</strong> Tap or click the button to launch the heading map on this page.
+        </p>
+      </div>
+    </div>
+
+    <section>
+      <h2>How to Install</h2>
+      <h3>Option 1: Drag and Drop (Desktop)</h3>
+      <ol>
+        <li>Make sure your bookmarks bar is visible (<code>Ctrl+Shift+B</code> on Windows/Linux or <code>Cmd+Shift+B</code> on macOS).</li>
+        <li>Click and drag the dark <strong>Heading Map</strong> button above onto your bookmarks bar.</li>
+        <li>Open any article or documentation page and click the bookmark to toggle the map.</li>
+      </ol>
+
+      <h3>Option 2: Manual Setup (iPad &amp; Mobile)</h3>
+      <ol>
+        <li>Tap <strong>Copy Bookmarklet Code</strong> above.</li>
+        <li>In Safari, bookmark any page (Share &rarr; <strong>Add Bookmark</strong>) and save it to your <strong>Favorites</strong>.</li>
+        <li>Open the Bookmarks sidebar, tap <strong>Edit</strong>, select the bookmark, rename it to <code>Heading Map</code>, and replace the URL with the copied code.</li>
+      </ol>
+
+      <details>
+        <summary>View raw bookmarklet code</summary>
+        <pre id="raw-code">javascript:(()=&gt;{const I='__hm_root__',E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,' '),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement('div');h.id=I;h.style.cssText='position:fixed;top:16px;right:16px;z-index:2147483647;';const sh=h.attachShadow({mode:'open'}),st=document.createElement('style');st.textContent='*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}';const p=document.createElement('div');p.className='p';const hd=document.createElement('div');hd.className='hd';hd.innerHTML='&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class="hb"&gt;&lt;button class="mb" title="Collapse/Expand"&gt;−&lt;/button&gt;&lt;button class="cb" title="Close"&gt;×&lt;/button&gt;&lt;/div&gt;';const b=document.createElement('div');b.className='b';const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove('a');A=n;if(A){A.classList.add('a');A.scrollIntoView({block:'nearest'});}};const bl=ns=&gt;{const u=document.createElement('ul');for(const n of ns){const li=document.createElement('li'),r=document.createElement('div');r.className='r';if(n.c.length){const g=document.createElement('button');g.className='tg';g.textContent='▾';g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle('x')?'▸':'▾';};r.appendChild(g);}else{const d=document.createElement('span');d.className='dt';d.textContent='•';r.appendChild(d);}const lb=document.createElement('span');lb.className='lb';lb.textContent=n.t;const tk=document.createElement('span');tk.className='tk';tk.textContent='H'+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:'smooth',block:'start'});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML='&lt;div class="em"&gt;No visible headings found.&lt;/div&gt;';let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener('scroll',os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+'px';h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+'px';h.style.right='auto';};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener('pointerdown',e=&gt;{if(e.target.closest('button'))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener('pointermove',om);window.addEventListener('pointerup',ou);window.addEventListener('pointercancel',ou);const cl=()=&gt;{window.removeEventListener('scroll',os);window.removeEventListener('pointermove',om);window.removeEventListener('pointerup',ou);window.removeEventListener('pointercancel',ou);};h._c=cl;const mb=hd.querySelector('.mb');mb.onclick=()=&gt;{mb.textContent=p.classList.toggle('m')?'+':'−';};hd.querySelector('.cb').onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();</pre>
+      </details>
+    </section>
+
+    <section>
+      <h2>Key Features</h2>
+      <h3>Navigation &amp; Hierarchy</h3>
+      <ul>
+        <li><strong>Collapsible Tree:</strong> Headings are automatically nested by level with disclosure triangles (<code>▾</code> / <code>▸</code>) to expand or collapse branches.</li>
+        <li><strong>Smooth Click-to-Scroll:</strong> Tap or click any heading in the map to jump smoothly to that section.</li>
+        <li><strong>Live Scroll Spy:</strong> Automatically highlights the heading for the section you are currently reading.</li>
+      </ul>
+
+      <h3>Design &amp; Compatibility</h3>
+      <ul>
+        <li><strong>Pinned &amp; Draggable (Mouse, Touch &amp; Apple Pencil):</strong> Stays fixed in the top-right corner while scrolling and can be dragged anywhere by its header bar on both desktop and iPad.</li>
+        <li><strong>Minimize &amp; Toggle:</strong> Collapse the panel to its header bar with <code>−</code>, dismiss it with <code>×</code>, or tap the bookmarklet again to cleanly remove it.</li>
+        <li><strong>Shadow DOM Isolation:</strong> Encapsulated styles prevent host webpage CSS from breaking the widget.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Runs 100% locally in your browser &middot; Zero external dependencies
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const bmLink = document.getElementById('bm-link');
+    copyBtn.addEventListener('click', async () => {
+      const code = bmLink.getAttribute('href');
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = 'Copied!';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyBtn.textContent = 'Copied!';
+      }
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Bookmarklet Code';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
