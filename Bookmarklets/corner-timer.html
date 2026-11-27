@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corner Timer Bookmarklet &mdash; Installation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <span class="badge">Browser Bookmarklet</span>
+      <h1>Corner Timer</h1>
+      <p class="lead">
+        Launch a sleek, drift-free floating timer in the upper-right corner of any webpage with one click. Starts counting immediately, switches to preset countdowns with an audio chime, and can be minimized or dragged anywhere on desktop and iPad.
+      </p>
+
+      <div class="install-box">
+        <a class="bookmarklet-btn" id="bm-link" href="javascript:(()=&gt;{const ID=&#x27;__corner_timer_root__&#x27;;const prev=document.getElementById(ID);if(prev){if(prev._cleanup)prev._cleanup();else prev.remove();return;}const host=document.createElement(&#x27;div&#x27;);host.id=ID;host.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;margin:0;padding:0;border:0;background:transparent;pointer-events:auto;&#x27;;const shadow=host.attachShadow({mode:&#x27;open&#x27;});const st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;:host{all:initial}*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif}.box{width:214px;background:rgb(15,23,42);color:rgb(248,250,252);border:1px solid rgba(148,163,184,0.28);border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.38);overflow:hidden;user-select:none;-webkit-user-select:none;transition:border-color 0.2s ease}.box.compact{width:auto}.box.done{border-color:rgb(244,63,94);box-shadow:0 0 0 2px rgba(244,63,94,0.35),0 12px 28px rgba(15,23,42,0.4)}.head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:rgba(30,41,59,0.92);border-bottom:1px solid rgba(148,163,184,0.16);cursor:grab;touch-action:none}.box.compact .head{border-bottom:0}.head.dragging{cursor:grabbing}.title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgb(203,213,225)}.dot{width:8px;height:8px;border-radius:999px;background:rgb(34,197,94);flex-shrink:0;box-shadow:0 0 8px rgba(34,197,94,0.7)}.dot.paused{background:rgb(245,158,11);box-shadow:none}.dot.done{background:rgb(244,63,94);box-shadow:0 0 8px rgba(244,63,94,0.8);animation:pulse 0.8s infinite alternate}@keyframes pulse{from{opacity:1}to{opacity:0.35}}.mini-time{display:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0.02em;color:rgb(248,250,252)}.box.compact .mini-time{display:inline}.box.compact .mode-lbl{display:none}.hbtns{display:flex;align-items:center;gap:4px}.ibtn{border:0;background:transparent;color:rgb(148,163,184);width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;cursor:pointer;padding:0}.ibtn:hover{background:rgba(148,163,184,0.18);color:rgb(248,250,252)}.body{padding:12px 12px 11px}.box.compact .body{display:none}.clock{text-align:center;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:0.03em;font-variant-numeric:tabular-nums;color:rgb(255,255,255);margin:2px 0 11px}.box.done .clock{color:rgb(253,164,175)}.row{display:flex;gap:6px}.btn{flex:1;border:1px solid rgba(148,163,184,0.24);background:rgb(30,41,59);color:rgb(226,232,240);border-radius:7px;padding:6px 8px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.12s ease,border-color 0.12s ease}.btn:hover{background:rgb(51,65,85);border-color:rgba(148,163,184,0.45)}.btn.pri{background:rgb(37,99,235);border-color:rgb(59,130,246);color:rgb(255,255,255)}.btn.pri:hover{background:rgb(29,78,216)}.tray{margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);display:none;flex-direction:column;gap:6px}.tray.open{display:flex}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.pbtn{border:1px solid rgba(148,163,184,0.2);background:rgba(30,41,59,0.75);color:rgb(203,213,225);border-radius:6px;padding:4px 0;font-size:11px;font-weight:600;cursor:pointer}.pbtn:hover{background:rgb(51,65,85);color:rgb(255,255,255)}.adj{display:flex;gap:5px}.adj .pbtn{flex:1}&#x27;;shadow.appendChild(st);const el=(t,c,txt,a)=&gt;{const n=document.createElement(t);if(c)n.className=c;if(txt!=null)n.textContent=txt;if(a)Object.keys(a).forEach(k=&gt;n.setAttribute(k,a[k]));return n;};const box=el(&#x27;div&#x27;,&#x27;box&#x27;),head=el(&#x27;div&#x27;,&#x27;head&#x27;),title=el(&#x27;div&#x27;,&#x27;title&#x27;),dot=el(&#x27;span&#x27;,&#x27;dot&#x27;),modeLbl=el(&#x27;span&#x27;,&#x27;mode-lbl&#x27;,&#x27;Timer&#x27;),miniTime=el(&#x27;span&#x27;,&#x27;mini-time&#x27;,&#x27;00:00&#x27;);title.append(dot,modeLbl,miniTime);const hbtns=el(&#x27;div&#x27;,&#x27;hbtns&#x27;),minBtn=el(&#x27;button&#x27;,&#x27;ibtn&#x27;,&#x27;\u2013&#x27;,{type:&#x27;button&#x27;,&#x27;data-act&#x27;:&#x27;min&#x27;,title:&#x27;Minimize&#x27;,&#x27;aria-label&#x27;:&#x27;Minimize&#x27;}),closeBtn=el(&#x27;button&#x27;,&#x27;ibtn&#x27;,&#x27;\u00d7&#x27;,{type:&#x27;button&#x27;,&#x27;data-act&#x27;:&#x27;close&#x27;,title:&#x27;Close&#x27;,&#x27;aria-label&#x27;:&#x27;Close&#x27;});hbtns.append(minBtn,closeBtn);head.append(title,hbtns);const body=el(&#x27;div&#x27;,&#x27;body&#x27;),clock=el(&#x27;div&#x27;,&#x27;clock&#x27;,&#x27;00:00&#x27;),row=el(&#x27;div&#x27;,&#x27;row&#x27;),toggleBtn=el(&#x27;button&#x27;,&#x27;btn pri&#x27;,&#x27;Pause&#x27;,{type:&#x27;button&#x27;,&#x27;data-act&#x27;:&#x27;toggle&#x27;}),resetBtn=el(&#x27;button&#x27;,&#x27;btn&#x27;,&#x27;Reset&#x27;,{type:&#x27;button&#x27;,&#x27;data-act&#x27;:&#x27;reset&#x27;}),modeBtn=el(&#x27;button&#x27;,&#x27;btn&#x27;,&#x27;CD&#x27;,{type:&#x27;button&#x27;,&#x27;data-act&#x27;:&#x27;mode&#x27;,title:&#x27;Toggle Countdown&#x27;});row.append(toggleBtn,resetBtn,modeBtn);const tray=el(&#x27;div&#x27;,&#x27;tray&#x27;),presets=el(&#x27;div&#x27;,&#x27;presets&#x27;);[1,5,15,25].forEach(m=&gt;presets.appendChild(el(&#x27;button&#x27;,&#x27;pbtn&#x27;,m+&#x27;m&#x27;,{type:&#x27;button&#x27;,&#x27;data-min&#x27;:String(m)})));const adj=el(&#x27;div&#x27;,&#x27;adj&#x27;);adj.append(el(&#x27;button&#x27;,&#x27;pbtn&#x27;,&#x27;-1m&#x27;,{type:&#x27;button&#x27;,&#x27;data-delta&#x27;:&#x27;-60000&#x27;}),el(&#x27;button&#x27;,&#x27;pbtn&#x27;,&#x27;+1m&#x27;,{type:&#x27;button&#x27;,&#x27;data-delta&#x27;:&#x27;60000&#x27;}));tray.append(presets,adj);body.append(clock,row,tray);box.append(head,body);shadow.appendChild(box);(document.documentElement||document.body).appendChild(host);let mode=&#x27;up&#x27;,running=true,elapsed=0,target=300000,rem=300000,anchor=Date.now(),done=false,compact=false,actx=null,drag=null;const curMs=()=&gt;mode===&#x27;up&#x27;?(running?elapsed+(Date.now()-anchor):elapsed):(running?Math.max(0,rem-(Date.now()-anchor)):rem);const fmt=ms=&gt;{const tot=mode===&#x27;down&#x27;?Math.ceil(ms/1000):Math.floor(ms/1000),h=Math.floor(tot/3600),m=Math.floor((tot-h*3600)/60),s=tot-h*3600-m*60,p=n=&gt;(n&lt;10?&#x27;0&#x27;:&#x27;&#x27;)+n;return h&gt;0?h+&#x27;:&#x27;+p(m)+&#x27;:&#x27;+p(s):p(m)+&#x27;:&#x27;+p(s);};const unlock=()=&gt;{try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!actx)actx=new C();if(actx.state===&#x27;suspended&#x27;)actx.resume();}}catch(e){}};const chime=()=&gt;{try{unlock();if(!actx)return;const now=actx.currentTime;[523.25,659.25,783.99].forEach((f,i)=&gt;{const o=actx.createOscillator(),g=actx.createGain();o.type=&#x27;sine&#x27;;o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.14);g.gain.exponentialRampToValueAtTime(0.14,now+i*0.14+0.02);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.14+0.35);o.connect(g);g.connect(actx.destination);o.start(now+i*0.14);o.stop(now+i*0.14+0.36);});}catch(e){}};const sync=()=&gt;{const txt=fmt(curMs());clock.textContent=txt;miniTime.textContent=txt;toggleBtn.textContent=running?&#x27;Pause&#x27;:(done?&#x27;Restart&#x27;:&#x27;Start&#x27;);modeLbl.textContent=mode===&#x27;up&#x27;?&#x27;Timer&#x27;:&#x27;Countdown&#x27;;modeBtn.textContent=mode===&#x27;up&#x27;?&#x27;CD&#x27;:&#x27;Up&#x27;;tray.classList.toggle(&#x27;open&#x27;,mode===&#x27;down&#x27;);box.classList.toggle(&#x27;done&#x27;,done);box.classList.toggle(&#x27;compact&#x27;,compact);minBtn.textContent=compact?&#x27;+&#x27;:&#x27;\u2013&#x27;;dot.className=&#x27;dot&#x27;+(done?&#x27; done&#x27;:(running?&#x27;&#x27;:&#x27; paused&#x27;));};const tick=()=&gt;{const ms=curMs();if(mode===&#x27;down&#x27;&amp;&amp;running&amp;&amp;ms&lt;=0){running=false;rem=0;done=true;sync();chime();return;}const txt=fmt(ms);if(clock.textContent!==txt){clock.textContent=txt;miniTime.textContent=txt;}};const clamp=()=&gt;{if(host.style.right!==&#x27;auto&#x27;)return;const r=host.getBoundingClientRect(),x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-r.width-8)),y=Math.min(Math.max(8,r.top),Math.max(8,window.innerHeight-r.height-8));host.style.left=x+&#x27;px&#x27;;host.style.top=y+&#x27;px&#x27;;};box.addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(!b)return;const act=b.dataset.act;if(act===&#x27;close&#x27;){cleanup();return;}if(act===&#x27;min&#x27;){compact=!compact;sync();clamp();return;}if(act===&#x27;toggle&#x27;){if(mode===&#x27;up&#x27;){if(running){elapsed+=Date.now()-anchor;running=false;}else{anchor=Date.now();running=true;}}else{if(running){rem=Math.max(0,rem-(Date.now()-anchor));running=false;}else{unlock();if(rem&lt;=0)rem=target;done=false;anchor=Date.now();running=true;}}sync();return;}if(act===&#x27;reset&#x27;){running=false;done=false;if(mode===&#x27;up&#x27;)elapsed=0;else rem=target;sync();return;}if(act===&#x27;mode&#x27;){if(mode===&#x27;up&#x27;){if(running)elapsed+=Date.now()-anchor;mode=&#x27;down&#x27;;running=false;done=false;if(rem&lt;=0)rem=target;}else{if(running)rem=Math.max(0,rem-(Date.now()-anchor));mode=&#x27;up&#x27;;done=false;anchor=Date.now();running=true;}sync();clamp();return;}if(b.dataset.min){unlock();target=Number(b.dataset.min)*60000;rem=target;done=false;anchor=Date.now();running=true;sync();return;}if(b.dataset.delta){const d=Number(b.dataset.delta),next=Math.max(60000,curMs()+d);rem=next;if(!running)target=next;done=false;anchor=Date.now();sync();}});head.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;e.preventDefault();const r=host.getBoundingClientRect();host.style.left=r.left+&#x27;px&#x27;;host.style.top=r.top+&#x27;px&#x27;;host.style.right=&#x27;auto&#x27;;drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};head.classList.add(&#x27;dragging&#x27;);try{head.setPointerCapture(e.pointerId);}catch(err){}});const onMove=e=&gt;{if(!drag||e.pointerId!==drag.id)return;const w=host.offsetWidth||214,h=host.offsetHeight||120,x=Math.min(Math.max(8,e.clientX-drag.dx),Math.max(8,window.innerWidth-w-8)),y=Math.min(Math.max(8,e.clientY-drag.dy),Math.max(8,window.innerHeight-h-8));host.style.left=x+&#x27;px&#x27;;host.style.top=y+&#x27;px&#x27;;};const onUp=e=&gt;{if(!drag||e.pointerId!==drag.id)return;drag=null;head.classList.remove(&#x27;dragging&#x27;);};window.addEventListener(&#x27;pointermove&#x27;,onMove);window.addEventListener(&#x27;pointerup&#x27;,onUp);window.addEventListener(&#x27;pointercancel&#x27;,onUp);window.addEventListener(&#x27;resize&#x27;,clamp);const iv=setInterval(tick,200);sync();const cleanup=()=&gt;{clearInterval(iv);window.removeEventListener(&#x27;pointermove&#x27;,onMove);window.removeEventListener(&#x27;pointerup&#x27;,onUp);window.removeEventListener(&#x27;pointercancel&#x27;,onUp);window.removeEventListener(&#x27;resize&#x27;,clamp);if(actx){try{actx.close();}catch(e){}}host.remove();};host._cleanup=cleanup;})();">
+          <span>&#9201;</span>
+          <span>Corner Timer</span>
+        </a>
+        <button type="button" class="copy-btn" id="copy-btn">Copy Bookmarklet Code</button>
+        <p class="drag-hint">
+          <strong>Install (PC/Mac):</strong> Drag the <strong>Corner Timer</strong> button above directly onto your browser's bookmarks bar.
+          <br>
+          <strong>Install (iPad):</strong> Tap <strong>Copy Bookmarklet Code</strong>, bookmark any page, then edit that bookmark and replace its URL with the copied code.
+          <br>
+          <strong>Test it now:</strong> Tap or click the button to try Corner Timer on this page.
+        </p>
+      </div>
+    </div>
+
+    <section>
+      <h2>How to Install</h2>
+      <h3>Option 1: Drag and Drop (Desktop)</h3>
+      <ol>
+        <li>Make sure your bookmarks bar is visible (<code>Ctrl+Shift+B</code> on Windows/Linux or <code>Cmd+Shift+B</code> on macOS).</li>
+        <li>Click and drag the dark <strong>Corner Timer</strong> button above onto your bookmarks bar.</li>
+        <li>Open any webpage and click the bookmark to run Corner Timer.</li>
+      </ol>
+
+      <h3>Option 2: Manual Setup (iPad &amp; Mobile)</h3>
+      <ol>
+        <li>Tap <strong>Copy Bookmarklet Code</strong> above.</li>
+        <li>In Safari, bookmark any page (Share &rarr; <strong>Add Bookmark</strong>) and save it to your <strong>Favorites</strong>.</li>
+        <li>Open the Bookmarks sidebar, tap <strong>Edit</strong>, select the bookmark, rename it to <code>Corner Timer</code>, and replace the URL with the copied code.</li>
+      </ol>
+
+      <details>
+        <summary>View raw bookmarklet code</summary>
+        <pre id="raw-code">javascript:(()=&gt;{const ID='__corner_timer_root__';const prev=document.getElementById(ID);if(prev){if(prev._cleanup)prev._cleanup();else prev.remove();return;}const host=document.createElement('div');host.id=ID;host.style.cssText='position:fixed;top:16px;right:16px;z-index:2147483647;margin:0;padding:0;border:0;background:transparent;pointer-events:auto;';const shadow=host.attachShadow({mode:'open'});const st=document.createElement('style');st.textContent=':host{all:initial}*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.box{width:214px;background:rgb(15,23,42);color:rgb(248,250,252);border:1px solid rgba(148,163,184,0.28);border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.38);overflow:hidden;user-select:none;-webkit-user-select:none;transition:border-color 0.2s ease}.box.compact{width:auto}.box.done{border-color:rgb(244,63,94);box-shadow:0 0 0 2px rgba(244,63,94,0.35),0 12px 28px rgba(15,23,42,0.4)}.head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:rgba(30,41,59,0.92);border-bottom:1px solid rgba(148,163,184,0.16);cursor:grab;touch-action:none}.box.compact .head{border-bottom:0}.head.dragging{cursor:grabbing}.title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgb(203,213,225)}.dot{width:8px;height:8px;border-radius:999px;background:rgb(34,197,94);flex-shrink:0;box-shadow:0 0 8px rgba(34,197,94,0.7)}.dot.paused{background:rgb(245,158,11);box-shadow:none}.dot.done{background:rgb(244,63,94);box-shadow:0 0 8px rgba(244,63,94,0.8);animation:pulse 0.8s infinite alternate}@keyframes pulse{from{opacity:1}to{opacity:0.35}}.mini-time{display:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0.02em;color:rgb(248,250,252)}.box.compact .mini-time{display:inline}.box.compact .mode-lbl{display:none}.hbtns{display:flex;align-items:center;gap:4px}.ibtn{border:0;background:transparent;color:rgb(148,163,184);width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;cursor:pointer;padding:0}.ibtn:hover{background:rgba(148,163,184,0.18);color:rgb(248,250,252)}.body{padding:12px 12px 11px}.box.compact .body{display:none}.clock{text-align:center;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:0.03em;font-variant-numeric:tabular-nums;color:rgb(255,255,255);margin:2px 0 11px}.box.done .clock{color:rgb(253,164,175)}.row{display:flex;gap:6px}.btn{flex:1;border:1px solid rgba(148,163,184,0.24);background:rgb(30,41,59);color:rgb(226,232,240);border-radius:7px;padding:6px 8px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.12s ease,border-color 0.12s ease}.btn:hover{background:rgb(51,65,85);border-color:rgba(148,163,184,0.45)}.btn.pri{background:rgb(37,99,235);border-color:rgb(59,130,246);color:rgb(255,255,255)}.btn.pri:hover{background:rgb(29,78,216)}.tray{margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);display:none;flex-direction:column;gap:6px}.tray.open{display:flex}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.pbtn{border:1px solid rgba(148,163,184,0.2);background:rgba(30,41,59,0.75);color:rgb(203,213,225);border-radius:6px;padding:4px 0;font-size:11px;font-weight:600;cursor:pointer}.pbtn:hover{background:rgb(51,65,85);color:rgb(255,255,255)}.adj{display:flex;gap:5px}.adj .pbtn{flex:1}';shadow.appendChild(st);const el=(t,c,txt,a)=&gt;{const n=document.createElement(t);if(c)n.className=c;if(txt!=null)n.textContent=txt;if(a)Object.keys(a).forEach(k=&gt;n.setAttribute(k,a[k]));return n;};const box=el('div','box'),head=el('div','head'),title=el('div','title'),dot=el('span','dot'),modeLbl=el('span','mode-lbl','Timer'),miniTime=el('span','mini-time','00:00');title.append(dot,modeLbl,miniTime);const hbtns=el('div','hbtns'),minBtn=el('button','ibtn','\u2013',{type:'button','data-act':'min',title:'Minimize','aria-label':'Minimize'}),closeBtn=el('button','ibtn','\u00d7',{type:'button','data-act':'close',title:'Close','aria-label':'Close'});hbtns.append(minBtn,closeBtn);head.append(title,hbtns);const body=el('div','body'),clock=el('div','clock','00:00'),row=el('div','row'),toggleBtn=el('button','btn pri','Pause',{type:'button','data-act':'toggle'}),resetBtn=el('button','btn','Reset',{type:'button','data-act':'reset'}),modeBtn=el('button','btn','CD',{type:'button','data-act':'mode',title:'Toggle Countdown'});row.append(toggleBtn,resetBtn,modeBtn);const tray=el('div','tray'),presets=el('div','presets');[1,5,15,25].forEach(m=&gt;presets.appendChild(el('button','pbtn',m+'m',{type:'button','data-min':String(m)})));const adj=el('div','adj');adj.append(el('button','pbtn','-1m',{type:'button','data-delta':'-60000'}),el('button','pbtn','+1m',{type:'button','data-delta':'60000'}));tray.append(presets,adj);body.append(clock,row,tray);box.append(head,body);shadow.appendChild(box);(document.documentElement||document.body).appendChild(host);let mode='up',running=true,elapsed=0,target=300000,rem=300000,anchor=Date.now(),done=false,compact=false,actx=null,drag=null;const curMs=()=&gt;mode==='up'?(running?elapsed+(Date.now()-anchor):elapsed):(running?Math.max(0,rem-(Date.now()-anchor)):rem);const fmt=ms=&gt;{const tot=mode==='down'?Math.ceil(ms/1000):Math.floor(ms/1000),h=Math.floor(tot/3600),m=Math.floor((tot-h*3600)/60),s=tot-h*3600-m*60,p=n=&gt;(n&lt;10?'0':'')+n;return h&gt;0?h+':'+p(m)+':'+p(s):p(m)+':'+p(s);};const unlock=()=&gt;{try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!actx)actx=new C();if(actx.state==='suspended')actx.resume();}}catch(e){}};const chime=()=&gt;{try{unlock();if(!actx)return;const now=actx.currentTime;[523.25,659.25,783.99].forEach((f,i)=&gt;{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.14);g.gain.exponentialRampToValueAtTime(0.14,now+i*0.14+0.02);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.14+0.35);o.connect(g);g.connect(actx.destination);o.start(now+i*0.14);o.stop(now+i*0.14+0.36);});}catch(e){}};const sync=()=&gt;{const txt=fmt(curMs());clock.textContent=txt;miniTime.textContent=txt;toggleBtn.textContent=running?'Pause':(done?'Restart':'Start');modeLbl.textContent=mode==='up'?'Timer':'Countdown';modeBtn.textContent=mode==='up'?'CD':'Up';tray.classList.toggle('open',mode==='down');box.classList.toggle('done',done);box.classList.toggle('compact',compact);minBtn.textContent=compact?'+':'\u2013';dot.className='dot'+(done?' done':(running?'':' paused'));};const tick=()=&gt;{const ms=curMs();if(mode==='down'&amp;&amp;running&amp;&amp;ms&lt;=0){running=false;rem=0;done=true;sync();chime();return;}const txt=fmt(ms);if(clock.textContent!==txt){clock.textContent=txt;miniTime.textContent=txt;}};const clamp=()=&gt;{if(host.style.right!=='auto')return;const r=host.getBoundingClientRect(),x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-r.width-8)),y=Math.min(Math.max(8,r.top),Math.max(8,window.innerHeight-r.height-8));host.style.left=x+'px';host.style.top=y+'px';};box.addEventListener('click',e=&gt;{const b=e.target.closest('button');if(!b)return;const act=b.dataset.act;if(act==='close'){cleanup();return;}if(act==='min'){compact=!compact;sync();clamp();return;}if(act==='toggle'){if(mode==='up'){if(running){elapsed+=Date.now()-anchor;running=false;}else{anchor=Date.now();running=true;}}else{if(running){rem=Math.max(0,rem-(Date.now()-anchor));running=false;}else{unlock();if(rem&lt;=0)rem=target;done=false;anchor=Date.now();running=true;}}sync();return;}if(act==='reset'){running=false;done=false;if(mode==='up')elapsed=0;else rem=target;sync();return;}if(act==='mode'){if(mode==='up'){if(running)elapsed+=Date.now()-anchor;mode='down';running=false;done=false;if(rem&lt;=0)rem=target;}else{if(running)rem=Math.max(0,rem-(Date.now()-anchor));mode='up';done=false;anchor=Date.now();running=true;}sync();clamp();return;}if(b.dataset.min){unlock();target=Number(b.dataset.min)*60000;rem=target;done=false;anchor=Date.now();running=true;sync();return;}if(b.dataset.delta){const d=Number(b.dataset.delta),next=Math.max(60000,curMs()+d);rem=next;if(!running)target=next;done=false;anchor=Date.now();sync();}});head.addEventListener('pointerdown',e=&gt;{if(e.target.closest('button'))return;e.preventDefault();const r=host.getBoundingClientRect();host.style.left=r.left+'px';host.style.top=r.top+'px';host.style.right='auto';drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};head.classList.add('dragging');try{head.setPointerCapture(e.pointerId);}catch(err){}});const onMove=e=&gt;{if(!drag||e.pointerId!==drag.id)return;const w=host.offsetWidth||214,h=host.offsetHeight||120,x=Math.min(Math.max(8,e.clientX-drag.dx),Math.max(8,window.innerWidth-w-8)),y=Math.min(Math.max(8,e.clientY-drag.dy),Math.max(8,window.innerHeight-h-8));host.style.left=x+'px';host.style.top=y+'px';};const onUp=e=&gt;{if(!drag||e.pointerId!==drag.id)return;drag=null;head.classList.remove('dragging');};window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',onUp);window.addEventListener('resize',clamp);const iv=setInterval(tick,200);sync();const cleanup=()=&gt;{clearInterval(iv);window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp);window.removeEventListener('resize',clamp);if(actx){try{actx.close();}catch(e){}}host.remove();};host._cleanup=cleanup;})();</pre>
+      </details>
+    </section>
+
+    <section>
+      <h2>Key Features</h2>
+      <h3>Timing &amp; Modes</h3>
+      <ul>
+        <li><strong>Instant Start:</strong> Launches in the upper-right corner and begins counting up immediately in crisp tabular digits (automatically expanding to <code>H:MM:SS</code> past an hour).</li>
+        <li><strong>Drift-Free Accuracy:</strong> Calculates elapsed and remaining time against <code>Date.now()</code> rather than tick counts, staying accurate even when background tabs are throttled.</li>
+        <li><strong>Built-In Countdown &amp; Chime:</strong> Click <code>CD</code> for quick <code>1m</code>, <code>5m</code>, <code>15m</code>, and <code>25m</code> presets plus <code>-1m</code>/<code>+1m</code> nudges, complete with a visual alert and synthesized Web Audio chime at zero.</li>
+      </ul>
+
+      <h3>Layout &amp; Controls</h3>
+      <ul>
+        <li><strong>Compact Pill Mode:</strong> Click <code>&ndash;</code> to shrink the widget into a tiny corner pill showing only the status indicator and live clock.</li>
+        <li><strong>Touch &amp; Desktop Dragging:</strong> Drag the top bar with a mouse or finger to reposition the timer anywhere on screen, automatically clamped inside the viewport.</li>
+        <li><strong>Clean Toggle:</strong> Click the bookmarklet a second time (or hit <code>&times;</code>) to stop intervals, detach all listeners, and cleanly remove the overlay.</li>
+      </ul>
+
+      <h3>Reliability &amp; Compatibility</h3>
+      <ul>
+        <li><strong>Shadow DOM Isolation:</strong> Renders inside an open Shadow Root at maximum <code>z-index</code> so host site stylesheets cannot distort the layout.</li>
+        <li><strong>Strict CSP &amp; Trusted Types Safe:</strong> Builds all UI nodes with <code>createElement</code> (no <code>innerHTML</code>) and uses zero external files.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Runs 100% locally in your browser &middot; Zero external dependencies
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const bmLink = document.getElementById('bm-link');
+    copyBtn.addEventListener('click', async () => {
+      const code = bmLink.getAttribute('href');
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = 'Copied!';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyBtn.textContent = 'Copied!';
+      }
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Bookmarklet Code';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
