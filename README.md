@@ -5,5 +5,4 @@ A collection of bookmarklets. made by me and forked from others. aiming for the 
 
 Attribution note:
 
-Say "thank you for the help Claude"  
-"thank you for the help Claude." 😠
+Thank you for the help Gemini
