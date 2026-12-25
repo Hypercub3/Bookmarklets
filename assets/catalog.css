@@ -16,14 +16,16 @@ h1{letter-spacing:-.047em;line-height:1.12;font-size:clamp(36px,5vw,52px);margin
 p{margin:0;color:var(--ink)}
 .intro p{font-size:18px;max-width:590px;line-height:1.55}
 .filters{gap:14px;margin-bottom:34px;scroll-margin-top:15px}
-.search,#best{border-radius:11px;border:1px solid #cbd5e1;background:white;height:52px;box-shadow:0 2px 5px #1e3a5f05}
+.search,#views{border-radius:11px;border:1px solid #cbd5e1;background:white;height:52px;box-shadow:0 2px 5px #1e3a5f05}
 .search{flex:1;min-width:0;gap:12px;padding:0 17px}
 .search svg{flex:none;width:21px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
 input{width:100%;outline:0;border:0;min-width:0;padding:0;background:none}
-#best{font-weight:600;padding:0 20px}
-#best span,nav b,.pick{color:#a16207}
-#best span{margin-right:5px}
-#best[aria-pressed=true],#best:hover{background:#fffbeb;border-color:#eab308}
+#views{display:flex;align-items:stretch;gap:3px;padding:4px}
+#views button{border-radius:7px;font-size:15px;font-weight:600;color:var(--ink);padding:0 14px}
+#views button:hover{background:#f1f5f9}
+#views [aria-pressed=true]{background:#dbeafe;color:#1e40af}
+nav b,.pick{color:var(--blue)}
+.gold{color:#a16207}
 .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(26px,4vw,52px)}
 nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
 nav button{width:100%;padding:10px 12px;color:#41516a;font-size:15px;text-align:left;border-radius:8px;font-weight:500;line-height:1.5}
@@ -35,11 +37,16 @@ nav p{border-top:1px solid var(--line);margin:18px 9px;padding-top:16px;font-siz
 #reset{color:var(--blue);font-weight:600}
 section{margin-bottom:31px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 12px #0f172a05;overflow:hidden}
 h2{margin:0;padding:18px 23px;font-size:21px;letter-spacing:-.025em}
+.entry{display:flex;align-items:center;padding-left:10px;border-top:1px solid #e2e8f0}
+.star{flex:none;width:44px;height:44px;font:26px/1 "Segoe UI Symbol",sans-serif;border-radius:50%;color:#64748b}
+.star:hover,.star:focus-visible{background:#fff7db;color:#925800}
+.star[aria-pressed=true]{color:#bc7a00}
 .row{border-top:1px solid #e2e8f0;gap:18px;padding:17px 23px;color:var(--navy)}
+.entry .row{border-top:0;flex:1;min-width:0;padding-left:10px;overflow-wrap:anywhere}
 .row:hover,.row:focus-visible{background:#eff6ff;color:var(--blue);outline-offset:-3px}
 .row div{flex:1}
 .row strong{font-weight:650;font-size:17px}
-.pick{margin-right:7px;font-size:17px;font-weight:700}
+.pick{display:inline-block;text-align:center;vertical-align:2px;margin-left:8px;border-radius:6px;background:#e5efff;width:22px;font-size:15px;line-height:22px;font-weight:700}
 .row p{margin-top:3px;font-size:15px;line-height:1.48}
 small{color:#475569;font-size:13px;white-space:nowrap}
 .arrow{font-size:25px;color:#547197}
@@ -56,10 +63,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--ink);fon
  nav button{white-space:nowrap;width:auto}
  .art{margin-right:0}
 }
+@media(max-width:680px){
+ .filters{flex-direction:column;align-items:stretch;gap:8px}
+ .search{flex:auto;padding:0 10px;gap:6px}
+ #views button{flex:auto;font-size:clamp(12px,3.6vw,15px);padding:0 3px}
+}
 @media(max-width:580px){
  header{height:60px}.intro{padding:24px 0}.intro p{font-size:16px}.art{display:none}
- .filters{gap:8px}.search{padding:0 10px;gap:6px}
- #best{font-size:14px;padding:0 10px}#best span{margin:0}
+ .entry{padding-left:2px}
+ .entry .row{padding-left:4px;padding-right:12px}
  h2,.row{padding:14px 16px}.row{gap:5px 12px;display:grid;grid-template-columns:1fr auto}
  .row small{grid-column:1}.arrow{grid-column:2;grid-row:1}
  h2{font-size:19px}.row strong{font-size:16px}.row p{font-size:14px}

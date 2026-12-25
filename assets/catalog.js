@@ -19,13 +19,33 @@
     if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
     return groups.filter(g => g.rows.length);
   }
+  function visibleGroups(groups, view, search, favorites) {
+    const terms = search.toLowerCase().trim().split(/\s+/);
+    function matches(item) {
+      if (view === 'mine' && !favorites.has(item.path)) return false;
+      if (view === 'recommended' && !item.mark) return false;
+      const text = [item.title,item.desc,...item.labels].join(' ').toLowerCase();
+      return terms.every(term => text.includes(term));
+    }
+    function rank(item) {
+      if (favorites.has(item.path)) return 0;
+      if (!item.mark) return 3;
+      return item.mark === '+' ? 2 : 1;
+    }
+    // Sort a filtered copy so ties always follow the original README order.
+    return groups.map(g => ({
+      category: g.category, rows: g.rows.filter(matches).sort((a,b) => rank(a) - rank(b))
+    }));
+  }
+
   if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
     module.exports = parse;
+    module.exports.visibleGroups = visibleGroups;
     return;
   }
 
   const $ = id => document.getElementById(id);
-  const query = $('query'), best = $('best'), reset = $('reset');
+  const query = $('query'), views = $('views'), reset = $('reset');
   const catalog = $('catalog'), nav = $('categories');
   const create = (tag, text, cls) => {
     const node = document.createElement(tag);
@@ -37,12 +57,41 @@
     category: section.querySelector('h2').textContent,
     rows: [...section.querySelectorAll('a')].map(a => JSON.parse(a.dataset.item))
   }));
-  let category = '', favorites = false;
-  const matches = item => {
-    const terms = query.value.toLowerCase().trim().split(/\s+/);
-    const text = [item.title,item.desc,...item.labels].join(' ').toLowerCase();
-    return (!favorites || item.mark) && terms.every(term => text.includes(term));
-  };
+  const storageKey = 'hypercub3.bookmarklets.favorites.v1';
+  let category = '', view = 'all';
+  function loadFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved)) return new Set(saved.filter(path => typeof path === 'string'));
+    } catch {
+      // The page still works without access to storage.
+    }
+    return new Set();
+  }
+  let favorites = loadFavorites();
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) {
+      favorites = loadFavorites();
+      draw();
+    }
+  });
+
+  function toggle(path, keyboard) {
+    if (favorites.has(path)) favorites.delete(path);
+    else favorites.add(path);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+      $('storage-note').hidden = true;
+    } catch {
+      $('storage-note').hidden = false;
+    }
+    draw();
+    // The row can move or disappear from My Favorites.
+    const star = catalog.querySelector('button[data-path="' + path + '"]');
+    const target = star || catalog.querySelector('.star') || views.querySelector('[aria-pressed="true"]');
+    target.focus({preventScroll: !keyboard});
+  }
+
   function choose(value) {
     category = value;
     draw();
@@ -51,15 +100,26 @@
       document.querySelector('.filters').scrollIntoView();
   }
   function row(item) {
+    const entry = create('div', '', 'entry');
+    const saved = favorites.has(item.path);
+    const star = create('button', saved ? '★' : '☆', 'star');
+    star.type = 'button';
+    star.dataset.path = item.path;
+    star.title = saved ? 'Remove from My Favorites' : 'Add to My Favorites';
+    star.setAttribute('aria-label', 'Favorite ' + item.title);
+    star.setAttribute('aria-pressed', String(saved));
+    star.onclick = event => toggle(item.path, event.detail === 0);
+
     const a = create('a', '', 'row');
     a.href = item.path;
     const copy = create('div');
     const title = create('strong',item.title);
     if (item.mark) {
-      const pick = create('span',item.mark,'pick');
-      pick.title = 'Best of its kind';
-      pick.setAttribute('aria-label','Favorite');
-      title.prepend(pick);
+      const pick = create('span', item.mark === '+' ? '+' : '★', 'pick');
+      pick.title = item.mark === '+' ? 'Recommended by Hypercub3' : 'Top pick by Hypercub3';
+      pick.setAttribute('role','img');
+      pick.setAttribute('aria-label',pick.title);
+      title.append(pick);
     }
     copy.append(title,create('p',item.desc));
     a.append(copy);
@@ -67,10 +127,11 @@
     const arrow = create('span','›','arrow');
     arrow.setAttribute('aria-hidden','true');
     a.append(arrow);
-    return a;
+    entry.append(star, a);
+    return entry;
   }
   function draw() {
-    const filtered = groups.map(g => ({...g,rows:g.rows.filter(matches)}));
+    const filtered = visibleGroups(groups, view, query.value, favorites);
     const total = filtered.reduce((n,g) => n + g.rows.length,0);
     let shown = 0;
     const content = document.createDocumentFragment();
@@ -92,44 +153,29 @@
       shown += group.rows.length;
       content.append(section);
     }
-    if (!shown) content.append(create('p','No matching tools. Clear the filters or try another search.','empty'));
+    if (!shown) {
+      const empty = view === 'mine' && !total && !query.value
+        ? 'No favorites yet. Choose All and tap ☆ next to a tool to save it here.'
+        : 'No matching tools. Clear the filters or try another search.';
+      content.append(create('p', empty, 'empty'));
+    }
     nav.replaceChildren(buttons);
     catalog.replaceChildren(content);
-    $('count').textContent = shown + (shown===1 ? ' tool' : ' tools') + (favorites ? ' · Favorites' : '');
-    reset.hidden = !(category || favorites || query.value);
-    best.setAttribute('aria-pressed',String(favorites));
+    $('count').textContent = shown + (shown===1 ? ' tool' : ' tools');
+    reset.hidden = !(category || view !== 'all' || query.value);
+    for (const button of views.children)
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
   }
   query.oninput = draw;
-  best.onclick = () => {favorites=!favorites; category='';draw();};
-  reset.onclick = () => {category=''; favorites=false;query.value='';draw();query.focus();};
+  for (const button of views.children) {
+    button.onclick = () => { view = button.dataset.view; draw(); };
+  }
+  reset.onclick = () => {category=''; view='all'; query.value=''; draw(); query.focus();};
   draw();
   if (location.protocol !== 'file:') fetch('./README.md',{cache:'no-cache'})
     .then(response => { if (!response.ok) throw Error('Missing README'); return response.text(); })
     .then(markdown => {groups = parse(markdown);draw();})
     .catch(() => {
-  // Catalog grammar is documented next to the list in README.md.
-  function parse(markdown) {
-    const body = markdown.split('<!-- catalog:start -->')[1]?.split('<!-- catalog:end -->')[0];
-    if (!body) throw Error('Missing catalog bounds');
-    const groups = [];
-    for (const line of body.split(/\r?\n/).map(x => x.trim())) {
-      if (!line) continue;
-      if (line.startsWith('### ')) {
-        groups.push({category: line.slice(4).trim(), rows: []});
-        continue;
-      }
-      const match = line.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
-      if (!match || !groups.length) continue;
-      const [,mark,title,path,info] = match;
-      const [desc,variants] = info.split(' · Versions: ');
-      groups.at(-1).rows.push({mark,title,path,desc,labels: variants?.split(' / ') || []});
-    }
-    if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
-    return groups.filter(g => g.rows.length);
-  }
-  if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
-    module.exports = parse;
-    return;
-  }
- $('count').title='Showing the bundled catalog because README.md could not be loaded.'; });
+      $('count').title = 'Showing the bundled catalog because README.md could not be loaded.';
+    });
 })();

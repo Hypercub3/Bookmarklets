@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bookmarklets by Hypercub3</title>
 <meta name="description" content="Search browser bookmarklets for reading, highlighting, printing and more. Each tool includes installation instructions and code.">
-<link rel="stylesheet" href="assets/catalog.css">
-<script defer src="assets/catalog.js"></script>
+<link rel="stylesheet" href="assets/catalog.css?v=2">
+<script defer src="assets/catalog.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -36,11 +36,16 @@
  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
  <input id="query" type="search" aria-label="Search bookmarklets" placeholder="Search bookmarklets">
  </label>
- <button id="best" type="button" aria-pressed="false"><span>★</span> Favorites</button>
+ <div id="views" role="group" aria-label="Filter bookmarklets">
+  <button type="button" data-view="all" aria-pressed="true">All</button>
+  <button type="button" data-view="mine" aria-pressed="false">My Favorites</button>
+  <button type="button" data-view="recommended" aria-pressed="false">Recommended</button>
+ </div>
 </div>
 <div class="layout">
  <nav aria-label="Filter by category"><div id="categories"></div>
- <p><b>★</b> and <b>+</b> mark the best of their kind.</p></nav>
+ <p>Tap <b class="gold">☆</b> to save a favorite in this browser. Blue <b>★</b> and <b>+</b> are Hypercub3’s recommendations.</p>
+ <p id="storage-note" role="status" hidden>Favorites will only last until you reload this page. Your browser couldn’t save them.</p></nav>
  <div><div class="count"><span id="count" role="status"></span><button id="reset" hidden>Clear filters</button></div>
  <div id="catalog"><section><h2>Reading &amp; navigation</h2>
 <a class="row" href="Bookmarklets/heading-map-bookmarklet-install.html" data-item="{&quot;mark&quot;:&quot;&quot;,&quot;title&quot;:&quot;Heading Map&quot;,&quot;path&quot;:&quot;Bookmarklets/heading-map-bookmarklet-install.html&quot;,&quot;desc&quot;:&quot;Jump between headings in a collapsible outline that follows you as you scroll.&quot;,&quot;labels&quot;:[]}"><div><strong>Heading Map</strong><p>Jump between headings in a collapsible outline that follows you as you scroll.</p></div></a>

@@ -6,18 +6,22 @@ A collection of bookmarklets made by me and forked from others. Thank you for th
 
 On desktop, drag the button from an installer to your bookmarks bar. On mobile, copy the code and replace a saved bookmark’s URL. Only run code you trust. A bookmarklet operates on the page you have open.
 
-**★ and + mark my favorites.** A star comes from a starred filename. A plus comes from a leading plus in the filename or its version folder. The two starred highlighters also appear in plus-marked folders. A plus in the middle of a name is not a rating.
+**My Favorites** shows the tools you star on the homepage. Click ☆ to add a gold ★ or click it again to remove it. Favorites are saved in this browser’s local storage by installer path. Clearing site data removes them.
+
+**Recommended** shows my public picks, marked with a blue ★ or + in the catalog. Personal stars leave these recommendations unchanged. Use **All** to see both alongside the rest of the collection. Search and category filters work in all three views.
+
+Within each category, personal favorites come first, followed by my ★ picks, my + picks and the remaining tools. Each group keeps its order from this file.
 
 ## Edit the catalog
 
-The homepage reads the list between the two catalog comments in this file. To change the order, move an entire bullet or a whole category, including its `###` heading. Use the same format to add an installer. The link must point to an HTML file in `Bookmarklets/`. The title, favorite marker, description and optional version list are all editable here. Use plain text for headings and descriptions.
+The homepage reads the list between the two catalog comments in this file. To change the order, move an entire bullet or a whole category, including its `###` heading. Use the same format to add an installer. The link must point to an HTML file in `Bookmarklets/`. The title, recommendation marker, description and optional version list are all editable here. Use plain text for headings and descriptions.
 
 ```md
 ### Category name
 - [★ Tool name](https://hypercub3.github.io/Bookmarklets/Bookmarklets/tool.html) — What it does.
 ```
 
-Remove the star for a regular entry. Commit to main and wait for Pages to deploy. No build or separate sorting file is needed. Keep `.nojekyll` in the root so the browser can read the Markdown directly. For a local preview, run `python -m http.server 8000` from the repository root and visit http://localhost:8000/. Opening index.html directly shows the bundled copy. To refresh that offline copy or apply design changes from `assets/install.css` and `assets/install.js` to the standalone installers, run `node tools/sync.cjs`. When adding alternatives, keep the menu in order and add their descriptions to `tools/versions.json`. Check all entries with `node tests/catalog.cjs`.
+Start the link title with ★ or + to recommend a tool, or omit the marker for a regular entry. A leading ⭐ also counts as ★. A plus inside a name has no effect. Commit to main and wait for Pages to deploy. No build or separate sorting file is needed. Keep `.nojekyll` in the root so the browser can read the Markdown directly. For a local preview, run `python -m http.server 8000` from the repository root and visit http://localhost:8000/. Opening index.html directly shows the bundled copy. To refresh that offline copy or apply design changes from `assets/install.css` and `assets/install.js` to the standalone installers, run `node tools/sync.cjs`. When adding alternatives, keep the menu in order and add their descriptions to `tools/versions.json`. Check all entries with `node tests/catalog.cjs`.
 
 <!-- catalog:start -->
 

@@ -10,6 +10,31 @@ new Script(index);
 new Script(read('assets/install.js'));
 const parse = require('../assets/catalog.js');
 const md = read('README.md');
+// Ratings are independent of the README and sort within each category only.
+const sample = parse(`<!-- catalog:start -->
+### One
+- [First](Bookmarklets/first.html) — Test
+- [+ Plus](Bookmarklets/plus.html) — Test
+- [★ Star](Bookmarklets/star.html) — Test
+- [Second](Bookmarklets/second.html) — Test · Versions: Original / Night mode
+- [⭐ Other](Bookmarklets/other.html) — Test
+### Two
+- [Another](Bookmarklets/another.html) — Test
+<!-- catalog:end -->`);
+const saved = new Set(['Bookmarklets/second.html','Bookmarklets/plus.html','Bookmarklets/another.html']);
+function titles(view, query='') {
+  return parse.visibleGroups(sample, view, query, saved).map(g => g.rows.map(r => r.title));
+}
+assert.deepEqual(titles('all'), [['Plus','Second','Star','Other','First'],['Another']]);
+assert.deepEqual(titles('mine'), [['Plus','Second'],['Another']]);
+assert.deepEqual(titles('recommended'), [['Plus','Star','Other'],[]]);
+assert.deepEqual(titles('mine','NIGHT test'), [['Second'],[]]);
+assert.deepEqual(titles('recommended','night'), [[],[]]);
+saved.clear();
+assert.deepEqual(titles('mine'), [[],[]]);
+assert.deepEqual(titles('all'), [['Star','Other','Plus','First','Second'],['Another']]);
+assert.deepEqual(sample[0].rows.map(r => r.title), ['First','Plus','Star','Second','Other']);
+
 const sections = parse(md);
 const rows = sections.flatMap(section => section.rows);
 const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
@@ -46,7 +71,7 @@ for (const item of rows) {
     count++;
   }
 }
-console.log(sections.length+' categories, '+rows.length+' pages, '+count+' bookmark URLs and '+rows.filter(r=>r.mark).length+' favorites verified.');
+console.log(sections.length+' categories, '+rows.length+' pages, '+count+' bookmark URLs and '+rows.filter(r=>r.mark).length+' recommendations verified.');
 
 const {runInNewContext} = require('node:vm');
 // Exercise the installer UI without running page-changing bookmarklets.
