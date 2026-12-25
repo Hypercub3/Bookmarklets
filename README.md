@@ -14,6 +14,10 @@ Within each category, personal favorites come first, followed by my ★ picks, m
 
 ## Edit the catalog
 
+**Show or hide imported highlighters** by changing `no` to `yes` or back on the line immediately below `### Highlighting` in the Markdown source. This one switch covers both Highlighting and Color palettes. It defaults to `no`. Your original highlighters stay visible in either case. The live site reads the change after publication. Run `node tools/sync.cjs` to refresh the offline copy.
+
+The highlighter files in [the collection before the import](https://github.com/Hypercub3/Bookmarklets/tree/ab66d7d0eb2b7e043531299f5a999f045f81c24b/Highlighters) determine the original set. End a bullet with `<!-- imported -->` to put the whole tool behind the switch. For a mixed menu, `<!-- originals: 1,3 -->` keeps the first and third versions visible when the switch is off. Count from 1 for Standard. Unmarked entries are always available unless their category is hidden.
+
 **Hide a category** by putting `<!-- visible: no -->` on the line below its heading. Change `no` to `yes` to restore it. The change applies to the live catalog, search, recommendations and personal favorites. Installer links and saved stars stay intact. Run `node tools/sync.cjs` to update the offline copy too.
 
 The homepage reads the list between the two catalog comments in this file. To change the order, move an entire bullet or a whole category, including its `###` heading. Use the same format to add an installer. The link must point to an HTML file in `Bookmarklets/`. The title, recommendation marker, description and optional version list are all editable here. Use plain text for headings and descriptions.
@@ -48,28 +52,29 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Pop Out](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pop-out.html) — Open this page in a separate 1000 × 700 window.
 
 ### Highlighting
+<!-- show imported highlighters: no -->
 
 - [★ Translucent Highlighter · HSLA](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsla.html) — Mark every match with a transparent color on light or dark pages. Repeat a term to change its color. · Versions: Standard / With console logging
 - [★ Pastel Highlighter · HSL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsl.html) — Give each search a random pastel background and set matching text to black.
-- [+ Black Text Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-black.html) — Pick from 15 pastels, replace older marks for the same phrase and restore your selection. · Versions: Standard / Refactored palette / Generated pastels / Random color · archive
-- [Adaptive Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-adaptive.html) — Check the background at your selection and choose a matching light or dark palette. · Versions: Standard / Early build · keep selection / Early build · simple / Compact build
-- [Highlighter Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-menu.html) — Choose yellow, green, blue, red or gray from a floating menu in the upper left. · Versions: Standard / Original menu · four colors
-- [Yellow Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-yellow.html) — Mark all occurrences of a selected or typed phrase in yellow, ignoring case. · Versions: Standard / Always prompt / Compact v2.1
-- [Green Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-green.html) — Mark all occurrences of a selected or typed phrase in green, ignoring case. · Versions: Standard / Always prompt / Compact v2.1
-- [Blue Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-blue.html) — Mark all occurrences of a selected or typed phrase in blue, ignoring case. · Versions: Standard / Always prompt / Compact v2.1
-- [Red Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-red.html) — Mark all occurrences of a selected or typed phrase in red, ignoring case. · Versions: Standard / Always prompt
-- [Gray Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-gray.html) — Mark all occurrences of a selected or typed phrase in gray, ignoring case.
+- [+ Black Text Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-black.html) — Pick from 15 pastels, replace older marks for the same phrase and restore your selection. · Versions: Standard / Refactored palette / Generated pastels / Random color · archive <!-- imported -->
+- [Adaptive Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-adaptive.html) — Check the background at your selection and choose a matching light or dark palette. · Versions: Standard / Early build · keep selection / Early build · simple / Compact build <!-- originals: 1,2,3 -->
+- [Highlighter Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-menu.html) — Choose yellow, green, blue, red or gray from a floating menu in the upper left. · Versions: Standard / Original menu · four colors <!-- imported -->
+- [Yellow Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-yellow.html) — Mark all occurrences of a selected or typed phrase in yellow, ignoring case. · Versions: Standard / Always prompt / Compact v2.1 <!-- originals: 1 -->
+- [Green Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-green.html) — Mark all occurrences of a selected or typed phrase in green, ignoring case. · Versions: Standard / Always prompt / Compact v2.1 <!-- imported -->
+- [Blue Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-blue.html) — Mark all occurrences of a selected or typed phrase in blue, ignoring case. · Versions: Standard / Always prompt / Compact v2.1 <!-- imported -->
+- [Red Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-red.html) — Mark all occurrences of a selected or typed phrase in red, ignoring case. · Versions: Standard / Always prompt <!-- imported -->
+- [Gray Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-gray.html) — Mark all occurrences of a selected or typed phrase in gray, ignoring case. <!-- imported -->
 
 ### Color palettes
 
-- [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Original · with neutrals / Early Material build
-- [Paired Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paired.html) — Choose a light and dark color set for highlighting on pages with different themes. · Versions: Standard / Palette 1 / Palette 2 · all colors / Palette 3 / Experimental A / Experimental B
-- [Pastel Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-palettes.html) — Highlight matching words with a random color from a fixed set of soft shades. · Versions: Standard / 30 shades / C2 / Original 9 shades / Original 30 shades / Classic 30 · v2.1
-- [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Standard / Palette 2 / Palette 2 · no grays / Small · seven colors / Original large palette
-- [Basic Light Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/basic-light.html) — Use nine translucent swatches from pink to gray for matching phrases.
-- [Seven Color Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/seven-colors.html) — Cycle through seven shuffled pastels with black text. Repeat a phrase to choose whether to change its color. · Versions: Standard / Automatic / Automatic · strong text / Random · seven colors / Yellow · black text
-- [Contrast Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/contrast.html) — Choose from 15 light and 15 dark shades, then set each match in black or white for contrast. · Versions: Standard / Earlier background check
-- [Pastel Recolor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-recolor.html) — Generate a fresh pastel shade for a phrase and replace its previous highlights with black text on the new color.
+- [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Original · with neutrals / Early Material build <!-- originals: 1,3 -->
+- [Paired Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paired.html) — Choose a light and dark color set for highlighting on pages with different themes. · Versions: Standard / Palette 1 / Palette 2 · all colors / Palette 3 / Experimental A / Experimental B <!-- imported -->
+- [Pastel Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-palettes.html) — Highlight matching words with a random color from a fixed set of soft shades. · Versions: Standard / 30 shades / C2 / Original 9 shades / Original 30 shades / Classic 30 · v2.1 <!-- imported -->
+- [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Standard / Palette 2 / Palette 2 · no grays / Small · seven colors / Original large palette <!-- originals: 3,5 -->
+- [Basic Light Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/basic-light.html) — Use nine translucent swatches from pink to gray for matching phrases. <!-- imported -->
+- [Seven Color Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/seven-colors.html) — Cycle through seven shuffled pastels with black text. Repeat a phrase to choose whether to change its color. · Versions: Standard / Automatic / Automatic · strong text / Random · seven colors / Yellow · black text <!-- imported -->
+- [Contrast Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/contrast.html) — Choose from 15 light and 15 dark shades, then set each match in black or white for contrast. · Versions: Standard / Earlier background check <!-- imported -->
+- [Pastel Recolor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-recolor.html) — Generate a fresh pastel shade for a phrase and replace its previous highlights with black text on the new color. <!-- imported -->
 
 ### Display & printing
 

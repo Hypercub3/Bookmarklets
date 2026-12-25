@@ -244,11 +244,11 @@ footer{color:#475569}
 <h3>Using this tool</h3>
 <p>Select a phrase before running the bookmarklet or enter it when prompted. Matches stay on the page until you reload it. Text split across different elements can be missed. The original palette includes neutral tones.</p>
 <h3>Try it here</h3><p class="sample">Select “page” in this paragraph, then click the dark button. Every matching word on the page should light up. Reload the page to clear the marks.</p>
-<h3>Available versions</h3>
+<div data-version-section><h3>Available versions</h3>
 <p>Choose a version above or open its separate installer below.</p>
-<ul><li>Standard</li>
+<ul data-versions><li>Standard</li>
 <li><a href="../Versions/material-v2.html">Original · with neutrals</a> — Highlight text with a Material palette that includes neutral shades.</li>
-<li><a href="../Versions/material-v3.html">Early Material build</a> — Use the earlier Material color pairs to highlight a selected or typed phrase.</li></ul>
+<li><a href="../Versions/material-v3.html">Early Material build</a> — Use the earlier Material color pairs to highlight a selected or typed phrase.</li></ul></div>
 </section>
 <section>
 <h2>How to install</h2>
@@ -264,6 +264,29 @@ footer{color:#475569}
 </section>
 <footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/material.html">View on GitHub</a></footer>
 </main>
+<script data-originals>
+// Run before the installer initializes. Direct links and existing #v links keep the full menu.
+(() => {
+  const ids = new URLSearchParams(location.search).get('originals');
+  if (!ids) return;
+  const select = document.querySelector('#version');
+  const options = Array.from(select.options);
+  const keep = new Set(ids.split(',').map(Number));
+  if (!options.some((_, i) => keep.has(i + 1))) return;
+  const list = document.querySelector('[data-versions]');
+  const entries = Array.from(list.children);
+  options.forEach((option,i) => {
+    if (!keep.has(i + 1)) {
+      option.remove();
+      entries[i].remove();
+    }
+  });
+  if (select.length === 1) {
+    select.closest('label').style.display = 'none';
+    list.closest('[data-version-section]').hidden = true;
+  }
+})();
+</script>
 <script data-installer>
 (() => {
   const link = document.querySelector('#bm-link');

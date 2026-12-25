@@ -1,8 +1,10 @@
 (() => {
   // Catalog grammar is documented next to the list in README.md.
-  function parse(markdown) {
+  function parse(markdown, {includeAll = false} = {}) {
     const body = markdown.split('<!-- catalog:start -->')[1]?.split('<!-- catalog:end -->')[0];
     if (!body) throw Error('Missing catalog bounds');
+    // Maintenance needs all installer URLs, even when the public catalog is filtered.
+    const showImports = includeAll || /^\s*<!--\s*show imported highlighters:\s*yes\s*-->\s*$/im.test(body);
     const groups = [];
     for (const line of body.split(/\r?\n/).map(x => x.trim())) {
       if (!line) continue;
@@ -14,11 +16,24 @@
         groups.at(-1).hidden = true;
         continue;
       }
-      const match = line.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
+      const tag = line.match(/\s*<!--\s*(?:imported|originals:\s*(\d+(?:\s*,\s*\d+)*))\s*-->$/i);
+      const entry = tag ? line.slice(0, tag.index) : line;
+      const match = entry.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
       if (!match || !groups.length) continue;
       const [,mark,title,path,info] = match;
       const [desc,variants] = info.split(' · Versions: ');
-      groups.at(-1).rows.push({mark,title,path,desc,labels: variants?.split(' / ') || []});
+      const item = {mark,title,path,desc,labels: variants?.split(' / ') || []};
+      if (tag?.[1]) {
+        item.originals = tag[1].split(',').map(Number);
+        if (item.originals.some((n,i) => !item.labels[n-1] || (i && n <= item.originals[i-1])))
+          throw Error('Invalid original version numbers for '+title);
+        if (!showImports) {
+          // Keep the stable path as the favorite key, even for a filtered menu.
+          item.href = path + '?originals=' + item.originals.join(',');
+          item.labels = item.originals.map(n => item.labels[n-1]);
+        }
+      } else if (tag && !showImports) continue;
+      groups.at(-1).rows.push(item);
     }
     if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
     return groups.filter(g => g.rows.length);
@@ -115,7 +130,7 @@
     star.onclick = event => toggle(item.path, event.detail === 0);
 
     const a = create('a', '', 'row');
-    a.href = item.path;
+    a.href = item.href || item.path;
     const copy = create('div');
     const title = create('strong',item.title);
     if (item.mark) {
