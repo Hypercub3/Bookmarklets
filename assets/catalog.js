@@ -1,13 +1,4 @@
 (() => {
-  const $ = id => document.getElementById(id);
-  const query = $('query'), best = $('best'), reset = $('reset');
-  const catalog = $('catalog'), nav = $('categories');
-  const create = (tag, text, cls) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text) node.textContent = text;
-    return node;
-  };
   // Catalog grammar is documented next to the list in README.md.
   function parse(markdown) {
     const body = markdown.split('<!-- catalog:start -->')[1]?.split('<!-- catalog:end -->')[0];
@@ -28,6 +19,20 @@
     if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
     return groups.filter(g => g.rows.length);
   }
+  if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
+    module.exports = parse;
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+  const query = $('query'), best = $('best'), reset = $('reset');
+  const catalog = $('catalog'), nav = $('categories');
+  const create = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
   let groups = [...catalog.querySelectorAll('section')].map(section => ({
     category: section.querySelector('h2').textContent,
     rows: [...section.querySelectorAll('a')].map(a => JSON.parse(a.dataset.item))
@@ -101,5 +106,30 @@
   if (location.protocol !== 'file:') fetch('./README.md',{cache:'no-cache'})
     .then(response => { if (!response.ok) throw Error('Missing README'); return response.text(); })
     .then(markdown => {groups = parse(markdown);draw();})
-    .catch(() => { $('count').title='Showing the bundled catalog because README.md could not be loaded.'; });
+    .catch(() => {
+  // Catalog grammar is documented next to the list in README.md.
+  function parse(markdown) {
+    const body = markdown.split('<!-- catalog:start -->')[1]?.split('<!-- catalog:end -->')[0];
+    if (!body) throw Error('Missing catalog bounds');
+    const groups = [];
+    for (const line of body.split(/\r?\n/).map(x => x.trim())) {
+      if (!line) continue;
+      if (line.startsWith('### ')) {
+        groups.push({category: line.slice(4).trim(), rows: []});
+        continue;
+      }
+      const match = line.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
+      if (!match || !groups.length) continue;
+      const [,mark,title,path,info] = match;
+      const [desc,variants] = info.split(' · Versions: ');
+      groups.at(-1).rows.push({mark,title,path,desc,labels: variants?.split(' / ') || []});
+    }
+    if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
+    return groups.filter(g => g.rows.length);
+  }
+  if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
+    module.exports = parse;
+    return;
+  }
+ $('count').title='Showing the bundled catalog because README.md could not be loaded.'; });
 })();

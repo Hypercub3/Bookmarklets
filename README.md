@@ -17,14 +17,14 @@ The homepage reads the list between the two catalog comments in this file. To ch
 - [★ Tool name](https://hypercub3.github.io/Bookmarklets/Bookmarklets/tool.html) — What it does.
 ```
 
-Remove the star for a regular entry. Commit to main and wait for Pages to deploy. No build or separate sorting file is needed. Keep `.nojekyll` in the root so the browser can read the Markdown directly. For a local preview, run `python -m http.server 8000` from the repository root and visit http://localhost:8000/. Opening index.html directly shows a fallback copy.
+Remove the star for a regular entry. Commit to main and wait for Pages to deploy. No build or separate sorting file is needed. Keep `.nojekyll` in the root so the browser can read the Markdown directly. For a local preview, run `python -m http.server 8000` from the repository root and visit http://localhost:8000/. Opening index.html directly shows the bundled copy. To refresh that offline copy or apply design changes from `assets/install.css` and `assets/install.js` to the standalone installers, run `node tools/sync.cjs`. When adding alternatives, keep the menu in order and add their descriptions to `tools/versions.json`. Check all entries with `node tests/catalog.cjs`.
 
 <!-- catalog:start -->
 
 ### Reading & navigation
 
 - [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings in a collapsible outline that follows you as you scroll.
-- [Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/auto-scroll.html) — Scroll down 500 pixels at a time while a long page loads more results. Run again to stop. · Versions: Standard / Stop button · quiet / Stop button · show summary
+- [Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/auto-scroll.html) — Scroll down 500 pixels at a time while a long page loads more results. Run again to stop. · Versions: Standard / Stop button · quiet / Stop button · show summary / Stop button · 200 px
 - [Expand & Collapse](https://hypercub3.github.io/Bookmarklets/Bookmarklets/expand-collapse.html) — Toggle disclosure panels, dropdowns and accordion buttons across the page.
 - [Enable Context Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/context-menu.html) — Restore text selection and right-click on pages that suppress them.
 - [Heading Map v1](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-v1.html) — Use the earlier version of the floating outline to navigate a long article.
@@ -46,9 +46,12 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 
 - [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Original · with neutrals / Early Material build
 - [Paired Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paired.html) — Choose a light and dark color set for highlighting on pages with different themes. · Versions: Standard / Palette 1 / Palette 2 · all colors / Palette 3 / Experimental A / Experimental B
-- [Pastel Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-palettes.html) — Highlight matching words with a random color from a fixed set of soft shades. · Versions: Standard / 30 shades / C2 / Original 9 shades / Original 30 shades
+- [Pastel Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-palettes.html) — Highlight matching words with a random color from a fixed set of soft shades. · Versions: Standard / 30 shades / C2 / Original 9 shades / Original 30 shades / Classic 30 · v2.1
 - [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Standard / Palette 2 / Palette 2 · no grays / Small · seven colors / Original large palette
 - [Basic Light Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/basic-light.html) — Use nine translucent swatches from pink to gray for matching phrases.
+- [Seven Color Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/seven-colors.html) — Cycle through seven shuffled pastels with black text. Repeat a phrase to choose whether to change its color. · Versions: Standard / Automatic / Automatic · strong text / Random · seven colors / Yellow · black text
+- [Contrast Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/contrast.html) — Choose from 15 light and 15 dark shades, then set each match in black or white for contrast. · Versions: Standard / Earlier background check
+- [Pastel Recolor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-recolor.html) — Generate a fresh pastel shade for a phrase and replace its previous highlights with black text on the new color.
 
 ### Display & printing
 
@@ -121,6 +124,6 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 ## Sources and versions
 
 - The original [installers](Bookmarklets/), [highlighter files](Highlighters/), [scrolling notes](Auto-Scroll%20v1-noalert%20bookmarklet-docs.md) and [site searches](Current%20Site%20Searches.md) are preserved. The [previous homepage](history/previous-index.html) and [original introduction](history/previous-README.md) are archived.
-- A version picker groups related scripts on one page. Repeated source listings, encoded copies, chat drafts, color samples and saved conversation links are omitted. The installers contain the bookmarklet code. Use View raw bookmarklet code to inspect it.
+- Related versions share a menu. Under Key Features, each alternative links to its own [standalone installer](Versions/). Repeated source listings, encoded copies, incomplete drafts, color samples and saved conversation links are omitted. Complete, distinct scripts from development notes are included without private conversations. The installers contain the bookmarklet code. Use View raw bookmarklet code to inspect it.
 - Community shortcuts adapt [hariprasd/cool-bookmarklets](https://github.com/hariprasd/cool-bookmarklets) under [CC0](credits/CC0.txt). Element Isolator comes from [DOM Mouse-Over Element Selection and Isolation](https://dzone.com/articles/dom-mouse-over-element-0). Original authors retain their respective rights.
-- Installation copies use HTTPS where supported. Small repairs include a missing context-menu handler guard, empty-selection checks for cropping, and fixes to encoded search queries. Some archived versions and external services may no longer work. Use duplicate tabs for page editing and public addresses for archive services.
+- Installation copies use HTTPS where supported. Small repairs include a missing context-menu handler guard, empty-selection checks for cropping, quoted highlight terms, pastel match counts, the scrolling limit, and URL encoding for search and Archive.ph. Some archived versions and external services may no longer work. Use duplicate tabs for page editing and public addresses for archive services.

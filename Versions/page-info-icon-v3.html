@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Info with Favicon · Pop-up · 800 × 600 · Bookmarklets</title>
+<meta name="description" content="Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Links &amp; page details</span>
+<h1>Page Info with Favicon · Pop-up · 800 × 600</h1>
+<p class="lead">Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Blet%20favicon=Array.from(document.querySelectorAll(%27link[rel=%22icon%22],%20link[rel=%22shortcut%20icon%22]%27)).map(link=%3Elink.href)[0]%7C%7C%60%24%7Blocation.origin%7D/favicon.ico%60;let%20pageInfo=%60%3Ch1%3EPage%20Info%3C/h1%3E%3Cp%3E%3Cimg%20src=%22%24%7Bfavicon%7D%22%20alt=%22Favicon%22%20style=%22width:32px;height:32px;vertical-align:middle;margin-right:10px;%22%3E%3Cb%3ETitle:%3C/b%3E%20%24%7Bdocument.title%7D%3C/p%3E%3Cp%3E%3Cb%3EURL:%3C/b%3E%20%3Ca%20href=%22%24%7Bdocument.URL%7D%22%20target=%22_blank%22%3E%24%7Bdocument.URL%7D%3C/a%3E%3C/p%3E%3Cp%3E%3Cb%3EReferrer:%3C/b%3E%20%24%7Bdocument.referrer%7C%7C%27None%27%7D%3C/p%3E%3Cp%3E%3Cb%3ELast%20Modified:%3C/b%3E%20%24%7Bdocument.lastModified%7D%3C/p%3E%3Ch2%3EMetadata%3C/h2%3E%3Cul%3E%24%7BArray.from(document.getElementsByTagName(%27meta%27)).map(meta=%3E%60%3Cli%3E%3Cb%3E%24%7Bmeta.getAttribute(%27name%27)%7C%7Cmeta.getAttribute(%27property%27)%7C%7C%27N/A%27%7D:%3C/b%3E%20%24%7Bmeta.getAttribute(%27content%27)%7C%7C%27N/A%27%7D%3C/li%3E%60).join(%27%27)%7D%3C/ul%3E%60;let%20win=window.open(%22%22,%22Page%20Info%22,%22width=800,height=600,scrollbars=yes,resizable=yes%22);win.document.body.innerHTML=%60%3C!DOCTYPE%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22UTF-8%22%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,%20initial-scale=1.0%22%3E%3Ctitle%3EPage%20Info%3C/title%3E%3Cstyle%3Ebody%7Bfont-family:Arial,sans-serif;line-height:1.6;padding:20px;%7Dh1%7Bfont-size:24px;%7Dh2%7Bmargin-top:20px;font-size:20px;%7Dul%7Blist-style:none;padding:0;%7Dli%7Bmargin-bottom:10px;%7Dimg%7Bborder:1px%20solid%20%23ddd;border-radius:4px;%7D%3C/style%3E%3C/head%3E%3Cbody%3E%24%7BpageInfo%7D%3C/body%3E%3C/html%3E%60;win.document.close();%7D)();">Page Info with Favicon · Pop-up · 800 × 600</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3><p>Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up.</p>
+
+<p><a href="../Bookmarklets/page-info-icon.html">See all versions of Page Info with Favicon</a></p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Page Info with Favicon · Pop-up · 800 × 600</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Blet%20favicon=Array.from(document.querySelectorAll(%27link[rel=%22icon%22],%20link[rel=%22shortcut%20icon%22]%27)).map(link=%3Elink.href)[0]%7C%7C%60%24%7Blocation.origin%7D/favicon.ico%60;let%20pageInfo=%60%3Ch1%3EPage%20Info%3C/h1%3E%3Cp%3E%3Cimg%20src=%22%24%7Bfavicon%7D%22%20alt=%22Favicon%22%20style=%22width:32px;height:32px;vertical-align:middle;margin-right:10px;%22%3E%3Cb%3ETitle:%3C/b%3E%20%24%7Bdocument.title%7D%3C/p%3E%3Cp%3E%3Cb%3EURL:%3C/b%3E%20%3Ca%20href=%22%24%7Bdocument.URL%7D%22%20target=%22_blank%22%3E%24%7Bdocument.URL%7D%3C/a%3E%3C/p%3E%3Cp%3E%3Cb%3EReferrer:%3C/b%3E%20%24%7Bdocument.referrer%7C%7C%27None%27%7D%3C/p%3E%3Cp%3E%3Cb%3ELast%20Modified:%3C/b%3E%20%24%7Bdocument.lastModified%7D%3C/p%3E%3Ch2%3EMetadata%3C/h2%3E%3Cul%3E%24%7BArray.from(document.getElementsByTagName(%27meta%27)).map(meta=%3E%60%3Cli%3E%3Cb%3E%24%7Bmeta.getAttribute(%27name%27)%7C%7Cmeta.getAttribute(%27property%27)%7C%7C%27N/A%27%7D:%3C/b%3E%20%24%7Bmeta.getAttribute(%27content%27)%7C%7C%27N/A%27%7D%3C/li%3E%60).join(%27%27)%7D%3C/ul%3E%60;let%20win=window.open(%22%22,%22Page%20Info%22,%22width=800,height=600,scrollbars=yes,resizable=yes%22);win.document.body.innerHTML=%60%3C!DOCTYPE%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22UTF-8%22%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,%20initial-scale=1.0%22%3E%3Ctitle%3EPage%20Info%3C/title%3E%3Cstyle%3Ebody%7Bfont-family:Arial,sans-serif;line-height:1.6;padding:20px;%7Dh1%7Bfont-size:24px;%7Dh2%7Bmargin-top:20px;font-size:20px;%7Dul%7Blist-style:none;padding:0;%7Dli%7Bmargin-bottom:10px;%7Dimg%7Bborder:1px%20solid%20%23ddd;border-radius:4px;%7D%3C/style%3E%3C/head%3E%3Cbody%3E%24%7BpageInfo%7D%3C/body%3E%3C/html%3E%60;win.document.close();%7D)();</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/page-info-icon-v3.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

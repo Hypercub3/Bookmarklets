@@ -5,10 +5,12 @@
   const versions = document.querySelector('#version');
   const scheme = document.querySelector('#scheme');
   const message = document.querySelector('#status');
-  const original = link.getAttribute('href');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
   const title = link.textContent.trim();
-  const slug = location.pathname.split('/').pop().split('.')[0];
+  const manual = document.querySelector('#manual');
   function update() {
+    manual.hidden = true;
+    manual.value = '';
     let code = versions ? versions.value : original;
     const option = versions?.selectedOptions[0];
     const label = option && versions.selectedIndex ? option.textContent : title;
@@ -21,7 +23,8 @@
     link.draggable = valid;
     copy.disabled = !valid;
     message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
-    raw.textContent = valid ? 'javascript:' + decodeURIComponent(code.slice(11)) : '';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
     if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
   }
   if (versions) {
@@ -33,7 +36,7 @@
   update();
   link.addEventListener('click', event => {
     if (!link.hasAttribute('href')) return;
-    if (!/^(highlight-|material$|paired$|black-palettes$|pastel-palettes$|basic-light$|dark-mode$|invert$|darken$)/.test(slug)) {
+    if (!link.hasAttribute('data-preview')) {
       event.preventDefault();
       message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
     }
@@ -44,14 +47,19 @@
       await navigator.clipboard.writeText(url);
       message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
     } catch {
-      const field = document.querySelector('#manual');
-      field.hidden = false;
-      field.value = url;
-      field.focus();
-      field.select();
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
-  const manual = document.querySelector('#manual');
-  for (const input of [versions,scheme]) input?.addEventListener('input', () => { manual.hidden = true; });
 })();

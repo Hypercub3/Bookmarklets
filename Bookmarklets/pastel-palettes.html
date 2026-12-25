@@ -5,19 +5,234 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pastel Palettes · Bookmarklets</title>
 <meta name="description" content="Highlight matching words with a random color from a fixed set of soft shades.">
-<link rel="stylesheet" href="../assets/install.css">
-<script defer src="../assets/install.js"></script>
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
 </head>
 <body>
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Color palettes</span> 
+<span class="badge">Color palettes</span>
 <h1>Pastel Palettes</h1>
 <p class="lead">Highlight matching words with a random color from a fixed set of soft shades.</p>
-<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bvar%20c=0,t,s=window.getSelection(),r=s.rangeCount%3E0?s.getRangeAt(0).cloneRange():null;t=s.toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23FFEB7F%27,%27%23DDA0DD%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%23FFB399%27,%27%2399FF99%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23CCFFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7Bt%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20u=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();u.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27)%7Dconst%20b=Array.from(a).map(x);const%20v=h.filter(c=%3E!b.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20n(d,e,f)%7Bvar%20p,k,m,q,b,c;k=0;if(d.nodeType==3)%7Bp=d.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bm=document.createElement(%22SPAN%22);m.style.backgroundColor=l;m.setAttribute(%27data-highlight-term%27,t);q=d.splitText(p);b=q.splitText(f);c=q.cloneNode(!0);m.appendChild(c);q.parentNode.replaceChild(m,q);%2B%2Bc;k=1%7D%7Delse%20if(d.nodeType==1%26%26d.childNodes%26%26d.tagName.toUpperCase()!=%22SCRIPT%22%26%26d.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cd.childNodes.length;%2B%2Bi)%7Bi%2B=n(d.childNodes[i],e,f)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;n(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22;if(r)%7Bs.removeAllRanges();s.addRange(r)%7D%7D)();">Standard</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23DCF17A%27,%27%23DDA0DD%27,%27%23FFB3B3%27,%27%2380FFEF%27,%27%23FFEB7F%27,%27%23B5B5FF%27,%27%23FFBE99%27,%27%2399E6FF%27,%27%23FFB3D1%27,%27%23B3FFB3%27,%27%23FFD699%27,%27%23FFB399%27,%27%2399FF99%27,%27%2399EEFF%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23FFD4B3%27,%27%23B3FFE6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23FFB3CC%27,%27%23CCFFB3%27,%27%23B3E6FF%27,%27%23FFB3C6%27,%27%23B3FFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7Bt%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20r=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();r.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27)%7Dconst%20u=Array.from(a).map(x);const%20v=h.filter(c=%3E!u.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,c;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;d.setAttribute(%27data-highlight-term%27,t);m=n.splitText(p);b=m.splitText(r);c=m.cloneNode(!0);d.appendChild(c);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">30 shades</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFEB7F%27,%27%23FF9999%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%2399CC99%27,%27%23FFB347%27,%27%23FF99CC%27,%27%2399CCFF%27,%27%23E6B3FF%27,%27%23FFFF99%27,%27%23B3FFE6%27,%27%23FFC0CB%27,%27%2399FFCC%27,%27%23FFB366%27,%27%23C2D4FF%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7Bt%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20r=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();r.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27)%7Dconst%20u=Array.from(a).map(x);const%20v=h.filter(c=%3E!u.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,c;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;d.setAttribute(%27data-highlight-term%27,t);m=n.splitText(p);b=m.splitText(r);c=m.cloneNode(!0);d.appendChild(c);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">C2</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFE6B3%27,%27%23B3FFB3%27,%27%23B3E6FF%27,%27%23FFB3E6%27,%27%23E6FFB3%27,%27%23E6B3FF%27,%27%23FFE6E6%27,%27%23B3FFF9%27,%27%23F9FFB3%27],l=h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,c;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;m=n.splitText(p);b=m.splitText(r);c=m.cloneNode(!0);d.appendChild(c);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">Original 9 shades</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFE6B3%27,%27%23B3FFB3%27,%27%23B3E6FF%27,%27%23FFB3E6%27,%27%23E6FFB3%27,%27%23E6B3FF%27,%27%23FFE6E6%27,%27%23B3FFF9%27,%27%23F9FFB3%27,%27%23E6E6FF%27,%27%23FFE0CC%27,%27%23CCF2FF%27,%27%23FFE0EB%27,%27%23E6FFE6%27,%27%23FFF0CC%27,%27%23FFE8E0%27,%27%23E0FFE0%27,%27%23E0F8FF%27,%27%23FFE0F0%27,%27%23F0E0FF%27,%27%23FFF0E0%27,%27%23E0FFF0%27,%27%23F8E0FF%27,%27%23E0F0FF%27,%27%23FFE8F0%27,%27%23F0FFE0%27,%27%23E8F8FF%27,%27%23FFE0E8%27,%27%23E8FFE8%27,%27%23FFF5E0%27],l=h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,c;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;m=n.splitText(p);b=m.splitText(r);c=m.cloneNode(!0);d.appendChild(c);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">Original 30 shades</option></select></label></div>
+<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bvar%20c=0,t,s=window.getSelection(),r=s.rangeCount%3E0?s.getRangeAt(0).cloneRange():null;t=s.toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23FFEB7F%27,%27%23DDA0DD%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%23FFB399%27,%27%2399FF99%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23CCFFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20u=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();u.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20b=Array.from(a).map(x);const%20v=h.filter(c=%3E!b.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20n(d,e,f)%7Bvar%20p,k,m,q,b,clone;k=0;if(d.nodeType==3)%7Bp=d.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bm=document.createElement(%22SPAN%22);m.style.backgroundColor=l;m.setAttribute(%27data-highlight-term%27,t);q=d.splitText(p);b=q.splitText(f);clone=q.cloneNode(!0);m.appendChild(clone);q.parentNode.replaceChild(m,q);%2B%2Bc;k=1%7D%7Delse%20if(d.nodeType==1%26%26d.childNodes%26%26d.tagName.toUpperCase()!=%22SCRIPT%22%26%26d.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cd.childNodes.length;%2B%2Bi)%7Bi%2B=n(d.childNodes[i],e,f)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;n(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22;if(r)%7Bs.removeAllRanges();s.addRange(r)%7D%7D)();">Standard</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23DCF17A%27,%27%23DDA0DD%27,%27%23FFB3B3%27,%27%2380FFEF%27,%27%23FFEB7F%27,%27%23B5B5FF%27,%27%23FFBE99%27,%27%2399E6FF%27,%27%23FFB3D1%27,%27%23B3FFB3%27,%27%23FFD699%27,%27%23FFB399%27,%27%2399FF99%27,%27%2399EEFF%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23FFD4B3%27,%27%23B3FFE6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23FFB3CC%27,%27%23CCFFB3%27,%27%23B3E6FF%27,%27%23FFB3C6%27,%27%23B3FFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20r=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();r.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20u=Array.from(a).map(x);const%20v=h.filter(c=%3E!u.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,clone;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;d.setAttribute(%27data-highlight-term%27,t);m=n.splitText(p);b=m.splitText(r);clone=m.cloneNode(!0);d.appendChild(clone);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">30 shades</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFEB7F%27,%27%23FF9999%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%2399CC99%27,%27%23FFB347%27,%27%23FF99CC%27,%27%2399CCFF%27,%27%23E6B3FF%27,%27%23FFFF99%27,%27%23B3FFE6%27,%27%23FFC0CB%27,%27%2399FFCC%27,%27%23FFB366%27,%27%23C2D4FF%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20r=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();r.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20u=Array.from(a).map(x);const%20v=h.filter(c=%3E!u.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,clone;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;d.setAttribute(%27data-highlight-term%27,t);m=n.splitText(p);b=m.splitText(r);clone=m.cloneNode(!0);d.appendChild(clone);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">C2</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFE6B3%27,%27%23B3FFB3%27,%27%23B3E6FF%27,%27%23FFB3E6%27,%27%23E6FFB3%27,%27%23E6B3FF%27,%27%23FFE6E6%27,%27%23B3FFF9%27,%27%23F9FFB3%27],l=h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,clone;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;m=n.splitText(p);b=m.splitText(r);clone=m.cloneNode(!0);d.appendChild(clone);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">Original 9 shades</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFE6B3%27,%27%23B3FFB3%27,%27%23B3E6FF%27,%27%23FFB3E6%27,%27%23E6FFB3%27,%27%23E6B3FF%27,%27%23FFE6E6%27,%27%23B3FFF9%27,%27%23F9FFB3%27,%27%23E6E6FF%27,%27%23FFE0CC%27,%27%23CCF2FF%27,%27%23FFE0EB%27,%27%23E6FFE6%27,%27%23FFF0CC%27,%27%23FFE8E0%27,%27%23E0FFE0%27,%27%23E0F8FF%27,%27%23FFE0F0%27,%27%23F0E0FF%27,%27%23FFF0E0%27,%27%23E0FFF0%27,%27%23F8E0FF%27,%27%23E0F0FF%27,%27%23FFE8F0%27,%27%23F0FFE0%27,%27%23E8F8FF%27,%27%23FFE0E8%27,%27%23E8FFE8%27,%27%23FFF5E0%27],l=h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,clone;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;m=n.splitText(p);b=m.splitText(r);clone=m.cloneNode(!0);d.appendChild(clone);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">Original 30 shades</option><option value="javascript:(function()%7Bvar%20c=0,t=window.getSelection().toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFE6B3%27,%27%23B3FFB3%27,%27%23B3E6FF%27,%27%23FFB3E6%27,%27%23E6FFB3%27,%27%23E6B3FF%27,%27%23FFE6E6%27,%27%23B3FFF9%27,%27%23F9FFB3%27,%27%23E6E6FF%27,%27%23FFE0CC%27,%27%23CCF2FF%27,%27%23FFE0EB%27,%27%23E6FFE6%27,%27%23FFF0CC%27,%27%23FFE8E0%27,%27%23E0FFE0%27,%27%23E0F8FF%27,%27%23FFE0F0%27,%27%23F0E0FF%27,%27%23FFF0E0%27,%27%23E0FFF0%27,%27%23F8E0FF%27,%27%23E0F0FF%27,%27%23FFE8F0%27,%27%23F0FFE0%27,%27%23E8F8FF%27,%27%23FFE0E8%27,%27%23E8FFE8%27,%27%23FFF5E0%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20r=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();r.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20u=Array.from(a).map(x);const%20v=h.filter(c=%3E!u.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20s(n,e,r)%7Bvar%20p,k,d,m,b,clone;k=0;if(n.nodeType==3)%7Bp=n.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bd=document.createElement(%22SPAN%22);d.style.backgroundColor=l;d.setAttribute(%27data-highlight-term%27,t);m=n.splitText(p);b=m.splitText(r);clone=m.cloneNode(!0);d.appendChild(clone);m.parentNode.replaceChild(d,m);%2B%2Bc;k=1%7D%7Delse%20if(n.nodeType==1%26%26n.childNodes%26%26n.tagName.toUpperCase()!=%22SCRIPT%22%26%26n.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cn.childNodes.length;%2B%2Bi)%7Bi=i%2Bs(n.childNodes[i],e,r)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;s(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22%7D)();">Classic 30 · v2.1</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bvar%20c=0,t,s=window.getSelection(),r=s.rangeCount%3E0?s.getRangeAt(0).cloneRange():null;t=s.toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23FFEB7F%27,%27%23DDA0DD%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%23FFB399%27,%27%2399FF99%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23CCFFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7Bt%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20u=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();u.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27)%7Dconst%20b=Array.from(a).map(x);const%20v=h.filter(c=%3E!b.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20n(d,e,f)%7Bvar%20p,k,m,q,b,c;k=0;if(d.nodeType==3)%7Bp=d.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bm=document.createElement(%22SPAN%22);m.style.backgroundColor=l;m.setAttribute(%27data-highlight-term%27,t);q=d.splitText(p);b=q.splitText(f);c=q.cloneNode(!0);m.appendChild(c);q.parentNode.replaceChild(m,q);%2B%2Bc;k=1%7D%7Delse%20if(d.nodeType==1%26%26d.childNodes%26%26d.tagName.toUpperCase()!=%22SCRIPT%22%26%26d.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cd.childNodes.length;%2B%2Bi)%7Bi%2B=n(d.childNodes[i],e,f)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;n(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22;if(r)%7Bs.removeAllRanges();s.addRange(r)%7D%7D)();">Pastel Palettes</a>
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20c=0,t,s=window.getSelection(),r=s.rangeCount%3E0?s.getRangeAt(0).cloneRange():null;t=s.toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23FFEB7F%27,%27%23DDA0DD%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%23FFB399%27,%27%2399FF99%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23CCFFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20u=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();u.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20b=Array.from(a).map(x);const%20v=h.filter(c=%3E!b.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20n(d,e,f)%7Bvar%20p,k,m,q,b,clone;k=0;if(d.nodeType==3)%7Bp=d.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bm=document.createElement(%22SPAN%22);m.style.backgroundColor=l;m.setAttribute(%27data-highlight-term%27,t);q=d.splitText(p);b=q.splitText(f);clone=q.cloneNode(!0);m.appendChild(clone);q.parentNode.replaceChild(m,q);%2B%2Bc;k=1%7D%7Delse%20if(d.nodeType==1%26%26d.childNodes%26%26d.tagName.toUpperCase()!=%22SCRIPT%22%26%26d.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cd.childNodes.length;%2B%2Bi)%7Bi%2B=n(d.childNodes[i],e,f)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;n(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22;if(r)%7Bs.removeAllRanges();s.addRange(r)%7D%7D)();">Pastel Palettes</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -25,9 +240,18 @@
 </div>
 </div>
 <section>
-<h2>How to use it</h2>
-<p>Select a phrase before running the bookmarklet or enter it when prompted. Matches stay on the page until you reload it. Text split across different elements can be missed. Try the larger palette to distinguish more terms.</p>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Select a phrase before running the bookmarklet or enter it when prompted. Matches stay on the page until you reload it. Text split across different elements can be missed. Classic 30 uses the original 30 shades and tries to avoid colors already on the page. The two original versions choose a color at random each time.</p>
 <h3>Try it here</h3><p class="sample">Select “page” in this paragraph, then click the dark button. Every matching word on the page should light up. Reload the page to clear the marks.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Standard</li>
+<li><a href="../Versions/pastel-palettes-v2.html">30 shades</a> — Highlight matching phrases using a palette of 30 soft background colors.</li>
+<li><a href="../Versions/pastel-palettes-v3.html">C2</a> — Choose a random color from the C2 pastel palette for each phrase.</li>
+<li><a href="../Versions/pastel-palettes-v4.html">Original 9 shades</a> — Pick one of the original nine pastel backgrounds at random for matching text.</li>
+<li><a href="../Versions/pastel-palettes-v5.html">Original 30 shades</a> — Pick one of the original 30 backgrounds at random without tracking previous colors.</li>
+<li><a href="../Versions/pastel-palettes-v6.html">Classic 30 · v2.1</a> — Select from the classic 30 shades, favoring colors that are not already in use.</li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -38,9 +262,77 @@
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
 <li>Edit the bookmark, name it <strong>Pastel Palettes</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
-<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20c=0,t,s=window.getSelection(),r=s.rangeCount%3E0?s.getRangeAt(0).cloneRange():null;t=s.toString().trim();if(t==null%7C%7Ct.length==0)%7Bt=prompt(%22Search%20phrase:%22,%22%22);if(t==null%7C%7Ct.length==0)return%7Dconst%20h=[%27%23FFD280%27,%27%2390EE90%27,%27%2387CEFA%27,%27%23FFB6C1%27,%27%23FFEB7F%27,%27%23DDA0DD%27,%27%2380FFEF%27,%27%23B5B5FF%27,%27%23FFB399%27,%27%2399FF99%27,%27%23FFB3E6%27,%27%23E6B3FF%27,%27%23B3D9FF%27,%27%23CCFFB3%27,%27%23FFE0B3%27];const%20e=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(t)%7D%22]%60);e.forEach(h=%3E%7Bconst%20p=h.parentNode;p.replaceChild(document.createTextNode(h.textContent),h);p.normalize()%7D);const%20u=document.querySelectorAll(%27span[data-highlight-term]%27);const%20a=new%20Set();u.forEach(h=%3E%7Bif(h.getAttribute(%27data-highlight-term%27)!==t)%7Ba.add(h.style.backgroundColor)%7D%7D);function%20x(r)%7Bif(r.startsWith(%27%23%27))return%20r;const%20v=r.match(/%5Cd%2B/g);if(!v)return%27%23000000%27;return%27%23%27%2Bv.map(x=%3E%7Bconst%20h=parseInt(x).toString(16);return%20h.length===1?%270%27%2Bh:h%7D).join(%27%27).toUpperCase()%7Dconst%20b=Array.from(a).map(x);const%20v=h.filter(c=%3E!b.includes(c));const%20l=v.length%3E0?v[Math.floor(Math.random()*v.length)]:h[Math.floor(Math.random()*h.length)];function%20n(d,e,f)%7Bvar%20p,k,m,q,b,clone;k=0;if(d.nodeType==3)%7Bp=d.data.toUpperCase().indexOf(e);if(p%3E=0)%7Bm=document.createElement(%22SPAN%22);m.style.backgroundColor=l;m.setAttribute(%27data-highlight-term%27,t);q=d.splitText(p);b=q.splitText(f);clone=q.cloneNode(!0);m.appendChild(clone);q.parentNode.replaceChild(m,q);%2B%2Bc;k=1%7D%7Delse%20if(d.nodeType==1%26%26d.childNodes%26%26d.tagName.toUpperCase()!=%22SCRIPT%22%26%26d.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20i=0;i%3Cd.childNodes.length;%2B%2Bi)%7Bi%2B=n(d.childNodes[i],e,f)%7D%7Dreturn%20k%7Dwindow.status=%22Searching%20for%20%27%22%2Bt%2B%22%27...%22;n(document.body,t.toUpperCase(),t.length);window.status=%22Found%20%22%2Bc%2B%22%20occurrence%22%2B(c==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Bt%2B%22%27.%22;if(r)%7Bs.removeAllRanges();s.addRange(r)%7D%7D)();</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
 </section>
 <footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/pastel-palettes.html">View on GitHub</a></footer>
 </main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
 </body>
 </html>

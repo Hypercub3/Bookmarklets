@@ -1,15 +1,14 @@
 // Run with node tests/catalog.cjs. No bookmarklet code is executed.
 const {readFileSync, readdirSync} = require('node:fs');
-const {Script, runInNewContext} = require('node:vm');
+const {Script} = require('node:vm');
 const assert = require('node:assert/strict');
-const read = file => readFileSync(file,'utf8');
+const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const unescape = s => s.replaceAll('&#x27;',"'").replaceAll('&quot;','"')
   .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 const index = read('assets/catalog.js');
 new Script(index);
 new Script(read('assets/install.js'));
-const parser = index.slice(index.indexOf('function parse('),index.indexOf('let groups ='));
-const parse = runInNewContext('(' + parser.trim() + ')');
+const parse = require('../assets/catalog.js');
 const md = read('README.md');
 const sections = parse(md);
 const rows = sections.flatMap(section => section.rows);
@@ -24,6 +23,14 @@ for (const item of rows) {
   const options = [...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m => m[1]);
   const href = html.match(/(?:href|data-template)="(javascript:[^"]+)"/)?.[1];
   assert(href, item.path);
+  if (html.includes('<style data-installer>')) {
+    assert(!/<(?:link|script) [^>]*(?:src|href)=/i.test(html),item.path);
+    assert(html.includes('<style data-installer>\n'+read('assets/install.css').trimEnd()+'\n</style>'),item.path);
+    assert(html.includes('<script data-installer>\n'+read('assets/install.js').trimEnd()+'\n</script>'),item.path);
+    const raw = html.match(/<pre id="raw-code">(.*?)<\/pre>/)[1];
+    assert.equal(raw, html.includes('data-template=') ? '' : href, item.path);
+    assert.deepEqual([...html.matchAll(/<option value="[^"]+">([^<]+)<\/option>/g)].map(m=>unescape(m[1])),item.labels,item.path);
+  }
   if(options.length) assert.equal(options[0],href);
   assert.equal(item.labels.length,options.length,item.path);
   for (const attr of options.length ? options : [href]) {
@@ -34,3 +41,79 @@ for (const item of rows) {
   }
 }
 console.log(sections.length+' categories, '+rows.length+' pages, '+count+' bookmark URLs and '+rows.filter(r=>r.mark).length+' favorites verified.');
+
+const {runInNewContext} = require('node:vm');
+// Exercise the installer UI without running page-changing bookmarklets.
+async function checkInstaller(file, html, urls) {
+  const nodes = {};
+  for (const [,id] of html.matchAll(/ id="([\w-]+)"/g)) {
+    nodes['#'+id] = {
+      textContent:id, validity:{valid:false}, value:'',
+      getAttribute(key){return this[key] ?? null},
+      setAttribute(key,value){this[key]=value},
+      removeAttribute(key){delete this[key]},
+      addEventListener(type,handler){this[type]=handler},
+      focus(){}, select(){}
+    };
+  }
+  const link = nodes['#bm-link'], scheme = nodes['#scheme'];
+  const version = nodes['#version'];
+  const copy = nodes['#copy-btn'];
+  link[scheme ? 'data-template' : 'href'] = urls[0];
+  if (version) {
+    version.length = urls.length;
+    version.selectedIndex = 0;
+    version.value = urls[0];
+    version.selectedOptions = [{textContent:'Standard'}];
+  }
+  let copied;
+  const navigator = {clipboard:{writeText(text){copied=text}}};
+  const document = {querySelector:key=>nodes[key],execCommand:()=>false};
+  const inline = html.match(/<script data-installer>([^]*?)<\/script>/)[1];
+  runInNewContext(inline,{document,navigator,location:{protocol:'file:',hash:''}});
+  if (scheme) {
+    assert(copy.disabled && !link.href,file);
+    scheme.validity.valid=true;
+    scheme.value='obsidian';
+    scheme.input();
+  }
+  for (const [i,url] of urls.entries()) {
+    if (version) {
+      version.value=url;
+      version.selectedIndex=i;
+      version.change();
+    }
+    const expected = scheme ? url.replaceAll('yourprotocol','obsidian') : url;
+    assert.equal(link.href,expected,file);
+    assert.equal(nodes['#raw-code'].textContent,expected,file);
+    assert.equal(nodes['#source'].textContent,decodeURIComponent(expected.slice(11)),file);
+    await copy.click();
+    assert.equal(copied,expected,file);
+  }
+  navigator.clipboard = undefined;
+  await copy.click();
+  assert.equal(nodes['#manual'].value,link.href,file);
+  assert.equal(nodes['#manual'].hidden,false,file);
+}
+async function checkPages(){
+  const files = new Set();
+  for (const {path} of rows) {
+    const html=read(path);
+    if (!html.includes('<style data-installer>')) continue;
+    const options=[...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m=>m[1]);
+    const primary=html.match(/(?:href|data-template)="(javascript:[^"]+)"/)[1];
+    await checkInstaller(path,html,options.length?options:[primary]);
+    for (let i=1;i<options.length;i++) {
+      const file=path.replace('Bookmarklets/','Versions/').replace('.html','-v'+(i+1)+'.html');
+      assert(html.includes('href="../'+file+'"'),file);
+      const page=read(file);
+      assert(!page.includes('<select') && page.includes('href="../'+path+'"'),file);
+      assert.equal(page.match(/(?:href|data-template)="(javascript:[^"]+)"/)[1],options[i],file);
+      await checkInstaller(file,page,[options[i]]);
+      files.add(file);
+    }
+  }
+  assert.equal(files.size,readdirSync('Versions').filter(f=>f.endsWith('.html')).length);
+  console.log(files.size+' separate versions match their menus. Copy and manual fallback checks passed.');
+}
+checkPages().catch(error=>{ console.error(error); process.exitCode=1; });

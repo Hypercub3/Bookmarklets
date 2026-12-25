@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paired Palettes · Palette 2 · all colors · Bookmarklets</title>
+<meta name="description" content="Use the second pair of palettes, including neutral shades.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Color palettes</span>
+<h1>Paired Palettes · Palette 2 · all colors</h1>
+<p class="lead">Use the second pair of palettes, including neutral shades.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20count=0,text;const%20selection=window.getSelection(),originalRange=selection.rangeCount%3E0?selection.getRangeAt(0).cloneRange():null;text=selection.toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Dconst%20lightBgHighlights=[%27%23B2EBF2%27,%27%23FFCCBC%27,%27%23C8E6C9%27,%27%23E1BEE7%27,%27%23FFF59D%27,%27%23B3E5FC%27,%27%23F8BBD0%27,%27%23D7CCC8%27,%27%23CFD8DC%27,%27%23C5CAE9%27],darkBgHighlights=[%27%23006064%27,%27%23BF360C%27,%27%231B5E20%27,%27%236A1B9A%27,%27%23F57F17%27,%27%2301579B%27,%27%23AD1457%27,%27%234E342E%27,%27%2337474F%27,%27%23283593%27];function%20isDarkBackground(element)%7Btry%7Blet%20bgColor=window.getComputedStyle(element).backgroundColor,currentElement=element;while((bgColor===%22transparent%22%7C%7CbgColor===%22rgba(0,%200,%200,%200)%22)%26%26currentElement.parentElement%26%26currentElement.tagName!==%22HTML%22)%7BcurrentElement=currentElement.parentElement;bgColor=window.getComputedStyle(currentElement).backgroundColor;%7Dif(bgColor===%22transparent%22%7C%7CbgColor===%22rgba(0,%200,%200,%200)%22%7C%7C!bgColor)return%20false;const%20rgb=bgColor.match(/%5Cd%2B/g);if(!rgb)return%20false;const%20brightness=(parseInt(rgb[0])*299%2BparseInt(rgb[1])*587%2BparseInt(rgb[2])*114)/1000;return%20brightness%3C128;%7Dcatch(e)%7Bconsole.error(%22Error%20in%20background%20detection:%22,e);return%20false;%7D%7Dlet%20selectedNode=selection.anchorNode,isDark=isDarkBackground(selectedNode?selectedNode.parentElement:document.body),highlights=isDark?darkBgHighlights:lightBgHighlights;const%20existingHighlights=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(text)%7D%22]%60);existingHighlights.forEach(highlight=%3E%7Bconst%20parent=highlight.parentNode,textNode=document.createTextNode(highlight.textContent);parent.replaceChild(textNode,highlight);parent.normalize();%7D);const%20currentHighlights=document.querySelectorAll(%22span[data-highlight-term]%22),activeColors=new%20Set;currentHighlights.forEach(highlight=%3E%7Bif(highlight.getAttribute(%22data-highlight-term%22)!==text)activeColors.add(highlight.style.backgroundColor);%7D);function%20rgbToHex(rgb)%7Btry%7Bif(rgb.startsWith(%22%23%22))return%20rgb;const%20values=rgb.match(/%5Cd%2B/g);if(!values)return%22%23000000%22;return%22%23%22%2Bvalues.map(x=%3E%7Bconst%20hex=parseInt(x).toString(16);return%20hex.length===1?%220%22%2Bhex:hex;%7D).join(%22%22);%7Dcatch(e)%7Breturn%22%23000000%22;%7D%7Dconst%20usedColors=Array.from(activeColors).map(rgbToHex),availableColors=highlights.filter(color=%3E!usedColors.includes(color)),highlightColor=availableColors.length%3E0?availableColors[Math.floor(Math.random()*availableColors.length)]:highlights[Math.floor(Math.random()*highlights.length)];function%20getTextColor(bgColor)%7Btry%7Bconst%20hex=bgColor.replace(%22%23%22,%22%22),r=parseInt(hex.substr(0,2),16),g=parseInt(hex.substr(2,2),16),b=parseInt(hex.substr(4,2),16),brightness=(r*299%2Bg*587%2Bb*114)/1000;return%20brightness%3E128?%22%23000000%22:%22%23FFFFFF%22;%7Dcatch(e)%7Breturn%20isDark?%22%23FFFFFF%22:%22%23000000%22;%7D%7Dfunction%20searchWithinNode(node,searchText,len,color)%7Btry%7Bif(!node%7C%7C!node.textContent%7C%7Cnode.textContent.trim()===%22%22)return%200;var%20pos,skip=0;if(node.nodeType===3)%7Bconst%20nodeText=node.data.toUpperCase();searchText=searchText.toUpperCase();pos=nodeText.indexOf(searchText);if(pos%3E=0)%7Bconst%20spannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=color;spannode.style.color=getTextColor(color);spannode.setAttribute(%22data-highlight-term%22,text);const%20middlebit=node.splitText(pos),endbit=middlebit.splitText(len),middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);count%2B%2B;skip=1;%7D%7Delse%20if(node.nodeType===1%26%26node.childNodes%26%26!/(script%7Cstyle%7Ctextarea)/i.test(node.tagName))%7Bfor(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)i%2B=searchWithinNode(node.childNodes[i],searchText,len,color);%7D%7Dcatch(e)%7Bconsole.error(%22Error%20in%20searchWithinNode:%22,e);return%200;%7Dreturn%20skip;%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text,text.length,highlightColor);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;if(originalRange)%7Bselection.removeAllRanges();selection.addRange(originalRange);%7D%7D)();">Paired Palettes · Palette 2 · all colors</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3><p>Use the second pair of palettes, including neutral shades.</p>
+<h3>Try it here</h3><p class="sample">Select “page” in this paragraph, then click the dark button. Every matching word on the page should light up. Reload the page to clear the marks.</p>
+<p><a href="../Bookmarklets/paired.html">See all versions of Paired Palettes</a></p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Paired Palettes · Palette 2 · all colors</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20count=0,text;const%20selection=window.getSelection(),originalRange=selection.rangeCount%3E0?selection.getRangeAt(0).cloneRange():null;text=selection.toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Dconst%20lightBgHighlights=[%27%23B2EBF2%27,%27%23FFCCBC%27,%27%23C8E6C9%27,%27%23E1BEE7%27,%27%23FFF59D%27,%27%23B3E5FC%27,%27%23F8BBD0%27,%27%23D7CCC8%27,%27%23CFD8DC%27,%27%23C5CAE9%27],darkBgHighlights=[%27%23006064%27,%27%23BF360C%27,%27%231B5E20%27,%27%236A1B9A%27,%27%23F57F17%27,%27%2301579B%27,%27%23AD1457%27,%27%234E342E%27,%27%2337474F%27,%27%23283593%27];function%20isDarkBackground(element)%7Btry%7Blet%20bgColor=window.getComputedStyle(element).backgroundColor,currentElement=element;while((bgColor===%22transparent%22%7C%7CbgColor===%22rgba(0,%200,%200,%200)%22)%26%26currentElement.parentElement%26%26currentElement.tagName!==%22HTML%22)%7BcurrentElement=currentElement.parentElement;bgColor=window.getComputedStyle(currentElement).backgroundColor;%7Dif(bgColor===%22transparent%22%7C%7CbgColor===%22rgba(0,%200,%200,%200)%22%7C%7C!bgColor)return%20false;const%20rgb=bgColor.match(/%5Cd%2B/g);if(!rgb)return%20false;const%20brightness=(parseInt(rgb[0])*299%2BparseInt(rgb[1])*587%2BparseInt(rgb[2])*114)/1000;return%20brightness%3C128;%7Dcatch(e)%7Bconsole.error(%22Error%20in%20background%20detection:%22,e);return%20false;%7D%7Dlet%20selectedNode=selection.anchorNode,isDark=isDarkBackground(selectedNode?selectedNode.parentElement:document.body),highlights=isDark?darkBgHighlights:lightBgHighlights;const%20existingHighlights=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(text)%7D%22]%60);existingHighlights.forEach(highlight=%3E%7Bconst%20parent=highlight.parentNode,textNode=document.createTextNode(highlight.textContent);parent.replaceChild(textNode,highlight);parent.normalize();%7D);const%20currentHighlights=document.querySelectorAll(%22span[data-highlight-term]%22),activeColors=new%20Set;currentHighlights.forEach(highlight=%3E%7Bif(highlight.getAttribute(%22data-highlight-term%22)!==text)activeColors.add(highlight.style.backgroundColor);%7D);function%20rgbToHex(rgb)%7Btry%7Bif(rgb.startsWith(%22%23%22))return%20rgb;const%20values=rgb.match(/%5Cd%2B/g);if(!values)return%22%23000000%22;return%22%23%22%2Bvalues.map(x=%3E%7Bconst%20hex=parseInt(x).toString(16);return%20hex.length===1?%220%22%2Bhex:hex;%7D).join(%22%22);%7Dcatch(e)%7Breturn%22%23000000%22;%7D%7Dconst%20usedColors=Array.from(activeColors).map(rgbToHex),availableColors=highlights.filter(color=%3E!usedColors.includes(color)),highlightColor=availableColors.length%3E0?availableColors[Math.floor(Math.random()*availableColors.length)]:highlights[Math.floor(Math.random()*highlights.length)];function%20getTextColor(bgColor)%7Btry%7Bconst%20hex=bgColor.replace(%22%23%22,%22%22),r=parseInt(hex.substr(0,2),16),g=parseInt(hex.substr(2,2),16),b=parseInt(hex.substr(4,2),16),brightness=(r*299%2Bg*587%2Bb*114)/1000;return%20brightness%3E128?%22%23000000%22:%22%23FFFFFF%22;%7Dcatch(e)%7Breturn%20isDark?%22%23FFFFFF%22:%22%23000000%22;%7D%7Dfunction%20searchWithinNode(node,searchText,len,color)%7Btry%7Bif(!node%7C%7C!node.textContent%7C%7Cnode.textContent.trim()===%22%22)return%200;var%20pos,skip=0;if(node.nodeType===3)%7Bconst%20nodeText=node.data.toUpperCase();searchText=searchText.toUpperCase();pos=nodeText.indexOf(searchText);if(pos%3E=0)%7Bconst%20spannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=color;spannode.style.color=getTextColor(color);spannode.setAttribute(%22data-highlight-term%22,text);const%20middlebit=node.splitText(pos),endbit=middlebit.splitText(len),middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);count%2B%2B;skip=1;%7D%7Delse%20if(node.nodeType===1%26%26node.childNodes%26%26!/(script%7Cstyle%7Ctextarea)/i.test(node.tagName))%7Bfor(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)i%2B=searchWithinNode(node.childNodes[i],searchText,len,color);%7D%7Dcatch(e)%7Bconsole.error(%22Error%20in%20searchWithinNode:%22,e);return%200;%7Dreturn%20skip;%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text,text.length,highlightColor);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;if(originalRange)%7Bselection.removeAllRanges();selection.addRange(originalRange);%7D%7D)();</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/paired-v3.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
