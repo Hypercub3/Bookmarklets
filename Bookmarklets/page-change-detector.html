@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Change Detector · Bookmarklets</title>
+<meta name="description" content="Save a text snapshot and compare it on your next visit. See added and removed lines in color.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Reading &amp; navigation</span>
+<h1>Page Change Detector</h1>
+<p class="lead">Save a text snapshot and compare it on your next visit. See added and removed lines in color.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" data-helpers="panel storage" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20ui%20%3D%20panel('changes'%2C%20'Page%20Change%20Detector')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Aconst%20current%20%3D%20document.body.innerText.split(%2F%5Cn%2B%2F).map(s%20%3D%3E%20s.trim()).filter(Boolean)%3B%0Aif%20(!current.length)%20%7B%0A%20%20ui.status.textContent%20%3D%20'No%20visible%20text%20found.%20Try%20again%20after%20the%20page%20loads.'%3B%0A%20%20return%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(%7Btime%3ADate.now()%2C%20lines%3Acurrent%7D))%20%7B%0A%20%20%20%20ui.body.replaceChildren()%3B%0A%20%20%20%20ui.status.textContent%20%3D%20'Snapshot%20saved.%20Run%20again%20to%20compare%20this%20page.'%3B%0A%20%20%20%20ui.actions.replaceChildren()%3B%0A%20%20%20%20forget()%3B%0A%20%20%7D%0A%7D%0Afunction%20forget()%20%7B%0A%20%20button(ui.actions%2C%20'Delete%20snapshot'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(store.write(null))%20ui.close()%3B%0A%20%20%7D)%3B%0A%7D%0Aconst%20before%20%3D%20store.saved%3F.lines%3B%0Aif%20(!Array.isArray(before))%20%7B%0A%20%20ui.status.textContent%20%3D%20'Save%20visible%20page%20text%20in%20this%20site%E2%80%99s%20local%20storage%3F%20The%20site%20can%20read%20it.%20Avoid%20sensitive%20pages.'%3B%0A%20%20button(ui.actions%2C%20'Save%20snapshot'%2C%20save)%3B%0A%20%20return%3B%0A%7D%0A%2F%2F%20Match%20repeated%20lines%20in%20occurrence%20order%2C%20then%20find%20an%20increasing%20sequence%0A%2F%2F%20of%20old%20line%20numbers.%20This%20avoids%20a%20quadratic%20matrix%20on%20long%20articles.%0Aconst%20positions%20%3D%20new%20Map()%3B%0Abefore.forEach((line%2C%20i)%20%3D%3E%20%7B%0A%20%20if%20(!positions.has(line))%20positions.set(line%2C%20%5B%5D)%3B%0A%20%20positions.get(line).push(i)%3B%0A%7D)%3B%0Aconst%20tails%20%3D%20%5B%5D%3B%0Afor%20(let%20j%20%3D%20current.length%20-%201%3B%20j%20%3E%3D%200%3B%20j--)%20%7B%0A%20%20const%20i%20%3D%20positions.get(current%5Bj%5D)%3F.pop()%3B%0A%20%20if%20(i%20%3D%3D%3D%20undefined)%20continue%3B%0A%20%20let%20low%20%3D%200%2C%20high%20%3D%20tails.length%3B%0A%20%20while%20(low%20%3C%20high)%20%7B%0A%20%20%20%20const%20mid%20%3D%20(low%20%2B%20high)%20%3E%3E%201%3B%0A%20%20%20%20if%20(tails%5Bmid%5D.i%20%3E%20i)%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20else%20high%20%3D%20mid%3B%0A%20%20%7D%0A%20%20tails%5Blow%5D%20%3D%20%7Bi%2C%20j%2C%20next%3Atails%5Blow%20-%201%5D%7D%3B%0A%7D%0Aconst%20added%20%3D%20current.length%20-%20tails.length%3B%0Aconst%20deleted%20%3D%20before.length%20-%20tails.length%3B%0Anode(ui.body%2C%20'p'%2C%20'Compared%20with%20'%20%2B%20new%20Date(store.saved.time).toLocaleString())%3B%0Aui.status.textContent%20%3D%20added%20%7C%7C%20deleted%20%3F%20added%20%2B%20'%20added%20%C2%B7%20'%20%2B%20deleted%20%2B%20'%20removed'%20%3A%20'No%20text%20changes.'%3B%0Aconst%20changes%20%3D%20node(ui.body%2C%20'div')%3B%0Achanges.style.cssText%20%3D%20'max-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain'%3B%0Afunction%20line(text%2C%20add)%20%7B%0A%20%20const%20entry%20%3D%20node(changes%2C%20'p'%2C%20(add%20%3F%20'%2B%20'%20%3A%20'%E2%88%92%20')%20%2B%20text)%3B%0A%20%20entry.style.cssText%20%3D%20'margin%3A3px%200%3Bpadding%3A6px%3Bborder-radius%3A5px%3B'%20%2B%0A%20%20%20%20(add%20%3F%20'background%3A%23dcfce7%3Bcolor%3A%2314532d'%20%3A%20'background%3A%23fee2e2%3Bcolor%3A%23881337%3Btext-decoration%3Aline-through')%3B%0A%7D%0Alet%20i%20%3D%200%2C%20j%20%3D%200%3B%0Afor%20(let%20match%20%3D%20tails.at(-1)%3B%20%3B%20match%20%3D%20match.next)%20%7B%0A%20%20while%20(i%20%3C%20(match%3F.i%20%3F%3F%20before.length))%20line(before%5Bi%2B%2B%5D%2C%20false)%3B%0A%20%20while%20(j%20%3C%20(match%3F.j%20%3F%3F%20current.length))%20line(current%5Bj%2B%2B%5D%2C%20true)%3B%0A%20%20if%20(!match)%20break%3B%0A%20%20i%2B%2B%3B%20j%2B%2B%3B%0A%7D%0Abutton(ui.actions%2C%20'Update%20snapshot'%2C%20save)%3B%0Aforget()%3B%0A%7D)()">Page Change Detector</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Choose Save snapshot. Run again after the page loads to see additions in green and deletions in red. Update snapshot replaces the saved comparison point. Delete snapshot clears it.</p>
+<p>Compares visible text on demand. Changing ads, timestamps and moved lines may appear as changes. This site can read its local storage, so avoid saving sensitive pages.</p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Page Change Detector</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20ui%20%3D%20panel('changes'%2C%20'Page%20Change%20Detector')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Aconst%20current%20%3D%20document.body.innerText.split(%2F%5Cn%2B%2F).map(s%20%3D%3E%20s.trim()).filter(Boolean)%3B%0Aif%20(!current.length)%20%7B%0A%20%20ui.status.textContent%20%3D%20'No%20visible%20text%20found.%20Try%20again%20after%20the%20page%20loads.'%3B%0A%20%20return%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(%7Btime%3ADate.now()%2C%20lines%3Acurrent%7D))%20%7B%0A%20%20%20%20ui.body.replaceChildren()%3B%0A%20%20%20%20ui.status.textContent%20%3D%20'Snapshot%20saved.%20Run%20again%20to%20compare%20this%20page.'%3B%0A%20%20%20%20ui.actions.replaceChildren()%3B%0A%20%20%20%20forget()%3B%0A%20%20%7D%0A%7D%0Afunction%20forget()%20%7B%0A%20%20button(ui.actions%2C%20'Delete%20snapshot'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(store.write(null))%20ui.close()%3B%0A%20%20%7D)%3B%0A%7D%0Aconst%20before%20%3D%20store.saved%3F.lines%3B%0Aif%20(!Array.isArray(before))%20%7B%0A%20%20ui.status.textContent%20%3D%20'Save%20visible%20page%20text%20in%20this%20site%E2%80%99s%20local%20storage%3F%20The%20site%20can%20read%20it.%20Avoid%20sensitive%20pages.'%3B%0A%20%20button(ui.actions%2C%20'Save%20snapshot'%2C%20save)%3B%0A%20%20return%3B%0A%7D%0A%2F%2F%20Match%20repeated%20lines%20in%20occurrence%20order%2C%20then%20find%20an%20increasing%20sequence%0A%2F%2F%20of%20old%20line%20numbers.%20This%20avoids%20a%20quadratic%20matrix%20on%20long%20articles.%0Aconst%20positions%20%3D%20new%20Map()%3B%0Abefore.forEach((line%2C%20i)%20%3D%3E%20%7B%0A%20%20if%20(!positions.has(line))%20positions.set(line%2C%20%5B%5D)%3B%0A%20%20positions.get(line).push(i)%3B%0A%7D)%3B%0Aconst%20tails%20%3D%20%5B%5D%3B%0Afor%20(let%20j%20%3D%20current.length%20-%201%3B%20j%20%3E%3D%200%3B%20j--)%20%7B%0A%20%20const%20i%20%3D%20positions.get(current%5Bj%5D)%3F.pop()%3B%0A%20%20if%20(i%20%3D%3D%3D%20undefined)%20continue%3B%0A%20%20let%20low%20%3D%200%2C%20high%20%3D%20tails.length%3B%0A%20%20while%20(low%20%3C%20high)%20%7B%0A%20%20%20%20const%20mid%20%3D%20(low%20%2B%20high)%20%3E%3E%201%3B%0A%20%20%20%20if%20(tails%5Bmid%5D.i%20%3E%20i)%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20else%20high%20%3D%20mid%3B%0A%20%20%7D%0A%20%20tails%5Blow%5D%20%3D%20%7Bi%2C%20j%2C%20next%3Atails%5Blow%20-%201%5D%7D%3B%0A%7D%0Aconst%20added%20%3D%20current.length%20-%20tails.length%3B%0Aconst%20deleted%20%3D%20before.length%20-%20tails.length%3B%0Anode(ui.body%2C%20'p'%2C%20'Compared%20with%20'%20%2B%20new%20Date(store.saved.time).toLocaleString())%3B%0Aui.status.textContent%20%3D%20added%20%7C%7C%20deleted%20%3F%20added%20%2B%20'%20added%20%C2%B7%20'%20%2B%20deleted%20%2B%20'%20removed'%20%3A%20'No%20text%20changes.'%3B%0Aconst%20changes%20%3D%20node(ui.body%2C%20'div')%3B%0Achanges.style.cssText%20%3D%20'max-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain'%3B%0Afunction%20line(text%2C%20add)%20%7B%0A%20%20const%20entry%20%3D%20node(changes%2C%20'p'%2C%20(add%20%3F%20'%2B%20'%20%3A%20'%E2%88%92%20')%20%2B%20text)%3B%0A%20%20entry.style.cssText%20%3D%20'margin%3A3px%200%3Bpadding%3A6px%3Bborder-radius%3A5px%3B'%20%2B%0A%20%20%20%20(add%20%3F%20'background%3A%23dcfce7%3Bcolor%3A%2314532d'%20%3A%20'background%3A%23fee2e2%3Bcolor%3A%23881337%3Btext-decoration%3Aline-through')%3B%0A%7D%0Alet%20i%20%3D%200%2C%20j%20%3D%200%3B%0Afor%20(let%20match%20%3D%20tails.at(-1)%3B%20%3B%20match%20%3D%20match.next)%20%7B%0A%20%20while%20(i%20%3C%20(match%3F.i%20%3F%3F%20before.length))%20line(before%5Bi%2B%2B%5D%2C%20false)%3B%0A%20%20while%20(j%20%3C%20(match%3F.j%20%3F%3F%20current.length))%20line(current%5Bj%2B%2B%5D%2C%20true)%3B%0A%20%20if%20(!match)%20break%3B%0A%20%20i%2B%2B%3B%20j%2B%2B%3B%0A%7D%0Abutton(ui.actions%2C%20'Update%20snapshot'%2C%20save)%3B%0Aforget()%3B%0A%7D)()</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/page-change-detector.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

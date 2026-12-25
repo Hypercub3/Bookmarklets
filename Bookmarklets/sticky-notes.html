@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Notes · Bookmarklets</title>
+<meta name="description" content="Write, color and resize sticky notes. Run again to reopen them on your next visit.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Reading &amp; navigation</span>
+<h1>Sticky Notes</h1>
+<p class="lead">Write, color and resize sticky notes. Run again to reopen them on your next visit.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" data-helpers="panel storage" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20existing%20%3D%20document.getElementById('hc-notes')%3B%0Aif%20(existing%3F.shadowRoot)%20%7B%0A%20%20existing.shadowRoot.querySelector('.close').click()%3B%0A%20%20return%3B%0A%7D%0Aconst%20ui%20%3D%20panel('notes'%2C%20'Sticky%20Notes')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Anode(ui.root%2C%20'style'%2C%20%60%0A%20%20article%7Bposition%3Afixed%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Bcolor%3A%23242735%3Bbox-shadow%3A0%206px%2024px%20%2338270035%3B%0A%20%20%20%20border%3A1px%20solid%20%23161e3033%3Bborder-radius%3A12px%3Bpadding%3A8px%3B%0A%20%20%20%20font%3A14px%2F1.45%20system-ui%3Bmax-height%3Acalc(100dvh%20-%2016px)%3Boverflow%3Aauto%7D%0A%20%20article%20header%7Bflex-wrap%3Anowrap%3Bfont-size%3A14px%7D%0A%20%20article%20strong%7Bpadding%3A8px%3Bflex%3A1%3Btouch-action%3Anone%3Bcursor%3Amove%3Buser-select%3Anone%7D%0A%20%20article%20button%7Bbackground%3A%23ffffff80%3Bcolor%3Ainherit%7D%0A%20%20article%20textarea%7Bflex%3A1%3Bmin-height%3A42px%3Bbackground%3Atransparent%3Bborder%3A0%3Bcolor%3Ainherit%3Bfont-size%3A16px%3Bresize%3Anone%7D%0A%20%20article%20footer%7Bgap%3A0%3Bflex-wrap%3Anowrap%7D%0A%20%20article%20footer%20button%7Bbackground%3Atransparent%3Bmin-width%3A0%3Bpadding%3A0%3Bwidth%3A34px%3Bheight%3A34px%3Bfont-size%3A18px%7D%0A%20%20article%20footer%20button%3Ahover%7Bbackground%3A%23ffffff99%7D%0A%20%20.swatch%3Abefore%7Bcontent%3A%22%22%3Bdisplay%3Ablock%3Bborder-radius%3A50%25%3Bmargin%3Aauto%3Bbackground%3Avar(--color)%3B%0A%20%20%20%20width%3A19px%3Bheight%3A19px%3Bborder%3A1px%20solid%20%23151d384d%7D%0A%20%20.swatch%5Baria-pressed%3Dtrue%5D%3Abefore%7Boutline%3A2px%20solid%20%2329364c%3Boutline-offset%3A2px%7D%0A%20%20.resize%7Bmargin-left%3Aauto%3Btouch-action%3Anone%3Bcursor%3Anwse-resize%7D%0A%60)%3B%0Aconst%20colors%20%3D%20%7BYellow%3A'%23fff3b6'%2C%20Mint%3A'%23cdf4d9'%2C%20Sky%3A'%23cee7ff'%2C%20Lavender%3A'%23e4dcff'%2C%20Rose%3A'%23ffd7df'%7D%3B%0Aconst%20notes%20%3D%20new%20Map()%3B%0Alet%20topLayer%20%3D%201%3B%0Afunction%20bringForward(card)%20%7B%0A%20%20card.style.zIndex%20%3D%20%2B%2BtopLayer%3B%0A%20%20card.querySelector('textarea').focus(%7BpreventScroll%3Atrue%7D)%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(notes.size%20%3F%20%5B...notes.values()%5D%20%3A%20null))%0A%20%20%20%20ui.status.textContent%20%3D%20notes.size%20%3F%20'Saved%20on%20this%20site.%20Drag%20a%20title%20to%20move%20a%20note.'%20%3A%20'No%20notes%20saved.'%3B%0A%7D%0Afunction%20place(card%2C%20note)%20%7B%0A%20%20card.style.width%20%3D%20Math.min(innerWidth%20-%2016%2C%20Math.max(228%2C%20note.width))%20%2B%20'px'%3B%0A%20%20card.style.height%20%3D%20Math.min(innerHeight%20-%2016%2C%20Math.max(158%2C%20note.height))%20%2B%20'px'%3B%0A%20%20note.x%20%3D%20Math.max(8%2C%20Math.min(note.x%2C%20innerWidth%20-%20card.offsetWidth%20-%208))%3B%0A%20%20note.y%20%3D%20Math.max(8%2C%20Math.min(note.y%2C%20innerHeight%20-%20card.offsetHeight%20-%208))%3B%0A%20%20card.style.left%20%3D%20note.x%20%2B%20'px'%3B%0A%20%20card.style.top%20%3D%20note.y%20%2B%20'px'%3B%0A%7D%0Afunction%20add(data)%20%7B%0A%20%20const%20note%20%3D%20%7Bx%3Adata%3F.x%20%3F%3F%2016%2C%20y%3Adata%3F.y%20%3F%3F%2016%2C%20text%3Adata%3F.text%20%7C%7C%20''%7D%3B%0A%20%20note.width%20%3D%20Number.isFinite(data%3F.width)%20%3F%20data.width%20%3A%20268%3B%0A%20%20note.height%20%3D%20Number.isFinite(data%3F.height)%20%3F%20data.height%20%3A%20220%3B%0A%20%20note.color%20%3D%20Object.hasOwn(colors%2C%20data%3F.color)%20%3F%20data.color%20%3A%20'Yellow'%3B%0A%20%20const%20card%20%3D%20node(ui.root%2C%20'article')%3B%0A%20%20notes.set(card%2C%20note)%3B%0A%20%20const%20head%20%3D%20node(card%2C%20'header')%3B%0A%20%20const%20drag%20%3D%20node(head%2C%20'strong'%2C%20'Sticky%20note')%3B%0A%20%20button(head%2C%20'Delete'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(note.text%20%26%26%20!confirm('Delete%20this%20note%3F'))%20return%3B%0A%20%20%20%20notes.delete(card)%3B%0A%20%20%20%20card.remove()%3B%0A%20%20%20%20save()%3B%0A%20%20%7D)%3B%0A%20%20const%20text%20%3D%20node(card%2C%20'textarea')%3B%0A%20%20text.setAttribute('aria-label'%2C%20'Note%20text')%3B%0A%20%20text.rows%20%3D%205%3B%0A%20%20text.placeholder%20%3D%20'Write%20a%20note%E2%80%A6'%3B%0A%20%20text.value%20%3D%20note.text%3B%0A%20%20text.oninput%20%3D%20()%20%3D%3E%20%7B%20note.text%20%3D%20text.value%3B%20save()%3B%20%7D%3B%0A%20%20const%20footer%20%3D%20node(card%2C%20'footer')%3B%0A%20%20function%20paint(name)%20%7B%0A%20%20%20%20note.color%20%3D%20name%3B%0A%20%20%20%20card.style.backgroundColor%20%3D%20colors%5Bname%5D%3B%0A%20%20%20%20for%20(const%20swatch%20of%20footer.querySelectorAll('.swatch'))%0A%20%20%20%20%20%20swatch.setAttribute('aria-pressed'%2C%20String(swatch.title%20%3D%3D%3D%20name))%3B%0A%20%20%7D%0A%20%20for%20(const%20%5Bname%2C%20color%5D%20of%20Object.entries(colors))%20%7B%0A%20%20%20%20const%20swatch%20%3D%20button(footer%2C%20''%2C%20()%20%3D%3E%20%7B%20paint(name)%3B%20save()%3B%20%7D)%3B%0A%20%20%20%20swatch.className%20%3D%20'swatch'%3B%0A%20%20%20%20swatch.style.setProperty('--color'%2C%20color)%3B%0A%20%20%20%20swatch.title%20%3D%20name%3B%0A%20%20%20%20swatch.setAttribute('aria-label'%2C%20name)%3B%0A%20%20%7D%0A%20%20paint(note.color)%3B%0A%20%20const%20grip%20%3D%20button(footer%2C%20'%E2%86%98'%2C%20()%20%3D%3E%20%7B%7D)%3B%0A%20%20grip.className%20%3D%20'resize'%3B%0A%20%20grip.title%20%3D%20'Resize%20with%20drag%20or%20arrow%20keys'%3B%0A%20%20grip.setAttribute('aria-label'%2C%20grip.title)%3B%0A%20%20function%20resize(w%2C%20h)%20%7B%0A%20%20%20%20note.width%20%3D%20Math.min(innerWidth%20-%20note.x%20-%208%2C%20Math.max(228%2C%20w))%3B%0A%20%20%20%20note.height%20%3D%20Math.min(innerHeight%20-%20note.y%20-%208%2C%20Math.max(158%2C%20h))%3B%0A%20%20%20%20place(card%2C%20note)%3B%0A%20%20%7D%0A%20%20grip.onkeydown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20step%20%3D%20%7BArrowLeft%3A%5B-16%2C0%5D%2C%20ArrowRight%3A%5B16%2C0%5D%2C%20ArrowUp%3A%5B0%2C-16%5D%2C%20ArrowDown%3A%5B0%2C16%5D%7D%5Bevent.key%5D%3B%0A%20%20%20%20if%20(!step)%20return%3B%0A%20%20%20%20event.preventDefault()%3B%0A%20%20%20%20resize(card.offsetWidth%20%2B%20step%5B0%5D%2C%20card.offsetHeight%20%2B%20step%5B1%5D)%3B%0A%20%20%20%20save()%3B%0A%20%20%7D%3B%0A%20%20grip.onpointerdown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20w%20%3D%20card.offsetWidth%2C%20h%20%3D%20card.offsetHeight%3B%0A%20%20%20%20grip.setPointerCapture(event.pointerId)%3B%0A%20%20%20%20grip.onpointermove%20%3D%20move%20%3D%3E%20resize(w%20%2B%20move.clientX%20-%20event.clientX%2C%20h%20%2B%20move.clientY%20-%20event.clientY)%3B%0A%20%20%20%20grip.onlostpointercapture%20%3D%20()%20%3D%3E%20%7B%20grip.onpointermove%20%3D%20null%3B%20save()%3B%20%7D%3B%0A%20%20%7D%3B%0A%20%20place(card%2C%20note)%3B%0A%20%20if%20(!data)%20%7B%0A%20%20%20%20const%20w%20%3D%20card.offsetWidth%2C%20h%20%3D%20card.offsetHeight%3B%0A%20%20%20%20const%20controls%20%3D%20ui.box.getBoundingClientRect()%3B%0A%20%20%20%20const%20occupied%20%3D%20%5B...notes.keys()%5D.filter(el%20%3D%3E%20el%20!%3D%3D%20card).map(el%20%3D%3E%20el.getBoundingClientRect())%3B%0A%20%20%20%20occupied.push(controls)%3B%0A%20%20%20%20const%20offset%20%3D%20notes.size%20%25%206%20*%2024%3B%0A%20%20%20%20note.x%20%2B%3D%20offset%3B%0A%20%20%20%20note.y%20%3D%20controls.bottom%20%2B%2014%20%2B%20offset%3B%0A%20%20%20%20%2F%2F%20Prefer%20empty%20space%2C%20then%20cascade%20on%20small%20or%20crowded%20screens.%0A%20%20%20%20outer%3A%20for%20(let%20y%20%3D%2012%3B%20y%20%2B%20h%20%3C%20innerHeight%3B%20y%20%2B%3D%20h%20%2B%2012)%20%7B%0A%20%20%20%20%20%20for%20(let%20x%20%3D%2012%3B%20x%20%2B%20w%20%3C%20innerWidth%3B%20x%20%2B%3D%20w%20%2B%2012)%20%7B%0A%20%20%20%20%20%20%20%20if%20(occupied.every(r%20%3D%3E%20x%2Bw%20%3C%3D%20r.left%20%7C%7C%20x%20%3E%3D%20r.right%20%7C%7C%20y%2Bh%20%3C%3D%20r.top%20%7C%7C%20y%20%3E%3D%20r.bottom))%20%7B%0A%20%20%20%20%20%20%20%20%20%20note.x%20%3D%20x%3B%0A%20%20%20%20%20%20%20%20%20%20note.y%20%3D%20y%3B%0A%20%20%20%20%20%20%20%20%20%20break%20outer%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20place(card%2C%20note)%3B%0A%20%20card.onpointerdown%20%3D%20()%20%3D%3E%20%7B%20card.style.zIndex%20%3D%20%2B%2BtopLayer%3B%20%7D%3B%0A%20%20drag.onpointerdown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20dx%20%3D%20event.clientX%20-%20note.x%2C%20dy%20%3D%20event.clientY%20-%20note.y%3B%0A%20%20%20%20drag.setPointerCapture(event.pointerId)%3B%0A%20%20%20%20drag.onpointermove%20%3D%20move%20%3D%3E%20%7B%0A%20%20%20%20%20%20note.x%20%3D%20move.clientX%20-%20dx%3B%0A%20%20%20%20%20%20note.y%20%3D%20move.clientY%20-%20dy%3B%0A%20%20%20%20%20%20place(card%2C%20note)%3B%0A%20%20%20%20%7D%3B%0A%20%20%20%20drag.onlostpointercapture%20%3D%20()%20%3D%3E%20%7B%20drag.onpointermove%20%3D%20null%3B%20save()%3B%20%7D%3B%0A%20%20%7D%3B%0A%20%20if%20(!data)%20bringForward(card)%3B%0A%7D%0Abutton(ui.actions%2C%20'New%20note'%2C%20()%20%3D%3E%20add())%3B%0Abutton(ui.actions%2C%20'Next%20note'%2C%20()%20%3D%3E%20%7B%0A%20%20const%20cards%20%3D%20%5B...notes.keys()%5D%3B%0A%20%20if%20(cards.length)%20bringForward(cards.reduce((a%2Cb)%20%3D%3E%20%2Ba.style.zIndex%20%3C%3D%20%2Bb.style.zIndex%20%3F%20a%20%3A%20b))%3B%0A%7D)%3B%0Aui.status.textContent%20%3D%20'Drag%20a%20title%20to%20move%20a%20note.%20This%20site%20can%20read%20saved%20notes.'%3B%0Aif%20(Array.isArray(store.saved)%20%26%26%20store.saved.length)%20%7B%0A%20%20for%20(const%20data%20of%20store.saved)%20if%20(typeof%20data%3F.text%20%3D%3D%3D%20'string'%20%26%26%20Number.isFinite(data.x)%20%26%26%20Number.isFinite(data.y))%20add(data)%3B%0A%7D%20else%20add()%3B%0Awindow.addEventListener('resize'%2C%20()%20%3D%3E%20%7B%0A%20%20for%20(const%20%5Bcard%2C%20note%5D%20of%20notes)%20place(card%2C%20note)%3B%0A%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%7D)()">Sticky Notes</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Type in a note and choose a color below it. Drag the title to move it. Drag the lower-right arrow to resize it, or focus the arrow and use the arrow keys.</p>
+<p>New note adds a card. Next note brings a covered one forward. Text, color, size and position save automatically. Close hides all notes until you run the bookmarklet again.</p>
+<p>Notes stay in this browser for this page. This site can read them. Avoid sensitive information. Delete removes an individual note and clearing site data removes all its notes.</p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Sticky Notes</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20existing%20%3D%20document.getElementById('hc-notes')%3B%0Aif%20(existing%3F.shadowRoot)%20%7B%0A%20%20existing.shadowRoot.querySelector('.close').click()%3B%0A%20%20return%3B%0A%7D%0Aconst%20ui%20%3D%20panel('notes'%2C%20'Sticky%20Notes')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Anode(ui.root%2C%20'style'%2C%20%60%0A%20%20article%7Bposition%3Afixed%3Bdisplay%3Aflex%3Bflex-direction%3Acolumn%3Bcolor%3A%23242735%3Bbox-shadow%3A0%206px%2024px%20%2338270035%3B%0A%20%20%20%20border%3A1px%20solid%20%23161e3033%3Bborder-radius%3A12px%3Bpadding%3A8px%3B%0A%20%20%20%20font%3A14px%2F1.45%20system-ui%3Bmax-height%3Acalc(100dvh%20-%2016px)%3Boverflow%3Aauto%7D%0A%20%20article%20header%7Bflex-wrap%3Anowrap%3Bfont-size%3A14px%7D%0A%20%20article%20strong%7Bpadding%3A8px%3Bflex%3A1%3Btouch-action%3Anone%3Bcursor%3Amove%3Buser-select%3Anone%7D%0A%20%20article%20button%7Bbackground%3A%23ffffff80%3Bcolor%3Ainherit%7D%0A%20%20article%20textarea%7Bflex%3A1%3Bmin-height%3A42px%3Bbackground%3Atransparent%3Bborder%3A0%3Bcolor%3Ainherit%3Bfont-size%3A16px%3Bresize%3Anone%7D%0A%20%20article%20footer%7Bgap%3A0%3Bflex-wrap%3Anowrap%7D%0A%20%20article%20footer%20button%7Bbackground%3Atransparent%3Bmin-width%3A0%3Bpadding%3A0%3Bwidth%3A34px%3Bheight%3A34px%3Bfont-size%3A18px%7D%0A%20%20article%20footer%20button%3Ahover%7Bbackground%3A%23ffffff99%7D%0A%20%20.swatch%3Abefore%7Bcontent%3A%22%22%3Bdisplay%3Ablock%3Bborder-radius%3A50%25%3Bmargin%3Aauto%3Bbackground%3Avar(--color)%3B%0A%20%20%20%20width%3A19px%3Bheight%3A19px%3Bborder%3A1px%20solid%20%23151d384d%7D%0A%20%20.swatch%5Baria-pressed%3Dtrue%5D%3Abefore%7Boutline%3A2px%20solid%20%2329364c%3Boutline-offset%3A2px%7D%0A%20%20.resize%7Bmargin-left%3Aauto%3Btouch-action%3Anone%3Bcursor%3Anwse-resize%7D%0A%60)%3B%0Aconst%20colors%20%3D%20%7BYellow%3A'%23fff3b6'%2C%20Mint%3A'%23cdf4d9'%2C%20Sky%3A'%23cee7ff'%2C%20Lavender%3A'%23e4dcff'%2C%20Rose%3A'%23ffd7df'%7D%3B%0Aconst%20notes%20%3D%20new%20Map()%3B%0Alet%20topLayer%20%3D%201%3B%0Afunction%20bringForward(card)%20%7B%0A%20%20card.style.zIndex%20%3D%20%2B%2BtopLayer%3B%0A%20%20card.querySelector('textarea').focus(%7BpreventScroll%3Atrue%7D)%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(notes.size%20%3F%20%5B...notes.values()%5D%20%3A%20null))%0A%20%20%20%20ui.status.textContent%20%3D%20notes.size%20%3F%20'Saved%20on%20this%20site.%20Drag%20a%20title%20to%20move%20a%20note.'%20%3A%20'No%20notes%20saved.'%3B%0A%7D%0Afunction%20place(card%2C%20note)%20%7B%0A%20%20card.style.width%20%3D%20Math.min(innerWidth%20-%2016%2C%20Math.max(228%2C%20note.width))%20%2B%20'px'%3B%0A%20%20card.style.height%20%3D%20Math.min(innerHeight%20-%2016%2C%20Math.max(158%2C%20note.height))%20%2B%20'px'%3B%0A%20%20note.x%20%3D%20Math.max(8%2C%20Math.min(note.x%2C%20innerWidth%20-%20card.offsetWidth%20-%208))%3B%0A%20%20note.y%20%3D%20Math.max(8%2C%20Math.min(note.y%2C%20innerHeight%20-%20card.offsetHeight%20-%208))%3B%0A%20%20card.style.left%20%3D%20note.x%20%2B%20'px'%3B%0A%20%20card.style.top%20%3D%20note.y%20%2B%20'px'%3B%0A%7D%0Afunction%20add(data)%20%7B%0A%20%20const%20note%20%3D%20%7Bx%3Adata%3F.x%20%3F%3F%2016%2C%20y%3Adata%3F.y%20%3F%3F%2016%2C%20text%3Adata%3F.text%20%7C%7C%20''%7D%3B%0A%20%20note.width%20%3D%20Number.isFinite(data%3F.width)%20%3F%20data.width%20%3A%20268%3B%0A%20%20note.height%20%3D%20Number.isFinite(data%3F.height)%20%3F%20data.height%20%3A%20220%3B%0A%20%20note.color%20%3D%20Object.hasOwn(colors%2C%20data%3F.color)%20%3F%20data.color%20%3A%20'Yellow'%3B%0A%20%20const%20card%20%3D%20node(ui.root%2C%20'article')%3B%0A%20%20notes.set(card%2C%20note)%3B%0A%20%20const%20head%20%3D%20node(card%2C%20'header')%3B%0A%20%20const%20drag%20%3D%20node(head%2C%20'strong'%2C%20'Sticky%20note')%3B%0A%20%20button(head%2C%20'Delete'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(note.text%20%26%26%20!confirm('Delete%20this%20note%3F'))%20return%3B%0A%20%20%20%20notes.delete(card)%3B%0A%20%20%20%20card.remove()%3B%0A%20%20%20%20save()%3B%0A%20%20%7D)%3B%0A%20%20const%20text%20%3D%20node(card%2C%20'textarea')%3B%0A%20%20text.setAttribute('aria-label'%2C%20'Note%20text')%3B%0A%20%20text.rows%20%3D%205%3B%0A%20%20text.placeholder%20%3D%20'Write%20a%20note%E2%80%A6'%3B%0A%20%20text.value%20%3D%20note.text%3B%0A%20%20text.oninput%20%3D%20()%20%3D%3E%20%7B%20note.text%20%3D%20text.value%3B%20save()%3B%20%7D%3B%0A%20%20const%20footer%20%3D%20node(card%2C%20'footer')%3B%0A%20%20function%20paint(name)%20%7B%0A%20%20%20%20note.color%20%3D%20name%3B%0A%20%20%20%20card.style.backgroundColor%20%3D%20colors%5Bname%5D%3B%0A%20%20%20%20for%20(const%20swatch%20of%20footer.querySelectorAll('.swatch'))%0A%20%20%20%20%20%20swatch.setAttribute('aria-pressed'%2C%20String(swatch.title%20%3D%3D%3D%20name))%3B%0A%20%20%7D%0A%20%20for%20(const%20%5Bname%2C%20color%5D%20of%20Object.entries(colors))%20%7B%0A%20%20%20%20const%20swatch%20%3D%20button(footer%2C%20''%2C%20()%20%3D%3E%20%7B%20paint(name)%3B%20save()%3B%20%7D)%3B%0A%20%20%20%20swatch.className%20%3D%20'swatch'%3B%0A%20%20%20%20swatch.style.setProperty('--color'%2C%20color)%3B%0A%20%20%20%20swatch.title%20%3D%20name%3B%0A%20%20%20%20swatch.setAttribute('aria-label'%2C%20name)%3B%0A%20%20%7D%0A%20%20paint(note.color)%3B%0A%20%20const%20grip%20%3D%20button(footer%2C%20'%E2%86%98'%2C%20()%20%3D%3E%20%7B%7D)%3B%0A%20%20grip.className%20%3D%20'resize'%3B%0A%20%20grip.title%20%3D%20'Resize%20with%20drag%20or%20arrow%20keys'%3B%0A%20%20grip.setAttribute('aria-label'%2C%20grip.title)%3B%0A%20%20function%20resize(w%2C%20h)%20%7B%0A%20%20%20%20note.width%20%3D%20Math.min(innerWidth%20-%20note.x%20-%208%2C%20Math.max(228%2C%20w))%3B%0A%20%20%20%20note.height%20%3D%20Math.min(innerHeight%20-%20note.y%20-%208%2C%20Math.max(158%2C%20h))%3B%0A%20%20%20%20place(card%2C%20note)%3B%0A%20%20%7D%0A%20%20grip.onkeydown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20step%20%3D%20%7BArrowLeft%3A%5B-16%2C0%5D%2C%20ArrowRight%3A%5B16%2C0%5D%2C%20ArrowUp%3A%5B0%2C-16%5D%2C%20ArrowDown%3A%5B0%2C16%5D%7D%5Bevent.key%5D%3B%0A%20%20%20%20if%20(!step)%20return%3B%0A%20%20%20%20event.preventDefault()%3B%0A%20%20%20%20resize(card.offsetWidth%20%2B%20step%5B0%5D%2C%20card.offsetHeight%20%2B%20step%5B1%5D)%3B%0A%20%20%20%20save()%3B%0A%20%20%7D%3B%0A%20%20grip.onpointerdown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20w%20%3D%20card.offsetWidth%2C%20h%20%3D%20card.offsetHeight%3B%0A%20%20%20%20grip.setPointerCapture(event.pointerId)%3B%0A%20%20%20%20grip.onpointermove%20%3D%20move%20%3D%3E%20resize(w%20%2B%20move.clientX%20-%20event.clientX%2C%20h%20%2B%20move.clientY%20-%20event.clientY)%3B%0A%20%20%20%20grip.onlostpointercapture%20%3D%20()%20%3D%3E%20%7B%20grip.onpointermove%20%3D%20null%3B%20save()%3B%20%7D%3B%0A%20%20%7D%3B%0A%20%20place(card%2C%20note)%3B%0A%20%20if%20(!data)%20%7B%0A%20%20%20%20const%20w%20%3D%20card.offsetWidth%2C%20h%20%3D%20card.offsetHeight%3B%0A%20%20%20%20const%20controls%20%3D%20ui.box.getBoundingClientRect()%3B%0A%20%20%20%20const%20occupied%20%3D%20%5B...notes.keys()%5D.filter(el%20%3D%3E%20el%20!%3D%3D%20card).map(el%20%3D%3E%20el.getBoundingClientRect())%3B%0A%20%20%20%20occupied.push(controls)%3B%0A%20%20%20%20const%20offset%20%3D%20notes.size%20%25%206%20*%2024%3B%0A%20%20%20%20note.x%20%2B%3D%20offset%3B%0A%20%20%20%20note.y%20%3D%20controls.bottom%20%2B%2014%20%2B%20offset%3B%0A%20%20%20%20%2F%2F%20Prefer%20empty%20space%2C%20then%20cascade%20on%20small%20or%20crowded%20screens.%0A%20%20%20%20outer%3A%20for%20(let%20y%20%3D%2012%3B%20y%20%2B%20h%20%3C%20innerHeight%3B%20y%20%2B%3D%20h%20%2B%2012)%20%7B%0A%20%20%20%20%20%20for%20(let%20x%20%3D%2012%3B%20x%20%2B%20w%20%3C%20innerWidth%3B%20x%20%2B%3D%20w%20%2B%2012)%20%7B%0A%20%20%20%20%20%20%20%20if%20(occupied.every(r%20%3D%3E%20x%2Bw%20%3C%3D%20r.left%20%7C%7C%20x%20%3E%3D%20r.right%20%7C%7C%20y%2Bh%20%3C%3D%20r.top%20%7C%7C%20y%20%3E%3D%20r.bottom))%20%7B%0A%20%20%20%20%20%20%20%20%20%20note.x%20%3D%20x%3B%0A%20%20%20%20%20%20%20%20%20%20note.y%20%3D%20y%3B%0A%20%20%20%20%20%20%20%20%20%20break%20outer%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20place(card%2C%20note)%3B%0A%20%20card.onpointerdown%20%3D%20()%20%3D%3E%20%7B%20card.style.zIndex%20%3D%20%2B%2BtopLayer%3B%20%7D%3B%0A%20%20drag.onpointerdown%20%3D%20event%20%3D%3E%20%7B%0A%20%20%20%20const%20dx%20%3D%20event.clientX%20-%20note.x%2C%20dy%20%3D%20event.clientY%20-%20note.y%3B%0A%20%20%20%20drag.setPointerCapture(event.pointerId)%3B%0A%20%20%20%20drag.onpointermove%20%3D%20move%20%3D%3E%20%7B%0A%20%20%20%20%20%20note.x%20%3D%20move.clientX%20-%20dx%3B%0A%20%20%20%20%20%20note.y%20%3D%20move.clientY%20-%20dy%3B%0A%20%20%20%20%20%20place(card%2C%20note)%3B%0A%20%20%20%20%7D%3B%0A%20%20%20%20drag.onlostpointercapture%20%3D%20()%20%3D%3E%20%7B%20drag.onpointermove%20%3D%20null%3B%20save()%3B%20%7D%3B%0A%20%20%7D%3B%0A%20%20if%20(!data)%20bringForward(card)%3B%0A%7D%0Abutton(ui.actions%2C%20'New%20note'%2C%20()%20%3D%3E%20add())%3B%0Abutton(ui.actions%2C%20'Next%20note'%2C%20()%20%3D%3E%20%7B%0A%20%20const%20cards%20%3D%20%5B...notes.keys()%5D%3B%0A%20%20if%20(cards.length)%20bringForward(cards.reduce((a%2Cb)%20%3D%3E%20%2Ba.style.zIndex%20%3C%3D%20%2Bb.style.zIndex%20%3F%20a%20%3A%20b))%3B%0A%7D)%3B%0Aui.status.textContent%20%3D%20'Drag%20a%20title%20to%20move%20a%20note.%20This%20site%20can%20read%20saved%20notes.'%3B%0Aif%20(Array.isArray(store.saved)%20%26%26%20store.saved.length)%20%7B%0A%20%20for%20(const%20data%20of%20store.saved)%20if%20(typeof%20data%3F.text%20%3D%3D%3D%20'string'%20%26%26%20Number.isFinite(data.x)%20%26%26%20Number.isFinite(data.y))%20add(data)%3B%0A%7D%20else%20add()%3B%0Awindow.addEventListener('resize'%2C%20()%20%3D%3E%20%7B%0A%20%20for%20(const%20%5Bcard%2C%20note%5D%20of%20notes)%20place(card%2C%20note)%3B%0A%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%7D)()</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/sticky-notes.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

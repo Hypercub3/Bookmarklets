@@ -34,6 +34,9 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 ### Reading & navigation
 
 - [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings in a collapsible outline that follows you as you scroll.
+- [Save Reading Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/save-reading-position.html) — Save your place on a page and run again to resume, update or forget it.
+- [Page Change Detector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-change-detector.html) — Save a text snapshot and compare it on your next visit. See added and removed lines in color.
+- [Sticky Notes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/sticky-notes.html) — Write, color and resize sticky notes. Run again to reopen them on your next visit.
 - [Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/auto-scroll.html) — Scroll down 500 pixels at a time while a long page loads more results. Run again to stop. · Versions: Standard / Stop button · quiet / Stop button · show summary / Stop button · 200 px
 - [Expand & Collapse](https://hypercub3.github.io/Bookmarklets/Bookmarklets/expand-collapse.html) — Toggle disclosure panels, dropdowns and accordion buttons across the page.
 - [Enable Context Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/context-menu.html) — Restore text selection and right-click on pages that suppress them.
@@ -82,6 +85,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Plain Crop](https://hypercub3.github.io/Bookmarklets/Bookmarklets/crop.html) — Strip the document head and replace the body with your selected content.
 - [Isolate Selection](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolate.html) — Put the selection in a centered column up to 800 pixels wide and try to preserve its styling. · Versions: Standard / Fit to selection
 - [Element Isolator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolator.html) — Hover to inspect page elements, then click to keep a section using its XPath. · Versions: Standard / Keyboard controls
+- [Remove Page Elements](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-page-elements.html) — Click to hide page elements temporarily. Undo the last change or restore everything.
 - [Invert Colors](https://hypercub3.github.io/Bookmarklets/Bookmarklets/invert-lightness.html) — Reverse the lightness of text, background and border colors throughout the page.
 - [Zap Style](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zap-style.html) — Disable the document’s stylesheets to see its underlying structure.
 - [Linearize](https://hypercub3.github.io/Bookmarklets/Bookmarklets/linearize.html) — Stack table cells and columns vertically and hide embedded media.
@@ -95,6 +99,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Clippable](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clippable.html) — Load Brett Terpstra’s Clippable script and stylesheet to simplify an article for copying.
 - [ClipR](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clipr.html) — Point to a section or table to outline it in red, then click to keep it for printing.
 - [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
+- [Copy as Markdown](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-markdown.html) — Copy selected text as Markdown with headings, links, lists, formatting and simple tables.
 - [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
 
 ### Images
@@ -119,9 +124,11 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Search Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-links.html) — Find links whose text or address contains a phrase and list them in a pop-up.
 - [Link Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-audit.html) — Compare link text with accessible names, flag possible issues and highlight links on the page.
 - [Open Selected Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/selected-links.html) — Count links in your selection and ask before opening them in separate windows.
+- [Copy Selected Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-selected-links.html) — Copy unique links from selected text as URLs, Markdown, tab-separated text or HTML.
 - [New Window Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/open-links-new.html) — Make clicked links open in a new window and try to keep focus on the current page.
 - [Reuse Link Window](https://hypercub3.github.io/Bookmarklets/Bookmarklets/shared-window.html) — Route all existing links to a single reusable tab or window.
 - [Remove Redirects](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-redirects.html) — Look for embedded destination URLs and replace redirect links with those destinations.
+- [Clean URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clean-url.html) — Copy the current address without common tracking parameters. Optionally update the address bar.
 - [Shorten with is.gd](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isgd.html) — Send the current URL to is.gd to create a short link.
 
 ### Search & transcripts

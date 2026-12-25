@@ -53,6 +53,18 @@ function publishVariants(item, html) {
   return html.replace(section, () => '<h3>Available versions</h3>\n<p>Choose a version above or open its separate installer below.</p>\n<ul>'+list.join('\n')+'</ul>');
 }
 
+// Bundle readable sources and helpers into standalone bookmark URLs.
+function embedBookmarklet(item, html) {
+  const helpers = html.match(/data-helpers="([a-z ]+)"/);
+  if (!helpers) return html;
+  const names = [...helpers[1].split(' '), path.basename(item.path, '.html')];
+  const code = names.map(name => read('tools/bookmarklets/'+name+'.js').trim()).join('\n');
+  const url = 'javascript:' + encodeURIComponent('(() => {\n'+code+'\n})()');
+  return html
+    .replace(/href="javascript:[^"]*"/, () => 'href="'+url+'"')
+    .replace(/<pre id="raw-code">.*?<\/pre>/, () => '<pre id="raw-code">'+url+'</pre>');
+}
+
 const sections = [];
 for (const {category, rows, hidden} of groups) {
   // Keep generating installers and versions even for a hidden category.
@@ -67,7 +79,7 @@ for (const {category, rows, hidden} of groups) {
         .replace(/<div data-version-section>([^]*?<\/ul>)<\/div>/, '$1')
         .replace(/<style data-installer>[^]*?<\/style>/, () => '<style data-installer>\n'+style+'\n</style>')
         .replace(/<script data-installer>[^]*?<\/script>/, () => '<script data-installer>\n'+script+'\n</script>');
-      let updated = publishVariants(item, embedded);
+      let updated = publishVariants(item, embedBookmarklet(item, embedded));
       // Only mixed menus need the extra script. Keep standalone versions self-contained.
       if (item.originals) {
         updated = updated
