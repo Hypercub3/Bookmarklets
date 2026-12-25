@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastel Highlighter · HSL · Bookmarklets</title>
+<meta name="description" content="Give each search a random pastel background and set matching text to black.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Highlighting</span> <span class="badge pick">★ Best of its kind</span>
+<h1>Pastel Highlighter · HSL</h1>
+<p class="lead">Give each search a random pastel background and set matching text to black.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bvar%20count=0,text;const%20selection=window.getSelection(),originalRange=selection.rangeCount%3E0?selection.getRangeAt(0).cloneRange():null;text=selection.toString().trim();if(!text)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(!text)return%7Dfunction%20generateRandomPastelColor()%7Bvar%20hue=Math.floor(Math.random()*360);return%27hsl(%27%2Bhue%2B%27,%20100%25,%2080%25)%27%7Dconst%20highlightColor=generateRandomPastelColor();function%20searchWithinNode(node,searchText,length)%7Bvar%20pos,skip=0,spannode,middlebit,endbit,middleclone;if(node.nodeType==3)%7Bpos=node.data.toUpperCase().indexOf(searchText);if(pos%3E=0)%7Bspannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=highlightColor;spannode.style.color=%27%23000000%27;spannode.setAttribute(%27data-highlight-term%27,text);middlebit=node.splitText(pos);endbit=middlebit.splitText(length);middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);%2B%2Bcount;skip=1%7D%7Delse%20if(node.nodeType==1%26%26node.childNodes%26%26node.tagName.toUpperCase()!=%22SCRIPT%22%26%26node.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20child=0;child%3Cnode.childNodes.length;%2B%2Bchild)%7Bchild=child%2BsearchWithinNode(node.childNodes[child],searchText,length)%7D%7Dreturn%20skip%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text.toUpperCase(),text.length);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;if(originalRange)%7Bselection.removeAllRanges();selection.addRange(originalRange)%7D%7D)();">Pastel Highlighter · HSL</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Select a phrase before running the bookmarklet or enter it when prompted. Matches stay on the page until you reload it. Text split across different elements can be missed.</p>
+<h3>Try it here</h3><p class="sample">Select “page” in this paragraph, then click the dark button. Every matching word on the page should light up. Reload the page to clear the marks.</p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Pastel Highlighter · HSL</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/highlight-hsl.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

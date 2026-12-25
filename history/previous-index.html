@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmarklets by Hypercub3</title>
+  <meta name="description" content="Browse Hypercub3’s browser bookmarklets and find instructions for adding them to your bookmarks bar.">
+  <style>
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      background: #f8fafc;
+      color: #0f172a;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    header, .author, header a, .tool {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header {
+      justify-content: space-between;
+      margin-bottom: clamp(36px, 7vw, 64px);
+    }
+
+    .author { font-weight: 700; }
+    header a { color: #1d4ed8; font-size: 0.9rem; font-weight: 600; gap: 5px; }
+    a { text-decoration: none; }
+    a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+    header a:hover, .tool:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 7vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    p { margin: 10px 0 30px; color: #475569; font-size: 1.1rem; }
+    ul { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+
+    .tool {
+      gap: 20px;
+      padding: 24px;
+      background: white;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgb(15 23 42 / 5%);
+    }
+
+    .tool:hover, .tool:focus-visible { border-color: #93c5fd; }
+    .tool strong { display: block; font-size: 1.2rem; color: #0f172a; margin-bottom: 3px; }
+    .tool::after { content: "→" / ""; margin-left: auto; color: #1d4ed8; font-size: 1.5rem; }
+
+    .icon {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      padding: 13px;
+      border-radius: 12px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .timer { background: #eff6ff; color: #1d4ed8; }
+    .form { background: #ecfdf5; color: #047857; }
+    .map { background: #f5f3ff; color: #6d28d9; }
+
+    .more { margin-top: 30px; }
+    .more h2 { margin: 0; font-size: 1.25rem; }
+    .more p { margin: 6px 0 10px; font-size: 1rem; }
+    .more a { color: #1d4ed8; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 540px) {
+      body { padding: 24px 16px 40px; }
+      .tool { align-items: flex-start; gap: 12px; padding: 18px 14px; }
+      .icon { width: 22px; height: 22px; padding: 8px; }
+      .tool strong { font-size: 1.1rem; }
+      .tool::after { line-height: 1.1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="author">
+      <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
+        <path fill="#2563eb" d="M1 5a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v26l-12-7-12 7Z"/>
+        <path fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m10 9-4 4 4 4m6-8 4 4-4 4"/>
+      </svg>
+      Hypercub3
+    </span>
+    <a href="https://github.com/Hypercub3/Bookmarklets">View on GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <h1>Bookmarklets</h1>
+    <p>Choose a tool to see how to add it to your bookmarks bar.</p>
+
+    <!--
+      How to update this directory
+
+      1. Add the new HTML page to the repository. Copy a complete <li>...</li>
+         block below and paste it inside the <ul> in alphabetical order.
+      2. Set href to the page's path relative to this index.html, for example
+         href="../Bookmarklets/my-tool.html". Match capitalization exactly and
+         omit the leading slash so the link works on GitHub Pages.
+      3. Replace the title inside <strong> and the description that follows.
+         You can also change the SVG icon.
+
+      If you move or rename a page, update its href. If you delete a page,
+      remove its entire <li> block. After GitHub Pages deploys your changes,
+      open the homepage and test the affected links.
+    -->
+    <ul>
+      <li>
+        <a class="tool" href="../Bookmarklets/corner-timer.html">
+          <svg class="icon timer" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="14" r="8.5"/>
+            <path d="M10 1.5h4M12 2v3.5M18 8l2-2M12 14l3-4"/>
+          </svg>
+          <span>
+            <strong>Corner Timer</strong>
+            Start a floating stopwatch or countdown and drag it anywhere on the page.
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="tool" href="../Bookmarklets/filled_form_bookmarklet_maker.html">
+          <svg class="icon form" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="3"/>
+            <path d="M8 7h8M8 11h5M8 16l2 2 5-4"/>
+          </svg>
+          <span>
+            <strong>Filled Form Bookmarklet Maker</strong>
+            Save a filled-in form as a bookmark so you can restore the same values later.
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="tool" href="../Bookmarklets/heading-map-bookmarklet-install.html">
+          <svg class="icon map" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18M4 10v9h5M4 12h5M13 12h8M13 19h6"/>
+          </svg>
+          <span>
+            <strong>Heading Map</strong>
+            Turn page headings into a clickable table of contents that stays in view as you scroll.
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <section class="more">
+      <h2>More bookmarklets</h2>
+      <p>Some tools, including text highlighters, are available as Markdown, JavaScript, or plain text files without an HTML installation page.</p>
+      <a href="https://github.com/Hypercub3/Bookmarklets">Browse the full collection on GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</body>
+</html>

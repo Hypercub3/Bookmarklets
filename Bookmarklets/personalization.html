@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Search Personalization · Bookmarklets</title>
+<meta name="description" content="Set the pws parameter to zero on the current Google search URL.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Community shortcuts</span> 
+<h1>Google Search Personalization</h1>
+<p class="lead">Set the pws parameter to zero on the current Google search URL.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(()=%3E%7Bconst%20u=new%20URL(location.href);u.searchParams.set(%27pws%27,%270%27);location.href=u.href%7D)()">Google Search Personalization</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Run on a Google results page. This legacy parameter requests unpersonalized results for one search and may be ignored. Adapted from <a href="https://github.com/hariprasd/cool-bookmarklets">cool-bookmarklets</a> (CC0).</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Google Search Personalization</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/personalization.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

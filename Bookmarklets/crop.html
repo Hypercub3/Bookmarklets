@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Crop · Bookmarklets</title>
+<meta name="description" content="Strip the document head and replace the body with your selected content.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Display &amp; printing</span> 
+<h1>Plain Crop</h1>
+<p class="lead">Strip the document head and replace the body with your selected content.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument();d.body.appendChild(t);document.head.innerHTML=%27%27;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">Plain Crop</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Work in a duplicate tab. This replaces the visible document and can discard unsaved edits. Print from the browser, then reload to get the original page back.</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Plain Crop</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/crop.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

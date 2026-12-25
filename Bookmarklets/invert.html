@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Invert · Bookmarklets</title>
+<meta name="description" content="Invert page colors while keeping most pictures and videos in their original colors.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Display &amp; printing</span> 
+<h1>Smart Invert</h1>
+<p class="lead">Invert page colors while keeping most pictures and videos in their original colors.</p>
+<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bfunction%20toggleGrayScale(doc)%7Bconst%20existingStyle=doc.querySelector(%27style[data-grayscale]%27);if(existingStyle)%7BexistingStyle.remove();%7Delse%7Bconst%20style=doc.createElement(%27style%27);style.setAttribute(%27data-grayscale%27,%27true%27);doc.head.appendChild(style);const%20sheet=style.sheet;sheet.insertRule(%27body%20%7B%20filter:%20invert(100%25);%20%7D%27,0);sheet.insertRule(%27img,%20svg,%20figure,%20video%20%7B%20filter:%20invert(100%25);%20%7D%27,0);%7D%7DtoggleGrayScale(document);const%20iframes=document.querySelectorAll(%27iframe%27);Array.from(iframes).forEach(iframe=%3E%7Btry%7BtoggleGrayScale(iframe.contentWindow.document);%7Dcatch(e)%7Bconsole.warn(%27Could%20not%20access%20iframe:%27,e);%7D%7D);%7D)();">Standard</option><option value="javascript:(function()%7Bfunction%20grayScale(e)%7Bvar%20r,a=e.createElement(%22style%22);e.head.appendChild(a),(r=a.sheet).insertRule(%22body%20%7Bfilter:invert(100%25);%7D%22,0),r.insertRule(%22img,svg,figure,video%7Bfilter:invert(100%25);%7D%22,0)%7DgrayScale(document);var%20iframes=document.querySelectorAll(%22iframe%22);Array.from(iframes).forEach(e=%3E%7BgrayScale(e.contentWindow.document)%7D)%7D)()">Original · one-way</option></select></label></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bfunction%20toggleGrayScale(doc)%7Bconst%20existingStyle=doc.querySelector(%27style[data-grayscale]%27);if(existingStyle)%7BexistingStyle.remove();%7Delse%7Bconst%20style=doc.createElement(%27style%27);style.setAttribute(%27data-grayscale%27,%27true%27);doc.head.appendChild(style);const%20sheet=style.sheet;sheet.insertRule(%27body%20%7B%20filter:%20invert(100%25);%20%7D%27,0);sheet.insertRule(%27img,%20svg,%20figure,%20video%20%7B%20filter:%20invert(100%25);%20%7D%27,0);%7D%7DtoggleGrayScale(document);const%20iframes=document.querySelectorAll(%27iframe%27);Array.from(iframes).forEach(iframe=%3E%7Btry%7BtoggleGrayScale(iframe.contentWindow.document);%7Dcatch(e)%7Bconsole.warn(%27Could%20not%20access%20iframe:%27,e);%7D%7D);%7D)();">Smart Invert</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Run again to undo the effect. The toggle also tries accessible frames. The original is one-way until you reload.</p>
+<p>Click the dark button above to try the effect on this page.</p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Smart Invert</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/invert.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Page Previews · Bookmarklets</title>
+<meta name="description" content="Open a window with a frame for each selected link, or for all links if none are selected.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Links &amp; page details</span> 
+<h1>Linked Page Previews</h1>
+<p class="lead">Open a window with a frame for each selected link, or for all links if none are selected.</p>
+<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bfunction%20linkIsSafe(u)%7Bif(u.substr(0,7)==%27mailto:%27)return%20false;if(u.substr(0,11)==%27javascript:%27)return%20false;return%20true;%7Dfunction%20htmlEscape(s)%7Bs=s.replace(/%26/g,%27%26amp;%27);s=s.replace(/%3E/g,%27%26gt;%27);s=s.replace(/%3C/g,%27%26lt;%27);return%20s;%7Dfunction%20getSelectedLinks()%7Bvar%20selection=window.getSelection();if(!selection.rangeCount)return%20null;var%20range=selection.getRangeAt(0);var%20container=document.createElement(%27div%27);container.appendChild(range.cloneContents());var%20selectedLinks=container.getElementsByTagName(%27a%27);return%20selectedLinks.length%3E0?Array.from(selectedLinks):null;%7Dvar%20dims=prompt(%27width,%20height%20for%20each%20frame%27,%27760,%20500%27);if(dims===null)return;var%20dimarray=dims.split(%27,%27);var%20wid=parseInt(dimarray[0]);var%20hei=parseInt(dimarray[1]);var%20dimstring=%27width=%27%2Bwid%2B%27%20height=%27%2Bhei;var%20selectedLinks=getSelectedLinks();var%20links=selectedLinks%7C%7Cdocument.links;var%20z=window.open().document;z.write(%27%3Chtml%3E%3Chead%3E%3Ctitle%3ELink%20Frames%3C/title%3E%3C/head%3E%3Cbody%3E%27);for(var%20i=0;i%3Clinks.length;%2B%2Bi)%7Bvar%20url=selectedLinks?links[i].href:links[i].href;if(linkIsSafe(url))%7Bz.writeln(%27%3Cp%3E%27%2Blinks[i].innerHTML%2B%27%20(%27%2BhtmlEscape(url)%2B%27)%3Cbr%3E%3Ciframe%20%27%2Bdimstring%2B%27%20src=%22%27%2Burl.replace(/%22/g,%27%26quot;%27)%2B%27%22%3E[broken%20iframe]%3C/iframe%3E%3C/p%3E%27);%7D%7Dz.write(%27%3C/body%3E%3C/html%3E%27);z.close();%7D)();">Standard</option><option value="javascript:(function()%7Bvar%20dims,dimarray,wid,hei,dimstring,x,i,z,url;%20function%20linkIsSafe(u)%20%7B%20if%20(u.substr(0,7)==%27mailto:%27)%20return%20false;%20if%20(u.substr(0,11)==%27javascript:%27)%20return%20false;%20return%20true;%20%7D%20function%20htmlEscape(s)%7Bs=s.replace(/%26/g,%27%26amp;%27);s=s.replace(/%3E/g,%27%26gt;%27);s=s.replace(/%3C/g,%27%26lt;%27);return%20s;%7D%20dims%20=%20prompt(%27width,%20height%20for%20each%20frame%27,%20%27760,%20500%27);%20if%20(dims!=null)%20%7B%20dimarray%20=%20dims.split(%27,%27);%20wid%20=%20parseInt(dimarray[0]);%20hei%20=%20parseInt(dimarray[1]);%20dimstring%20=%20%27width=%27%2Bwid%2B%27%20height=%27%2Bhei;%20x%20=%20document.links;%20z%20=%20window.open().document;%20for%20(i%20=%200;%20i%20%3C%20x.length;%20%2B%2Bi)%20%7B%20url%20=%20x[i].href;%20if(linkIsSafe(url))%20%7B%20z.writeln(%27%3Cp%3E%27%20%2B%20x[i].innerHTML%20%2B%20%27%20(%27%20%2B%20htmlEscape(url)%20%2B%20%27)%3Cbr%3E%3Ciframe%20%27%20%2B%20dimstring%20%2B%20%27%20src=%22%27%20%2B%20url.replace(/%22/g,%20%27%26quot;%27)%20%2B%20%27%22%3E[broken%20iframe]%3C/iframe%3E%3C/p%3E%27);%20%7D%20%7D%20z.close();%20%7D%20%7D)();">All links</option></select></label></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bfunction%20linkIsSafe(u)%7Bif(u.substr(0,7)==%27mailto:%27)return%20false;if(u.substr(0,11)==%27javascript:%27)return%20false;return%20true;%7Dfunction%20htmlEscape(s)%7Bs=s.replace(/%26/g,%27%26amp;%27);s=s.replace(/%3E/g,%27%26gt;%27);s=s.replace(/%3C/g,%27%26lt;%27);return%20s;%7Dfunction%20getSelectedLinks()%7Bvar%20selection=window.getSelection();if(!selection.rangeCount)return%20null;var%20range=selection.getRangeAt(0);var%20container=document.createElement(%27div%27);container.appendChild(range.cloneContents());var%20selectedLinks=container.getElementsByTagName(%27a%27);return%20selectedLinks.length%3E0?Array.from(selectedLinks):null;%7Dvar%20dims=prompt(%27width,%20height%20for%20each%20frame%27,%27760,%20500%27);if(dims===null)return;var%20dimarray=dims.split(%27,%27);var%20wid=parseInt(dimarray[0]);var%20hei=parseInt(dimarray[1]);var%20dimstring=%27width=%27%2Bwid%2B%27%20height=%27%2Bhei;var%20selectedLinks=getSelectedLinks();var%20links=selectedLinks%7C%7Cdocument.links;var%20z=window.open().document;z.write(%27%3Chtml%3E%3Chead%3E%3Ctitle%3ELink%20Frames%3C/title%3E%3C/head%3E%3Cbody%3E%27);for(var%20i=0;i%3Clinks.length;%2B%2Bi)%7Bvar%20url=selectedLinks?links[i].href:links[i].href;if(linkIsSafe(url))%7Bz.writeln(%27%3Cp%3E%27%2Blinks[i].innerHTML%2B%27%20(%27%2BhtmlEscape(url)%2B%27)%3Cbr%3E%3Ciframe%20%27%2Bdimstring%2B%27%20src=%22%27%2Burl.replace(/%22/g,%27%26quot;%27)%2B%27%22%3E[broken%20iframe]%3C/iframe%3E%3C/p%3E%27);%7D%7Dz.write(%27%3C/body%3E%3C/html%3E%27);z.close();%7D)();">Linked Page Previews</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Enter width and height in pixels. Start with a few selected links because each frame requests a separate page. Some sites block framing.</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Linked Page Previews</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/link-frames.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

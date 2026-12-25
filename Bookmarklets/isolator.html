@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element Isolator · Bookmarklets</title>
+<meta name="description" content="Hover to inspect page elements, then click to keep a section using its XPath.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Display &amp; printing</span> 
+<h1>Element Isolator</h1>
+<p class="lead">Hover to inspect page elements, then click to keep a section using its XPath.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bvar%20gSelectedElement,gHoverElement,gHovering=false,gObjArrMW=[],infoDiv,infoDivHover,hoverText;SetupDOMSelection();function%20SetupDOMSelection()%7Bvar%20pathx=%22//div%20%7C%20//span%20%7C%20//table%20%7C%20//th%20%7C%20//td%20%7C%20//tr%20%7C%20//ul%20%7C%20//ol%20%7C%20//li%20%7C%20//p%20%7C%20//iframe%22;var%20selection=%24XPathSelect(pathx);for(var%20element,i=0;element=selection(i);i%2B%2B)%7Bif(element.tagName.match(/%5E(div%7Cspan%7Ctable%7Ctd%7Ctr%7Cul%7Col%7Cli%7Cp)%24/i))%7Bvar%20m=new%20classMausWork(element);gObjArrMW.push(m);attachMouseEventListeners(m);%7D%7Ddocument.body.addEventListener(%22mousedown%22,MiscEvent,false);document.body.addEventListener(%22mouseover%22,MiscEvent,false);document.body.addEventListener(%22mouseout%22,MiscEvent,false);document.addEventListener(%22keypress%22,MiscEvent,false);infoDiv=document.createElement(%22div%22);var%20s=infoDiv.style;s.position=%22fixed%22;s.top=%220%22;s.right=%220%22;s.display=%22block%22;s.width=%22auto%22;s.padding=%220px%22;document.body.appendChild(infoDiv);infoDivHover=document.createElement(%22div%22);s=infoDivHover.style;s.fontWeight=%22bold%22;s.padding=%223px%22;s.Opacity=%220.8%22;s.borderWidth=%22thin%22;s.borderStyle=%22solid%22;s.borderColor=%22white%22;s.backgroundColor=%22black%22;s.color=%22white%22;infoDiv.appendChild(infoDivHover);hoverText=document.createTextNode(%22selecting%22);infoDivHover.appendChild(hoverText);%7Dfunction%20CleanupDOMSelection()%7Bfor(var%20m;m=gObjArrMW.pop();)detachMouseEventListeners(m);ElementRemove(infoDiv);document.body.removeEventListener(%22mousedown%22,MiscEvent,false);document.body.removeEventListener(%22mouseover%22,MiscEvent,false);document.body.removeEventListener(%22mouseout%22,MiscEvent,false);document.removeEventListener(%22keypress%22,MiscEvent,false);%7Dfunction%20attachMouseEventListeners(c)%7Bc.element.addEventListener(%22mouseover%22,c.mouse_over,false);c.element.addEventListener(%22mouseout%22,c.mouse_out,false);c.element.addEventListener(%22mousedown%22,c.mouse_click,false);%7Dfunction%20detachMouseEventListeners(c)%7Bc.resetElementStyle();c.element.removeEventListener(%22mouseover%22,c.mouse_over,false);c.element.removeEventListener(%22mouseout%22,c.mouse_out,false);c.element.removeEventListener(%22mousedown%22,c.mouse_click,false);%7Dfunction%20classMausWork(element)%7Bthis.element=element;var%20elementStyle=element.getAttribute(%22style%22);var%20target;this.mouse_over=function(ev)%7Bif(gHovering)return;var%20e=element;var%20s=e.style;s.backgroundColor=%22yellow%22;s.borderWidth=%22thin%22;s.borderColor=%22lime%22;s.borderStyle=%22solid%22;InfoMSG(ElementInfo(e),%22yellow%22,%22blue%22,%22yellow%22);gHoverElement=e;gHovering=true;target=ev.target;ev.stopPropagation();%7D;this.mouse_out=function(ev)%7Bif(!gHovering)return;if(gHoverElement!=element%7C%7Cev.target!=target)return;var%20e=element;e.setAttribute(%22style%22,elementStyle);InfoMSG(%22-%22,%22white%22,%22black%22,%22white%22);gHoverElement=null;gHovering=false;target=null;%7D;this.mouse_click=function(ev)%7Bif(!gHovering)return;if(gHoverElement!=element%7C%7Cev.target!=target)return;var%20e=element;e.setAttribute(%22style%22,elementStyle);ev.stopPropagation();CleanupDOMSelection();gHoverElement=null;gHovering=false;target=null;if(ev.button==0)%7BgSelectedElement=e;ElementSelected(e);%7D%7D;this.resetElementStyle=function()%7Belement.setAttribute(%22style%22,elementStyle);%7D;%7Dfunction%20MiscEvent(ev)%7Bif(ev.type==%22mouseout%22%26%26!gHovering)%7BInfoMSG(%22-%22,%22white%22,%22black%22,%22white%22);%7Delse%20if(ev.type==%22mouseover%22%26%26!gHovering)%7BInfoMSG(%22cancel%22,%22yellow%22,%22red%22,%22yellow%22);%7Delse%7BCleanupDOMSelection();%7D%7Dfunction%20InfoMSG(text,color,bgcolor,border)%7Bvar%20s=infoDivHover.style;if(color)s.color=color;if(bgcolor)s.backgroundColor=bgcolor;if(border)s.borderColor=border;if(text)hoverText.data=text;%7Dfunction%20ElementSelected(element)%7BPromptUserXpath(ElementInfo(element));%7Dfunction%20PromptUserXpath(defaultpath)%7Bvar%20userpath=prompt(%22XPath%20of%20elements%20to%20isolate%20:%20%22,defaultpath);if(userpath%26%26userpath.length%3E0)%7Bvar%20addPredicate=%22[count(./ancestor-or-self::head)=0][count(./ancestor-or-self::title)=0]%22;var%20addPath=%22//script%20%7C%20//form%20%7C%20//object%20%7C%20//embed%22;var%20pathx=TransformXPath_NoAncestorDescendentSelf(userpath,addPredicate,addPath);try%7Bvar%20element;var%20elements=%24XPathSelect(pathx);for(var%20i=0;element=elements(i);i%2B%2B)%7Bif(!element.nodeName.match(/%5E(head%7Ctitle)%24/i))%7BElementRemove(element);%7D%7D%7Dcatch(err)%7Balert(%22wtf:%20%22%2Berr);%7D%7D%7Dfunction%20%24XPathSelect(p,context)%7Bif(!context)context=document;var%20i,arr=[],xpr=document.evaluate(p,context,null,XPathResult.UNORDERED_NODE_SNAPSHOT_TYPE,null);return%20function(x)%7Breturn%20xpr.snapshotItem(x);%7D;%7Dfunction%20ElementRemove(e)%7Bif(e)e.parentNode.removeChild(e);%7Dfunction%20ElementInfo(element)%7Bvar%20txt=%22%22;if(element)%7Btxt=element.tagName.toLowerCase();txt=attrib(txt,element,%22id%22);txt=attrib(txt,element,%22class%22);txt=%22//%22%2Btxt;%7Dreturn%20txt;function%20attrib(t,e,a)%7Bif(e.hasAttribute(a))%7Bt%2B=%22[@%22%2Ba%2B%22=%27%22%2Be.getAttribute(a)%2B%22%27]%22;%7Dreturn%20t;%7D%7Dfunction%20TransformXPath_NoAncestorDescendentSelf(u,includePredicates,includePaths)%7Bvar%20o1=%22./descendant-or-self::*=%22%2Bgr(u);o1=%22not%22%2Bgr(o1);o1=nt(o1);var%20o2=%22./ancestor-or-self::*=%22%2Bgr(u);o2=%22not%22%2Bgr(o2);o2=nt(o2);var%20o=%22//*%22%2Bo1%2Bo2;if(includePredicates%26%26includePredicates.length%3E0)o%2B=includePredicates;if(includePaths%26%26includePaths.length%3E0)o%2B=%22%20%7C%20%22%2BincludePaths;return%20o;function%20nt(term)%7Breturn%20wrap(term,%22[]%22);%7Dfunction%20gr(term)%7Breturn%20wrap(term,%22()%22);%7Dfunction%20wrap(term,enclosure)%7Breturn%20enclosure.charAt(0)%2Bterm%2Benclosure.charAt(1);%7D%7D%7D)();">Element Isolator</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Work in a duplicate tab. This replaces the visible document and can discard unsaved edits. Print from the browser, then reload to get the original page back. Press a key to cancel selection. Based on DOM Mouse-Over Element Selection and Isolation on <a href="https://dzone.com/articles/dom-mouse-over-element-0">DZone</a>.</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Element Isolator</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/isolator.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>

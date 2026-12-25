@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List Links · Bookmarklets</title>
+<meta name="description" content="Open a numbered list of the page’s links in a separate window. Hover to see the original link text.">
+<link rel="stylesheet" href="../assets/install.css">
+<script defer src="../assets/install.js"></script>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Links &amp; page details</span> 
+<h1>List Links</h1>
+<p class="lead">Open a numbered list of the page’s links in a separate window. Hover to see the original link text.</p>
+<div class="config"><label>Version<select id="version"><option value="javascript:var%20a=%27%27;for(var%20ln=0;ln%3Cdocument.links.length;ln%2B%2B)%7Bvar%20lk=document.links[ln];a%2B=ln%2B%22:%20%3Ca%20href=%27%22%2Blk%2B%22%27%20title=%27%22%2Blk.text%2B%22%27%3E%22%2Blk%2B%22%3C/a%3E%3Cbr%3E%5Cn%22;%7Dw=window.open(%27%27,%27Links%27,%27scrollbars,resizable,width=800,height=%27%2Bscreen.availHeight);w.document.write(a);">Standard</option><option value="javascript:var%20a=%27%27;for(var%20ln=0;ln%3Cdocument.links.length;ln%2B%2B)%7Bvar%20lk=document.links[ln];a%2B=ln%2B%27:%20%3Ca%20href=%5C%27%27%2Blk%2B%27%5C%27%20title=%5C%27%27%2Blk.text%2B%27%5C%27%3E%27%2Blk%2B%27%3C/a%3E%3Cbr%3E%5Cn%27;%7Dw=window.open(%27%27,%27Links%27,%27scrollbars,resizable,width=400,height=600%27);w.document.write(a);">Compact · 400 × 600</option></select></label></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:var%20a=%27%27;for(var%20ln=0;ln%3Cdocument.links.length;ln%2B%2B)%7Bvar%20lk=document.links[ln];a%2B=ln%2B%22:%20%3Ca%20href=%27%22%2Blk%2B%22%27%20title=%27%22%2Blk.text%2B%22%27%3E%22%2Blk%2B%22%3C/a%3E%3Cbr%3E%5Cn%22;%7Dw=window.open(%27%27,%27Links%27,%27scrollbars,resizable,width=800,height=%27%2Bscreen.availHeight);w.document.write(a);">List Links</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>How to use it</h2>
+<p>Allow pop-ups for this page. The standard list requests an 800-pixel window at screen height.</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>List Links</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/list-links.html">View on GitHub</a></footer>
+</main>
+</body>
+</html>
