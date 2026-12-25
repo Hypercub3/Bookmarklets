@@ -163,5 +163,11 @@
   ],
   "goodreader": [
     "Send the first video’s source URL to GoodReader. Requires an accessible video source and the app."
+  ],
+  "google-translate": [
+    "Open Google Translate in this tab to translate selected text into English. With no selection, send the page URL instead."
+  ],
+  "page-edit": [
+    "Enable editing for the entire document with designMode. This version stays on until you reload. Print or copy your edits before leaving the page."
   ]
 }

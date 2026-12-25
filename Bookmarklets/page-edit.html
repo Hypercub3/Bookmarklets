@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageEdit · Bookmarklets</title>
-<meta name="description" content="Turn editing of the current page’s text on or off.">
+<meta name="description" content="Toggle text editing on the page or enable design mode for the whole document.">
 <style data-installer>
 
     :root {
@@ -229,8 +229,8 @@ footer{color:#475569}
 <div class="hero">
 <span class="badge">Display &amp; printing</span>
 <h1>PageEdit</h1>
-<p class="lead">Turn editing of the current page’s text on or off.</p>
-<div class="config"></div>
+<p class="lead">Toggle text editing on the page or enable design mode for the whole document.</p>
+<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bif(document.body.contentEditable%20!=%20%27true%27)void(document.body.contentEditable%20=%20%27true%27);else%20void(document.body.contentEditable%20=%20%27false%27);;%7D)();">Standard</option><option value="javascript:document.body.contentEditable%20=%20%27true%27;%20document.designMode=%27on%27;%20void%200">Design mode</option></select></label></div>
 <div class="install-box">
 <a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bif(document.body.contentEditable%20!=%20%27true%27)void(document.body.contentEditable%20=%20%27true%27);else%20void(document.body.contentEditable%20=%20%27false%27);;%7D)();">PageEdit</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
@@ -241,9 +241,12 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Run it again to stop editing. Changes are local and disappear on reload. Print before leaving if you want a copy.</p>
-
-<p class="sample">Try the dark button on this page. Reload to reset the example.</p>
+<h3>Using this tool</h3>
+<p>Run Standard again to stop editing. Design mode stays on until reload. Changes are local and disappear on reload. Print or copy your edits before leaving.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Standard</li>
+<li><a href="../Versions/page-edit-v2.html">Design mode</a> — Enable editing for the entire document with designMode. This version stays on until you reload. Print or copy your edits before leaving the page.</li></ul>
 </section>
 <section>
 <h2>How to install</h2>

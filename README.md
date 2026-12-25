@@ -32,6 +32,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Expand & Collapse](https://hypercub3.github.io/Bookmarklets/Bookmarklets/expand-collapse.html) — Toggle disclosure panels, dropdowns and accordion buttons across the page.
 - [Enable Context Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/context-menu.html) — Restore text selection and right-click on pages that suppress them.
 - [Heading Map v1](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-v1.html) — Use the earlier version of the floating outline to navigate a long article.
+- [Heading Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-audit.html) — Inspect the heading outline, flag skipped levels and highlight headings that are hidden or visually hidden.
 - [Readable](https://hypercub3.github.io/Bookmarklets/Bookmarklets/readable.html) — Read the main article in dark text on gray. Choose from four color presets. · Versions: Standard / Blue on charcoal / Black on green / Blue on black
 - [WikiReader](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wiki-reader.html) — Apply a reading stylesheet to wiki tables, galleries, image captions and differences between revisions.
 - [Zoom In](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zoom-in.html) — Enlarge the page by 20% each time you use the bookmark.
@@ -80,7 +81,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Invert Colors](https://hypercub3.github.io/Bookmarklets/Bookmarklets/invert-lightness.html) — Reverse the lightness of text, background and border colors throughout the page.
 - [Zap Style](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zap-style.html) — Disable the document’s stylesheets to see its underlying structure.
 - [Linearize](https://hypercub3.github.io/Bookmarklets/Bookmarklets/linearize.html) — Stack table cells and columns vertically and hide embedded media.
-- [PageEdit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-edit.html) — Turn editing of the current page’s text on or off.
+- [PageEdit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-edit.html) — Toggle text editing on the page or enable design mode for the whole document. · Versions: Standard / Design mode
 - [PrintWhatYouLike](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-what-you-like.html) — Open the PrintWhatYouLike controls to edit a page before printing.
 - [PrintFriendly](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-friendly.html) — Open PrintFriendly to prepare a simplified copy for printing.
 - [Printliminator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/printliminator.html) — Load the Printliminator tool to remove unwanted elements before printing.
@@ -109,6 +110,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Page Info with Favicon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info-icon.html) — Show the title, URL, referrer, modification date and metadata alongside the site icon. · Versions: Standard / Tall pop-up / Pop-up · 800 × 600
 - [Page Info](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info.html) — Show the title, URL, referrer, modification date and metadata in a new window. · Versions: Standard / Tall pop-up / Pop-up · 800 × 600
 - [Open in App](https://hypercub3.github.io/Bookmarklets/Bookmarklets/protocol.html) — Replace http or https with a custom URL scheme to hand the page to an installed app. · Versions: Standard / New tab / Current tab via window.open
+- [Safari Bookmarklet Helper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/safari-bookmarklets.html) — Highlight bookmarklet links and prefix their addresses with #removeme_ for manual installation in Safari.
 - [Copy Title & URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-title-url.html) — Copy the page title and address as plain text and a formatted link.
 - [Search Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-links.html) — Find links whose text or address contains a phrase and list them in a pop-up.
 - [Link Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-audit.html) — Compare link text with accessible names, flag possible issues and highlight links on the page.
@@ -136,7 +138,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Wikipedia Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wikipedia.html) — Run a full-text search on English Wikipedia.
 - [SimilarSites](https://hypercub3.github.io/Bookmarklets/Bookmarklets/similar-sites.html) — Look up sites similar to the current domain on SimilarSites.
 - [CamelCamelCamel](https://hypercub3.github.io/Bookmarklets/Bookmarklets/price-history.html) — Look up price history for an Amazon product or add price-history links next to Amazon links.
-- [Google Translate](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-translate.html) — Add the Google Translate language selector at the top of the page.
+- [Google Translate](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-translate.html) — Add a Google Translate widget or translate selected text and whole pages into English. · Versions: Standard / Selection or page
 
 ### Web archives
 
@@ -155,6 +157,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 ### Home screen
 
 - [Custom Web Clip Icon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/webclip.html) — Supply an image URL to add an Apple touch icon to the current page.
+- [aHomeIcon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/ahomeicon.html) — Send the current page title and URL to aHomeIcon to create a home screen icon.
 - [Toggle Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-toggle.html) — Switch mobile web app tags on or off and briefly display the new state. · Versions: Standard / Apple only
 - [Enable Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-enable.html) — Add Apple and standard mobile web app tags to request a standalone window. · Versions: Standard / Apple only / Apple only · console feedback
 - [Disable Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-disable.html) — Remove standalone mode tags before saving a new home screen shortcut. · Versions: Standard / Apple only / Apple only · console feedback
@@ -196,7 +199,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 
 ## Sources and versions
 
-- The Firefox import adds 74 scripts, including 11 alternate versions. Folders named Dead, Old, Archive and Broken were excluded before matching. Existing bookmarklets were kept when the only differences were formatting, encoding, variable names or minor repairs.
+- The Firefox import includes 79 scripts. Archive folders contribute five distinct additions, including two alternate versions. Dead, Old and Broken folders remain excluded. Existing bookmarklets were kept when the only differences were formatting, encoding, variable names or minor repairs.
 - The four Readable presets apply the saved colors and typography locally. Some Firefox scripts use updated HTTPS addresses, selection handling or pop-up checks. App shortcuts require the matching app and URL scheme. Bookmarklets marked External script run third-party code on the active page.
 
 - The original [installers](Bookmarklets/), [highlighter files](Highlighters/), [scrolling notes](Auto-Scroll%20v1-noalert%20bookmarklet-docs.md) and [site searches](Current%20Site%20Searches.md) are preserved. The [previous homepage](history/previous-index.html) and [original introduction](history/previous-README.md) are archived.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Translate · Bookmarklets</title>
-<meta name="description" content="Add the Google Translate language selector at the top of the page.">
+<meta name="description" content="Add a Google Translate widget or translate selected text and whole pages into English.">
 <style data-installer>
 
     :root {
@@ -229,9 +229,9 @@ footer{color:#475569}
 <div class="hero">
 <span class="badge">Search &amp; transcripts</span>
 <h1>Google Translate</h1>
-<p class="lead">Add the Google Translate language selector at the top of the page.</p>
-<div class="config"></div>
-<p><strong>External script</strong> · Run only on public pages. This tool loads code from another site when you use it.</p>
+<p class="lead">Add a Google Translate widget or translate selected text and whole pages into English.</p>
+<div class="config"><label>Version<select id="version"><option value="javascript:(()=%3E%7Bif(document.getElementById(%27google_translate_element%27))return;const%20d=document.createElement(%27div%27);d.id=%27google_translate_element%27;document.body.prepend(d);window.googleTranslateElementInit=()=%3E%7Bnew%20google.translate.TranslateElement(%7BpageLanguage:document.documentElement.lang.split(%27-%27)[0]%7C%7C%27en%27%7D,d.id)%7D;const%20s=document.createElement(%27script%27);s.src=%27https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit%27;s.onerror=()=%3E%7Bd.remove();alert(%27Translation%20widget%20unavailable.%27)%7D;document.head.append(s)%7D)()">Standard</option><option value="javascript:(()=%3E%7Bconst%20text=String(window.getSelection()%7C%7C%27%27).trim();const%20url=new%20URL(text?%27https://translate.google.com/%27:%27https://translate.google.com/translate%27);url.searchParams.set(%27sl%27,%27auto%27);url.searchParams.set(%27tl%27,%27en%27);url.searchParams.set(text?%27text%27:%27u%27,text%7C%7Clocation.href);if(text)url.searchParams.set(%27op%27,%27translate%27);location.href=url.href%7D)()">Selection or page</option></select></label></div>
+<p><strong>Privacy</strong> · Use only public pages or text you intend to share with Google.</p>
 <div class="install-box">
 <a class="bookmarklet-btn" id="bm-link" href="javascript:(()=%3E%7Bif(document.getElementById(%27google_translate_element%27))return;const%20d=document.createElement(%27div%27);d.id=%27google_translate_element%27;document.body.prepend(d);window.googleTranslateElementInit=()=%3E%7Bnew%20google.translate.TranslateElement(%7BpageLanguage:document.documentElement.lang.split(%27-%27)[0]%7C%7C%27en%27%7D,d.id)%7D;const%20s=document.createElement(%27script%27);s.src=%27https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit%27;s.onerror=()=%3E%7Bd.remove();alert(%27Translation%20widget%20unavailable.%27)%7D;document.head.append(s)%7D)()">Google Translate</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
@@ -242,8 +242,12 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Loads Google’s translation widget. Use public pages since translated content may be sent to Google.</p>
-
+<h3>Using this tool</h3>
+<p>Standard loads Google’s external script to show the language selector. Choose Selection or page to open Google Translate directly and translate into English.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Standard</li>
+<li><a href="../Versions/google-translate-v2.html">Selection or page</a> — Open Google Translate in this tab to translate selected text into English. With no selection, send the page URL instead.</li></ul>
 </section>
 <section>
 <h2>How to install</h2>
