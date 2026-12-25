@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Accessibility Audit · Bookmarklets</title>
+<meta name="description" content="Compare link text with accessible names, flag possible issues and highlight links on the page.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Links &amp; page details</span>
+<h1>Link Accessibility Audit</h1>
+<p class="lead">Compare link text with accessible names, flag possible issues and highlight links on the page.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7B%27use%20strict%27%0Afunction%20listLinks()%7B%0Afunction%20insertAfter(newNode,%20referenceNode)%20%7B%0AreferenceNode.parentNode.insertBefore(newNode,%20referenceNode.nextSibling);%0A%7D%0Afunction%20isHidden(el)%20%7B%0Aconst%20style=window.getComputedStyle(el);%0Areturn%20((style.display%20===%20%27none%27)%20%7C%7C%20(style.opacity%20===%200)%20%7C%7C%20((style.clipPath%20===%20%27inset(100%25)%27)%20%26%26%20(style%0A.clip%20===%20%27rect(1px,%201px,%201px,%201px)%27))%20%7C%7C%20((style.height%20===%20%271px%27)%20%26%26%20(style.width%20===%20%271px%27)%20%26%26%20(style%0A.overflow%20===%20%27hidden%27)));%0A%7D%0Afunction%20attemptoToUnhide(el)%20%7B%0Aconst%20style=window.getComputedStyle(el);%0Aif%20((style.position%20===%20%22absolute%22)%20%26%26%20(style.overflow%20===%20%27hidden%27))%20%7B%0Ael.style.height=%27auto%27;%0Ael.style.width=%27auto%27;%0Ael.style.position=%27relative%27;%0Ael.style.overflow=%27visible%27;%0Ael.style.display=%27block%27;%0Ael.style.opacity=1;%0A%7D%0Aif%20((el.getAttribute(%27hidden%27)%20===%20%22%22)%20%7C%7C%20(el.getAttribute(%27hidden%27)%20===%20%22hidden%22)%20%7C%7C%20(el.getAttribute(%0A%27hidden%27)%20===%20%22true%22))%20%7B%0Ael.removeAttribute(%27hidden%27);%0A%7D%0Aif%20(style.visibility%20===%20%27hidden%27)%20%7B%0Ael.style.visibility=%27visible%27;%0A%7D%0Aif%20(style.display%20===%20%27none%27)%20%7B%0Ael.style.display=%27block%27;%0A%7D%0Aif%20(style.opacity%20===%200)%20%7B%0Ael.style.opacity=1;%0A%7D%0A%7D%0Alet%20href;%0Alet%20s=%27%27;%0Alet%20row=%27%27;%0Aconst%20links=document.querySelectorAll(%27a,[role=link]%27);%0Alet%20i=1;%0Alet%20linkType;%0Alet%20issueCount=0;%0Alet%20snippet=%27%27;%0Alet%20consoleOutput=%27%27;%0AArray.from(links).forEach(function%20(link)%20%7B%0Aconst%20wrap%20=%20document.createElement(%27div%27);%0Awrap.appendChild(link.cloneNode(true));%0Asnippet%20=%20wrap.innerHTML;%0Alet%20imgLink=false;%0Alet%20notes=%27%27;%0Aconst%20imgs=link.querySelectorAll(%27img%27);%0Alet%20warn=false;%0Alet%20err=false;%0AimgLink=imgs.length%20%3E%200;%0Aconst%20ariaHiddenEl%20=%20link.querySelector(%27[aria-hidden=true]%27);%0Aif%20(ariaHiddenEl)%20%7B%0AariaHiddenEl.classList.add(%27remove-from-accname%27);%0A%7D%0Aif%20(imgLink)%20%7B%0AArray.from(imgs).forEach(function%20(image)%20%7B%0Aconst%20newSpan=document.createElement(%22SPAN%22);%0AnewSpan.setAttribute(%27class%27,%20%27visually-hidden%27);%0AnewSpan.setAttribute(%27style%27,%0A%27clip-path:%20inset(100%25);clip:%20rect(1px,%201px,%201px,%201px);height:%201px;overflow:%20hidden;position:%20absolute;white-space:%20nowrap;width:%201px;%27%0A);%0AnewSpan.setAttribute(%27aria-hidden%27,%20%27true%27);%0Aif%20(image.getAttribute(%27alt%27))%20%7B%0AnewSpan.textContent=%27%20%27%20%2B%20image.getAttribute(%27alt%27)%20%2B%20%27%20%27;%0A%7D%0AinsertAfter(newSpan,%20image);%0A%7D);%0A%7D%0Alink.setAttribute(%27data-link-ref%27,%20i);%0Alet%20tc=link.textContent;%0Aconst%20ariaHidden=link.querySelector(%27.remove-from-accname%27);%0Aif%20(ariaHidden)%20%7B%0AariaHidden.remove();%0A%7D%0Alet%20accName=link.textContent;%0Aif%20(link.getAttribute(%27aria-label%27))%20%7B%0AaccName=link.getAttribute(%27aria-label%27);%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-label%3C/code%3E%27;%0Aif%20(tc.trim()!==%27%27)%20%7B%0Anotes%2B=%27%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0A%7D%0Awarn=true;%0Aif%20(accName.trim().toLowerCase().indexOf(tc.trim().toLowerCase())%20===%20-1)%20%7B%0Anotes%2B=%27-%20On-screen%20text%20does%20not%20appear%20in%20%3Ccode%3Earia-label%3C/code%3E.%20Looks%20like%20a%20%3Ca%20href=%22https://www.w3.org/WAI/WCAG21/Understanding/label-in-name.html%22%20target=%22_blank%22%3E2.5.3%20Label%20In%20Name%3C/a%3E%20failure%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(link.getAttribute(%27aria-labelledby%27))%20%7B%0Aconst%20source=link.getAttribute(%27aria-labelledby%27);%0Aconst%20sources=source.split(%27%20%27);%0Aif%20(sources.length%20%3E%201)%20%7B%0AaccName=%27%27;%0AArray.from(sources).forEach(function%20(source)%20%7B%0AaccName%20%2B=(document.getElementById(source)?.textContent%7C%7C%27%27)%20%2B%20%27%20%27;%0A%7D);%0AaccName=accName.trim();%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-labelledby%3C/code%3E%20(multiple%20sources).%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0Awarn=true;%0A%7D%20else%20%7B%0AaccName=(document.getElementById(link.getAttribute(%27aria-labelledby%27))?.textContent%7C%7C%27%27);%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-labelledby%3C/code%3E%20(single%20source).%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(accName.trim().toLowerCase().indexOf(tc.trim().toLowerCase())%20===%20-1)%20%7B%0Anotes%2B=%27-%20On-screen%20text%20does%20not%20appear%20in%20%3Ccode%3Earia-labelledby%20sources%3C/code%3E.%20Looks%20like%20a%20%3Ca%20href=%22https://www.w3.org/WAI/WCAG21/Understanding/label-in-name.html%22%20target=%22_blank%22%3E2.5.3%20Label%20In%20Name%3C/a%3E%20failure%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(isHidden(link))%20%7B%0AattemptoToUnhide(link);%0Aif%20(isHidden(link))%20%7B%0Anotes%2B=%27Link%20is%20hidden%3Cbr%3E%27;%0A%7D%20else%20%7B%0Anotes%2B=%27Link%20*was*%20hidden%20but%20has%20been%20temporarily%20revealed%20on%20the%20page%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(imgLink)%20%7B%0Anotes%2B=%27%F0%9F%8C%84%20Image%20link%3Cbr%3E%27;%0A%7D%0Aif%20(link.getAttribute(%27role%27)%20===%20%27button%27)%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Ebutton%3C/code%3E.%20Check%20that%20it%20behaves%20like%20a%20%3Ccode%3Ebutton%3C/code%3E%20and%20is%20not%20used%20as%20navigation.%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27title%27)%20%26%26%20link.getAttribute(%27title%27)%20!==%20tc)%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20%3Ccode%3Etitle%3C/code%3E%20which%20is%20different%20from%20text%20content.%20This%20%3Ccode%3Etitle%3C/code%3E%20content%20--%20%22%27%20%2B%0Alink.getAttribute(%27title%27)%20%2B%0A%27%22%20--%20will%20not%20be%20perceivable%20to%20assistive%20tech,%20keyboard%20and%20touch%20screen%20users%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27title%27)%20%26%26%20link.getAttribute(%27title%27)%20===%20tc)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Etitle%3C/code%3E%20which%20is%20the%20same%20as%20the%20text%20content%20and%20therefore%20adds%20no%20extra%20useful%20information/context.%20This%20%3Ccode%3Etitle%3C/code%3E%20content%20--%20%22%27%20%2B%0Alink.getAttribute(%27title%27)%20%2B%0A%27%22%20--%20will%20not%20be%20perceivable%20to%20assistive%20tech,%20keyboard%20and%20touch%20screen%20users%3Cbr%3E%27;%0A%7D%0Aif%20(link.tagName%20===%20%27A%27)%20%7B%0Aif%20((link.getAttribute(%27href%27)%20===%20null)%20%26%26%20!link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%0A%27tabindex%27)%20!==%20%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20not%20have%20an%20%3Ccode%3Ehref%3C/code%3E,%20is%20not%20keyboard-focusable%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(((link.getAttribute(%27href%27)%20!==%20null)%20%26%26%20(!link.getAttribute(%27href%27)))%20%26%26%20!link.getAttribute(%0A%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%20%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20have%20an%20%3Ccode%3Ehref%3C/code%3E%20but%20it%20has%20no%20value,%20so%20it%20is%20keyboard-focusable%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(!link.getAttribute(%27href%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20not%20have%20an%20%3Ccode%3Ehref%3C/code%3E,%20but%20is%20focusable%20because%20it%20has%20been%20provided%20with%20a%20positive%20%3Ccode%3Etabindex%3C/code%3E%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27tabindex%27)%20%26%26%20((link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%26%26(link.getAttribute(%27tabindex%27)%20!==%0A%270%27)))%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20positive%20%3Ccode%3Etabindex%3C/code%3E%20(not%20-1%20or%200).%20Could%20cause%20a%20%3Ca%20href=%22https://www.w3.org/TR/WCAG21/%23focus-order%22%20target=%22_blank%22%3E2.4.3%20Focus%20order%3C/a%3E%20failure.%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27href%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Etabindex%3C/code%3E%20but%20it%20is%20not%20needed%20because%20the%20%3Ccode%3Ehref%3C/code%3E%20makes%20it%20focusable%3Cbr%3E%27;%0A%7D%0Aif%20(link.getAttribute(%27role%27)%20===%20%27link%27)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Elink%3C/code%3E.%20Not%20needed%20as%20it%20is%20an%20%3Ccode%3Ea%3C/code%3E%20element%20that%20is%20a%20link%20by%20default%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(link.tagName%20!==%20%27A%27%20%26%26%20link.getAttribute(%27role%27)%20===%20%27link%27)%20%7B%0Anotes%2B=%27-%20This%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Elink%3C/code%3E%20but%20is%20not%20an%20%3Ccode%3Ea%3C/code%3E%20element.%20Check%20that%20it%20is%20keyboard-operable%20(should%20activate%20with%20%3Ckbd%3EEnter%3C/kbd%3E%20key)%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(accName%20===%20%22%22)%20%7B%0Aif%20(link.getAttribute(%27title%27))%20%7B%0AaccName%20=%20link.getAttribute(%27title%27);%0A%7D%20else%20%7B%0AaccName=%22%E2%80%BC%EF%B8%8F%20Empty%20link%22;%0A%7D%0Atc=%22%E2%80%BC%EF%B8%8F%20Empty%20link%22;%0Anotes%2B=%27%E2%80%BC%EF%B8%8F%20Empty%20link%3Cbr%3E%27;%0Aerr=true;%0A%7D%0Aif%20(imgLink%20%26%26%20accName%20===%20%22%E2%80%BC%EF%B8%8F%20Empty%20link%22)%20%7B%0Anotes%2B=%27%20-%20image%20is%20missing%20alternative%20text%20content%3Cbr%3E%27;%0A%7D%0Aif%20(link.href)%20%7B%0Ahref=link.href;%0A%7D%0Aif%20(err)%20%7Bwarn=false%7D%0Arow%20%2B=%27%3Ctr%27;%0Arow%20%2B=%27%20data-link-ref=%22%27%20%2B%20i%20%2B%20%27%22%27;%0Aif%20(warn)%20%7B%0Arow%20%2B=%27%20class=%22issue%20warn%22%27;%0A%7D%0Aif%20(err)%20%7B%0Arow%20%2B=%27%20class=%22issue%20err%22%27;%0A%7D%0Arow%20%2B=%27%3E%27;%0Aif%20(link.tagName%20===%20%27A%27)%20%7B%0AlinkType=%27%3Ccode%3E%26lt;a%26gt;%3C/code%3E%27;%0A%7D%20else%20%7B%0AlinkType=%27%3Ccode%3Erole=%22link%22%3C/code%3E%27;%0A%7D%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20linkType%20%2B%20%27%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20tc%20%2B%20%27%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20accName;%0Aif%20((accName.trim()%20!==%20tc.trim())%20%26%26%20(tc.trim()!==%27%27))%20%7B%0Arow%20%2B=%27%3Cdiv%20class=%22anDiff%22%3EAccessible%20name%20differs%3C/div%3E%27;%0A%7D%0Arow%20%2B=%27%3C/td%3E%27;%0Aif%20((accName.trim()%20!==%20tc.trim())%20%26%26%20(accName.trim().toLowerCase()%20===%20tc.trim()%0A.toLowerCase()))%20%7B%0Anotes%2B=%27-%20Same%20text%20but%20case%20difference%20noted%20(likely%20not%20an%20issue)%27;%0A%7D%0Arow%20%2B=%27%3Ctd%3E%27;%0Aif%20(warn)%20%7B%0Arow%2B=%27%3Cdiv%20class=%22issues%22%3EPossible%20issue(s)%20found%20with%20this%20link%3C/div%3E%27;%0A%7D%0Aif%20(err)%20%7B%0Arow%2B=%27%3Cdiv%20class=%22issues%22%3EDefinite%20issue(s)%20found%20with%20this%20link%3C/div%3E%27;%0A%7D%0AconsoleOutput=%27Link%20%5C%27%27%20%2B%20tc.trim()%20%2B%20%27%5C%27:%5Cn%27%2Bnotes%2B%27Markup%20with%20issue:%5Cn%27%2Bsnippet%2B%27%5Cn---------------%5Cn%27;%0Arow%20%2B=notes%20%2B%20%27%3Ca%20href=%22%27%20%2B%20href%20%2B%20%27%22%20target=%22_blank%22%20aria-label=%22%27%20%2B%20accName%20%2B%0A%27%22%3E%F0%9F%94%97%3C/a%3E%20%3Clabel%20for=%22l%27%20%2B%20i%20%2B%20%27%22%3ELinks%20to:%3C/label%3E%3Cinput%20id=%22l%27%20%2B%20i%20%2B%20%27%22%20class=%22linkToCopy%22%20type=%22text%22%20value=%22%27%20%2B%20href%20%2B%20%27%22%3E%20%3Cbutton%20class=%22showSnippet%22%20type=%22button%22%20aria-label=%22Show%20markup%20snippet%22%20aria-expanded=%22false%22%3E%3Ccode%3E%26lt;/%26gt;%3C/code%3E%3C/button%3E%3Cdiv%20class=%22snippet%22%20hidden%3E%3Clabel%20for=%22snip%27%2B%20i%20%2B%20%27%22%3EMarkup%20snippet%3C/label%3E%3Ctextarea%20id=%22snip%27%2B%20i%20%2B%20%27%22%20aria-label=%22Markup%20snippet%20for%20this%20node%22%3E%27%20%2B%20snippet%20%2B%20%27%3C/textarea%3E%3Cbutton%20type=%22button%22%20class=%22decrapulate%22%20aria-label=%22De-crapulate%20this%20markup%20snippet%22%3EDe-crapulate%3C/button%3E%3C/div%3E%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%3Cbutton%20data-link-ref=%22%27%20%2B%20i%20%2B%20%27%22%20class=%22highlightButton%22%20type=%22button%22%20aria-pressed=%22false%22%20aria-label=%22Highlight%20this%20issue%20on%20the%20page%20visually%22%3EShow%3C/button%3E%3C/td%3E%27;%0Arow%20%2B=%27%3C/tr%3E%27;%0Ai%2B%2B;%0Aif%20(warn%20%7C%7C%20err)%20%7B%0AissueCount%2B%2B;%0A%7D%0Aif%20(err)%20%7B%0AconsoleOutput=consoleOutput.split(%27%3Ccode%3E%27).join(%27%60%27).split(%27%3C/code%3E%27).join(%27%60%27).split(%27%3Cbr%3E%27).join(%27%5Cn%27).split(%27%5Cn%5Cn%27).join(%27%5Cn%27);%0Aconsole.log(consoleOutput);%0A%7D%0A%7D);%0As=%27%3Cstyle%3E[aria-pressed=true]%7Bcolor:white;background:darkblue;%7Ddiv.issues%7Bfont-weight:bold;%7D;textarea%20%7Bmargin:5px%200;%7D.snippet%20label%20%7Bfont-weight:bold;font-size:0.8em;color:black;%7D.snippet%7Bbackground:%23efefef;outline:1px%20solid%20%23666;padding:5px;margin-top:5px;%7D.checkDiffs%7Bbackground:PapayaWhip;%7D.anDiff%7Bcolor:red;font-weight:bold;font-size:10px;display:block%7D.warn%20%7Bbackground:lightyellow;%7D.err%20%7Bbackground:PapayaWhip;color:red;%7D.visually-hidden,.a11y,.visuallyhidden,.sr-text,.sr-only%20%7Bclip-path:%20inset(100%25);clip:%20rect(1px,%201px,%201px,%201px);height:%201px;overflow:%20hidden;position:%20absolute;white-space:%20nowrap;width:%201px;%7D*%20%7B-webkit-box-sizing:%20border-box;box-sizing:%20border-box;%7Dhtml%20%7B/*border:%20.75em%20solid%20%23fff;*/min-height:%20100vh;%7Dbody%20%7Bbackground:%20%23f7f7f5;color:%20%23333;font:%20400%20105%25/1.4%20%22Work%20Sans%22,%20sans-serif;margin:%201.5em%20auto;max-width:%2054em;width:%2090%25;%7Da:link,a:visited%20%7Bborder-bottom:%201px%20solid%20rgba(42,%20122,%20130,%20.5);color:%20%232b7a82;text-decoration:%20none;%7Da:hover%20%7Bborder-bottom:%202px%20solid;color:%20%231e565c;%7Dbutton:focus,a:focus%20%7Bbox-shadow:%20none;outline-offset:%202px;outline:%203px%20solid%20rgba(42,%20122,%20130,%20.75);%7Da:focus%20%7Bborder-bottom:%20none;%7Da:active%20%7Bbackground:%20%23333;color:%20%23fff;%7Dcode%20%7Bfont-family:%20Consolas,%20monaco,%20monospace;-moz-tab-size:%204;tab-size:%204;text-transform:%20none;white-space:%20pre-wrap;color:brown;%7Dtextarea%20%7Bwidth:%20100%25%7Dlegend%20h2,%20legend%20h3%20%7Bmargin:%200;%7Dtable%20%7Bborder-collapse:%20collapse;%7Dth,td%20%7Bpadding:%2010px;border:2px%20solid%20%232b7a82;%7Dtable%20caption%20%7Bfont-weight:%20bold;text-align:%20left;margin:1em%200;%7D%3C/style%3E%3Ch1%3EList%20of%20links%20on%20this%20page.%3C/h1%3E%27;%0As%2B=%27%3Cinput%20type=%22checkbox%22%20id=%22showPotentialProblemsOnly%22%3E%3Clabel%20for=%22showPotentialProblemsOnly%22%3EShow%20only%20links%20where%20there%20*may*%20be%20issues%20(%27%20%2B%20issueCount%20%2B%20%27%20found)%3C/label%3E%27;%0As%2B=%27%20%3Cbutton%20class=%22highlightButtonAll%22%20type=%22button%22%20aria-pressed=%22false%22%3EHighlight%20all%20links%20on%20page%3C/button%3E%27;%0As%2B=%27%3Ctable%20border=%221%22%20cellpadding=%225%22%3E%3Ccaption%3EAll%20links%20(anchors%20or%20elements%20with%20role=%22link%22)%20on%20this%20page,%20the%20accessible%20name%20and%20any%20issues%20found%3C/caption%3E%3Cthead%3E%3Ctr%20valign=top%3E%3Cth%3ELink%20type%3C/th%3E%3Cth%20scope=%22col%22%3ELink%20text%3C/th%3E%3Cth%20scope=%22col%22%3EAccessible%20name%3C/th%3E%3Cth%20scope=%22col%22%3ENotes%3C/th%3E%3Cth%3EHighlight%20on%20the%20page%3C/th%3E%3C/tr%3E%3C/thead%3E%3Ctbody%3E%27%20%2B%20row%20%2B%20%27%3C/tbody%3E%3C/table%3E%27;%0As%2B=%27%3Cscript%3Efunction%20showLinks()%7B%27;%0As%2B=%27var%20refWindow=window.opener;%27;%0As%2B=%27var%20highlightButtons=document.querySelectorAll(%22.highlightButton%22);var%20linkToHighlight;Array.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.addEventListener(%22click%22,%20e%20=%3E%20%7BlinkToHighlight=%22[data-link-ref=%5C%27%22%20%2B%20highlightButton.getAttribute(%22data-link-ref%22)%20%2B%20%22%5C%27]%22;if%20(highlightButton.getAttribute(%22aria-pressed%22)===%22false%22)%20%7BrefWindow.document.querySelector(linkToHighlight).focus();refWindow.document.querySelector(linkToHighlight).style.outline=%224px%20dashed%20darkblue%22;refWindow.document.querySelector(linkToHighlight).style.outlineOffset=%22-4px%22;highlightButton.setAttribute(%22aria-pressed%22,%22true%22);%7D%20else%20%7BrefWindow.document.querySelector(linkToHighlight).style.outline=%22%22;highlightButton.setAttribute(%22aria-pressed%22,%22false%22);%7D%7D);%7D);%27;%0As%2B=%27var%20highlightButtonAll=document.querySelector(%22.highlightButtonAll%22);highlightButtonAll.addEventListener(%22click%22,%20e%20=%3E%20%7Bif%20(highlightButtonAll.getAttribute(%22aria-pressed%22)===%22false%22)%20%7BArray.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.setAttribute(%22aria-pressed%22,%22false%22);highlightButton.click();%7D);highlightButtonAll.setAttribute(%22aria-pressed%22,%22true%22);%7D%20else%20%7BArray.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.setAttribute(%22aria-pressed%22,%22true%22);highlightButton.click();%7D);highlightButtonAll.setAttribute(%22aria-pressed%22,%22false%22);%7D%7D);%27;%0As%2B=%27var%20linksToCopy=document.querySelectorAll(%22.linkToCopy%22);Array.from(linksToCopy).forEach(linkToCopy%20=%3E%20%7BlinkToCopy.addEventListener(%22focus%22,%20e%20=%3E%20%7BlinkToCopy.select();%7D);%7D);%27;%0As%2B=%27function%20hideGoodRows()%7BArray.from(trsWithoutIssue).forEach(trWithoutIssue%20=%3E%20%7BtrWithoutIssue.setAttribute(%22hidden%22,%22hidden%22);%7D);%7Dfunction%20showGoodRows()%7BArray.from(trsWithoutIssue).forEach(trWithoutIssue%20=%3E%20%7BtrWithoutIssue.removeAttribute(%22hidden%22);%7D);%7Dvar%20trsWithoutIssue=document.querySelectorAll(%22tbody%20tr:not(.issue)%22);var%20showProblemCheckbox=document.querySelector(%22%23showPotentialProblemsOnly%22);showProblemCheckbox.addEventListener(%22click%22,%20e%20=%3E%20%7Bif%20(showProblemCheckbox.checked)%20%7BhideGoodRows();%7D%20else%20%7BshowGoodRows();%7D%7D);%27;%0As%2B=%27%7Dwindow.addEventListener(%22load%22,%20(event)%20=%3E%20%7BshowLinks();%7D);%3C/script%3E%27;%0As%2B=%27%3Cscript%3E%27;%0As%2B=%27var%20dcUrl%20=%20%22https://lloydi.com/a11y-tools/markup-de-crapulator/index.html?markup=%22;%27;%0As%2B=%27const%20dcs%20=%20document.querySelectorAll(%22.decrapulate%22);%27;%0As%2B=%27Array.from(dcs).forEach(function%20(dc)%20%7B%27;%0As%2B=%27dc.addEventListener(%22click%22,%20e%20=%3E%20%7B%27;%0As%2B=%27var%20m%20=%20dc.previousElementSibling.value;%27;%0As%2B=%27m%20=%20encodeURIComponent(m);%27;%0As%2B=%27window.open(dcUrl%20%2B%20m,%20%22dcWin%22,%20%22height=800,width=1000%22);%27;%0As%2B=%27%7D);%27;%0As%2B=%27%7D);%27;%0As%2B=%27const%20sss%20=%20document.querySelectorAll(%22.showSnippet%22);%27;%0As%2B=%27Array.from(sss).forEach(function%20(ss)%20%7B%27;%0As%2B=%27ss.addEventListener(%22click%22,%20e%20=%3E%20%7B%27;%0As%2B=%27let%20n%20=%20ss.nextElementSibling;%27;%0As%2B=%27if%20(ss.getAttribute(%22aria-expanded%22)===%22false%22)%20%7B%27;%0As%2B=%27n.removeAttribute(%22hidden%22);%27;%0As%2B=%27ss.setAttribute(%22aria-expanded%22,%22true%22);%27;%0As%2B=%27%7D%20else%20%7B%27;%0As%2B=%27n.setAttribute(%22hidden%22,%22hidden%22);%27;%0As%2B=%27ss.setAttribute(%22aria-expanded%22,%22false%22);%27;%0As%2B=%27%7D%27;%0As%2B=%27%7D);%27;%0As%2B=%27%7D);%27;%0As%2B=%27%3C/script%3E%27;%0Aconst%20popUpWinLinks=window.open(%27%27,%20%27popUpWinLinks%27,%20%27height=800,width=1000%27);%0Aif(!popUpWinLinks)%7Balert(%22Allow%20pop-ups%20for%20the%20link%20report.%22);return%7DpopUpWinLinks.document.open();%0ApopUpWinLinks.document.write(s);%0ApopUpWinLinks.document.close();%0A%7D%0AlistLinks();%7D)()">Link Accessibility Audit</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<p>Allow pop-ups to see the report. Filter to potential issues or inspect a snippet. The optional markup tool sends selected markup to lloydi.com.</p>
+
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Link Accessibility Audit</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7B%27use%20strict%27%0Afunction%20listLinks()%7B%0Afunction%20insertAfter(newNode,%20referenceNode)%20%7B%0AreferenceNode.parentNode.insertBefore(newNode,%20referenceNode.nextSibling);%0A%7D%0Afunction%20isHidden(el)%20%7B%0Aconst%20style=window.getComputedStyle(el);%0Areturn%20((style.display%20===%20%27none%27)%20%7C%7C%20(style.opacity%20===%200)%20%7C%7C%20((style.clipPath%20===%20%27inset(100%25)%27)%20%26%26%20(style%0A.clip%20===%20%27rect(1px,%201px,%201px,%201px)%27))%20%7C%7C%20((style.height%20===%20%271px%27)%20%26%26%20(style.width%20===%20%271px%27)%20%26%26%20(style%0A.overflow%20===%20%27hidden%27)));%0A%7D%0Afunction%20attemptoToUnhide(el)%20%7B%0Aconst%20style=window.getComputedStyle(el);%0Aif%20((style.position%20===%20%22absolute%22)%20%26%26%20(style.overflow%20===%20%27hidden%27))%20%7B%0Ael.style.height=%27auto%27;%0Ael.style.width=%27auto%27;%0Ael.style.position=%27relative%27;%0Ael.style.overflow=%27visible%27;%0Ael.style.display=%27block%27;%0Ael.style.opacity=1;%0A%7D%0Aif%20((el.getAttribute(%27hidden%27)%20===%20%22%22)%20%7C%7C%20(el.getAttribute(%27hidden%27)%20===%20%22hidden%22)%20%7C%7C%20(el.getAttribute(%0A%27hidden%27)%20===%20%22true%22))%20%7B%0Ael.removeAttribute(%27hidden%27);%0A%7D%0Aif%20(style.visibility%20===%20%27hidden%27)%20%7B%0Ael.style.visibility=%27visible%27;%0A%7D%0Aif%20(style.display%20===%20%27none%27)%20%7B%0Ael.style.display=%27block%27;%0A%7D%0Aif%20(style.opacity%20===%200)%20%7B%0Ael.style.opacity=1;%0A%7D%0A%7D%0Alet%20href;%0Alet%20s=%27%27;%0Alet%20row=%27%27;%0Aconst%20links=document.querySelectorAll(%27a,[role=link]%27);%0Alet%20i=1;%0Alet%20linkType;%0Alet%20issueCount=0;%0Alet%20snippet=%27%27;%0Alet%20consoleOutput=%27%27;%0AArray.from(links).forEach(function%20(link)%20%7B%0Aconst%20wrap%20=%20document.createElement(%27div%27);%0Awrap.appendChild(link.cloneNode(true));%0Asnippet%20=%20wrap.innerHTML;%0Alet%20imgLink=false;%0Alet%20notes=%27%27;%0Aconst%20imgs=link.querySelectorAll(%27img%27);%0Alet%20warn=false;%0Alet%20err=false;%0AimgLink=imgs.length%20%3E%200;%0Aconst%20ariaHiddenEl%20=%20link.querySelector(%27[aria-hidden=true]%27);%0Aif%20(ariaHiddenEl)%20%7B%0AariaHiddenEl.classList.add(%27remove-from-accname%27);%0A%7D%0Aif%20(imgLink)%20%7B%0AArray.from(imgs).forEach(function%20(image)%20%7B%0Aconst%20newSpan=document.createElement(%22SPAN%22);%0AnewSpan.setAttribute(%27class%27,%20%27visually-hidden%27);%0AnewSpan.setAttribute(%27style%27,%0A%27clip-path:%20inset(100%25);clip:%20rect(1px,%201px,%201px,%201px);height:%201px;overflow:%20hidden;position:%20absolute;white-space:%20nowrap;width:%201px;%27%0A);%0AnewSpan.setAttribute(%27aria-hidden%27,%20%27true%27);%0Aif%20(image.getAttribute(%27alt%27))%20%7B%0AnewSpan.textContent=%27%20%27%20%2B%20image.getAttribute(%27alt%27)%20%2B%20%27%20%27;%0A%7D%0AinsertAfter(newSpan,%20image);%0A%7D);%0A%7D%0Alink.setAttribute(%27data-link-ref%27,%20i);%0Alet%20tc=link.textContent;%0Aconst%20ariaHidden=link.querySelector(%27.remove-from-accname%27);%0Aif%20(ariaHidden)%20%7B%0AariaHidden.remove();%0A%7D%0Alet%20accName=link.textContent;%0Aif%20(link.getAttribute(%27aria-label%27))%20%7B%0AaccName=link.getAttribute(%27aria-label%27);%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-label%3C/code%3E%27;%0Aif%20(tc.trim()!==%27%27)%20%7B%0Anotes%2B=%27%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0A%7D%0Awarn=true;%0Aif%20(accName.trim().toLowerCase().indexOf(tc.trim().toLowerCase())%20===%20-1)%20%7B%0Anotes%2B=%27-%20On-screen%20text%20does%20not%20appear%20in%20%3Ccode%3Earia-label%3C/code%3E.%20Looks%20like%20a%20%3Ca%20href=%22https://www.w3.org/WAI/WCAG21/Understanding/label-in-name.html%22%20target=%22_blank%22%3E2.5.3%20Label%20In%20Name%3C/a%3E%20failure%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(link.getAttribute(%27aria-labelledby%27))%20%7B%0Aconst%20source=link.getAttribute(%27aria-labelledby%27);%0Aconst%20sources=source.split(%27%20%27);%0Aif%20(sources.length%20%3E%201)%20%7B%0AaccName=%27%27;%0AArray.from(sources).forEach(function%20(source)%20%7B%0AaccName%20%2B=(document.getElementById(source)?.textContent%7C%7C%27%27)%20%2B%20%27%20%27;%0A%7D);%0AaccName=accName.trim();%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-labelledby%3C/code%3E%20(multiple%20sources).%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0Awarn=true;%0A%7D%20else%20%7B%0AaccName=(document.getElementById(link.getAttribute(%27aria-labelledby%27))?.textContent%7C%7C%27%27);%0Anotes%2B=%27-%20Link%20gets%20accessible%20name%20from%20%3Ccode%3Earia-labelledby%3C/code%3E%20(single%20source).%20Check%20that%20the%20accessible%20name%20does%20not%20contradict%20the%20text%20on%20screen%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(accName.trim().toLowerCase().indexOf(tc.trim().toLowerCase())%20===%20-1)%20%7B%0Anotes%2B=%27-%20On-screen%20text%20does%20not%20appear%20in%20%3Ccode%3Earia-labelledby%20sources%3C/code%3E.%20Looks%20like%20a%20%3Ca%20href=%22https://www.w3.org/WAI/WCAG21/Understanding/label-in-name.html%22%20target=%22_blank%22%3E2.5.3%20Label%20In%20Name%3C/a%3E%20failure%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(isHidden(link))%20%7B%0AattemptoToUnhide(link);%0Aif%20(isHidden(link))%20%7B%0Anotes%2B=%27Link%20is%20hidden%3Cbr%3E%27;%0A%7D%20else%20%7B%0Anotes%2B=%27Link%20*was*%20hidden%20but%20has%20been%20temporarily%20revealed%20on%20the%20page%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(imgLink)%20%7B%0Anotes%2B=%27%F0%9F%8C%84%20Image%20link%3Cbr%3E%27;%0A%7D%0Aif%20(link.getAttribute(%27role%27)%20===%20%27button%27)%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Ebutton%3C/code%3E.%20Check%20that%20it%20behaves%20like%20a%20%3Ccode%3Ebutton%3C/code%3E%20and%20is%20not%20used%20as%20navigation.%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27title%27)%20%26%26%20link.getAttribute(%27title%27)%20!==%20tc)%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20%3Ccode%3Etitle%3C/code%3E%20which%20is%20different%20from%20text%20content.%20This%20%3Ccode%3Etitle%3C/code%3E%20content%20--%20%22%27%20%2B%0Alink.getAttribute(%27title%27)%20%2B%0A%27%22%20--%20will%20not%20be%20perceivable%20to%20assistive%20tech,%20keyboard%20and%20touch%20screen%20users%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27title%27)%20%26%26%20link.getAttribute(%27title%27)%20===%20tc)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Etitle%3C/code%3E%20which%20is%20the%20same%20as%20the%20text%20content%20and%20therefore%20adds%20no%20extra%20useful%20information/context.%20This%20%3Ccode%3Etitle%3C/code%3E%20content%20--%20%22%27%20%2B%0Alink.getAttribute(%27title%27)%20%2B%0A%27%22%20--%20will%20not%20be%20perceivable%20to%20assistive%20tech,%20keyboard%20and%20touch%20screen%20users%3Cbr%3E%27;%0A%7D%0Aif%20(link.tagName%20===%20%27A%27)%20%7B%0Aif%20((link.getAttribute(%27href%27)%20===%20null)%20%26%26%20!link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%0A%27tabindex%27)%20!==%20%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20not%20have%20an%20%3Ccode%3Ehref%3C/code%3E,%20is%20not%20keyboard-focusable%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(((link.getAttribute(%27href%27)%20!==%20null)%20%26%26%20(!link.getAttribute(%27href%27)))%20%26%26%20!link.getAttribute(%0A%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%20%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20have%20an%20%3Ccode%3Ehref%3C/code%3E%20but%20it%20has%20no%20value,%20so%20it%20is%20keyboard-focusable%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(!link.getAttribute(%27href%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%20%7B%0Anotes%2B=%27-%20Link%20does%20not%20have%20an%20%3Ccode%3Ehref%3C/code%3E,%20but%20is%20focusable%20because%20it%20has%20been%20provided%20with%20a%20positive%20%3Ccode%3Etabindex%3C/code%3E%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27tabindex%27)%20%26%26%20((link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%26%26(link.getAttribute(%27tabindex%27)%20!==%0A%270%27)))%20%7B%0Anotes%2B=%27-%20Link%20has%20a%20positive%20%3Ccode%3Etabindex%3C/code%3E%20(not%20-1%20or%200).%20Could%20cause%20a%20%3Ca%20href=%22https://www.w3.org/TR/WCAG21/%23focus-order%22%20target=%22_blank%22%3E2.4.3%20Focus%20order%3C/a%3E%20failure.%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(link.getAttribute(%27href%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20%26%26%20link.getAttribute(%27tabindex%27)%20!==%0A%27-1%27)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Etabindex%3C/code%3E%20but%20it%20is%20not%20needed%20because%20the%20%3Ccode%3Ehref%3C/code%3E%20makes%20it%20focusable%3Cbr%3E%27;%0A%7D%0Aif%20(link.getAttribute(%27role%27)%20===%20%27link%27)%20%7B%0Anotes%2B=%27Link%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Elink%3C/code%3E.%20Not%20needed%20as%20it%20is%20an%20%3Ccode%3Ea%3C/code%3E%20element%20that%20is%20a%20link%20by%20default%3Cbr%3E%27;%0A%7D%0A%7D%0Aif%20(link.tagName%20!==%20%27A%27%20%26%26%20link.getAttribute(%27role%27)%20===%20%27link%27)%20%7B%0Anotes%2B=%27-%20This%20has%20a%20%3Ccode%3Erole%3C/code%3E%20of%20%3Ccode%3Elink%3C/code%3E%20but%20is%20not%20an%20%3Ccode%3Ea%3C/code%3E%20element.%20Check%20that%20it%20is%20keyboard-operable%20(should%20activate%20with%20%3Ckbd%3EEnter%3C/kbd%3E%20key)%3Cbr%3E%27;%0Awarn=true;%0A%7D%0Aif%20(accName%20===%20%22%22)%20%7B%0Aif%20(link.getAttribute(%27title%27))%20%7B%0AaccName%20=%20link.getAttribute(%27title%27);%0A%7D%20else%20%7B%0AaccName=%22%E2%80%BC%EF%B8%8F%20Empty%20link%22;%0A%7D%0Atc=%22%E2%80%BC%EF%B8%8F%20Empty%20link%22;%0Anotes%2B=%27%E2%80%BC%EF%B8%8F%20Empty%20link%3Cbr%3E%27;%0Aerr=true;%0A%7D%0Aif%20(imgLink%20%26%26%20accName%20===%20%22%E2%80%BC%EF%B8%8F%20Empty%20link%22)%20%7B%0Anotes%2B=%27%20-%20image%20is%20missing%20alternative%20text%20content%3Cbr%3E%27;%0A%7D%0Aif%20(link.href)%20%7B%0Ahref=link.href;%0A%7D%0Aif%20(err)%20%7Bwarn=false%7D%0Arow%20%2B=%27%3Ctr%27;%0Arow%20%2B=%27%20data-link-ref=%22%27%20%2B%20i%20%2B%20%27%22%27;%0Aif%20(warn)%20%7B%0Arow%20%2B=%27%20class=%22issue%20warn%22%27;%0A%7D%0Aif%20(err)%20%7B%0Arow%20%2B=%27%20class=%22issue%20err%22%27;%0A%7D%0Arow%20%2B=%27%3E%27;%0Aif%20(link.tagName%20===%20%27A%27)%20%7B%0AlinkType=%27%3Ccode%3E%26lt;a%26gt;%3C/code%3E%27;%0A%7D%20else%20%7B%0AlinkType=%27%3Ccode%3Erole=%22link%22%3C/code%3E%27;%0A%7D%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20linkType%20%2B%20%27%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20tc%20%2B%20%27%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%27%20%2B%20accName;%0Aif%20((accName.trim()%20!==%20tc.trim())%20%26%26%20(tc.trim()!==%27%27))%20%7B%0Arow%20%2B=%27%3Cdiv%20class=%22anDiff%22%3EAccessible%20name%20differs%3C/div%3E%27;%0A%7D%0Arow%20%2B=%27%3C/td%3E%27;%0Aif%20((accName.trim()%20!==%20tc.trim())%20%26%26%20(accName.trim().toLowerCase()%20===%20tc.trim()%0A.toLowerCase()))%20%7B%0Anotes%2B=%27-%20Same%20text%20but%20case%20difference%20noted%20(likely%20not%20an%20issue)%27;%0A%7D%0Arow%20%2B=%27%3Ctd%3E%27;%0Aif%20(warn)%20%7B%0Arow%2B=%27%3Cdiv%20class=%22issues%22%3EPossible%20issue(s)%20found%20with%20this%20link%3C/div%3E%27;%0A%7D%0Aif%20(err)%20%7B%0Arow%2B=%27%3Cdiv%20class=%22issues%22%3EDefinite%20issue(s)%20found%20with%20this%20link%3C/div%3E%27;%0A%7D%0AconsoleOutput=%27Link%20%5C%27%27%20%2B%20tc.trim()%20%2B%20%27%5C%27:%5Cn%27%2Bnotes%2B%27Markup%20with%20issue:%5Cn%27%2Bsnippet%2B%27%5Cn---------------%5Cn%27;%0Arow%20%2B=notes%20%2B%20%27%3Ca%20href=%22%27%20%2B%20href%20%2B%20%27%22%20target=%22_blank%22%20aria-label=%22%27%20%2B%20accName%20%2B%0A%27%22%3E%F0%9F%94%97%3C/a%3E%20%3Clabel%20for=%22l%27%20%2B%20i%20%2B%20%27%22%3ELinks%20to:%3C/label%3E%3Cinput%20id=%22l%27%20%2B%20i%20%2B%20%27%22%20class=%22linkToCopy%22%20type=%22text%22%20value=%22%27%20%2B%20href%20%2B%20%27%22%3E%20%3Cbutton%20class=%22showSnippet%22%20type=%22button%22%20aria-label=%22Show%20markup%20snippet%22%20aria-expanded=%22false%22%3E%3Ccode%3E%26lt;/%26gt;%3C/code%3E%3C/button%3E%3Cdiv%20class=%22snippet%22%20hidden%3E%3Clabel%20for=%22snip%27%2B%20i%20%2B%20%27%22%3EMarkup%20snippet%3C/label%3E%3Ctextarea%20id=%22snip%27%2B%20i%20%2B%20%27%22%20aria-label=%22Markup%20snippet%20for%20this%20node%22%3E%27%20%2B%20snippet%20%2B%20%27%3C/textarea%3E%3Cbutton%20type=%22button%22%20class=%22decrapulate%22%20aria-label=%22De-crapulate%20this%20markup%20snippet%22%3EDe-crapulate%3C/button%3E%3C/div%3E%3C/td%3E%27;%0Arow%20%2B=%27%3Ctd%3E%3Cbutton%20data-link-ref=%22%27%20%2B%20i%20%2B%20%27%22%20class=%22highlightButton%22%20type=%22button%22%20aria-pressed=%22false%22%20aria-label=%22Highlight%20this%20issue%20on%20the%20page%20visually%22%3EShow%3C/button%3E%3C/td%3E%27;%0Arow%20%2B=%27%3C/tr%3E%27;%0Ai%2B%2B;%0Aif%20(warn%20%7C%7C%20err)%20%7B%0AissueCount%2B%2B;%0A%7D%0Aif%20(err)%20%7B%0AconsoleOutput=consoleOutput.split(%27%3Ccode%3E%27).join(%27%60%27).split(%27%3C/code%3E%27).join(%27%60%27).split(%27%3Cbr%3E%27).join(%27%5Cn%27).split(%27%5Cn%5Cn%27).join(%27%5Cn%27);%0Aconsole.log(consoleOutput);%0A%7D%0A%7D);%0As=%27%3Cstyle%3E[aria-pressed=true]%7Bcolor:white;background:darkblue;%7Ddiv.issues%7Bfont-weight:bold;%7D;textarea%20%7Bmargin:5px%200;%7D.snippet%20label%20%7Bfont-weight:bold;font-size:0.8em;color:black;%7D.snippet%7Bbackground:%23efefef;outline:1px%20solid%20%23666;padding:5px;margin-top:5px;%7D.checkDiffs%7Bbackground:PapayaWhip;%7D.anDiff%7Bcolor:red;font-weight:bold;font-size:10px;display:block%7D.warn%20%7Bbackground:lightyellow;%7D.err%20%7Bbackground:PapayaWhip;color:red;%7D.visually-hidden,.a11y,.visuallyhidden,.sr-text,.sr-only%20%7Bclip-path:%20inset(100%25);clip:%20rect(1px,%201px,%201px,%201px);height:%201px;overflow:%20hidden;position:%20absolute;white-space:%20nowrap;width:%201px;%7D*%20%7B-webkit-box-sizing:%20border-box;box-sizing:%20border-box;%7Dhtml%20%7B/*border:%20.75em%20solid%20%23fff;*/min-height:%20100vh;%7Dbody%20%7Bbackground:%20%23f7f7f5;color:%20%23333;font:%20400%20105%25/1.4%20%22Work%20Sans%22,%20sans-serif;margin:%201.5em%20auto;max-width:%2054em;width:%2090%25;%7Da:link,a:visited%20%7Bborder-bottom:%201px%20solid%20rgba(42,%20122,%20130,%20.5);color:%20%232b7a82;text-decoration:%20none;%7Da:hover%20%7Bborder-bottom:%202px%20solid;color:%20%231e565c;%7Dbutton:focus,a:focus%20%7Bbox-shadow:%20none;outline-offset:%202px;outline:%203px%20solid%20rgba(42,%20122,%20130,%20.75);%7Da:focus%20%7Bborder-bottom:%20none;%7Da:active%20%7Bbackground:%20%23333;color:%20%23fff;%7Dcode%20%7Bfont-family:%20Consolas,%20monaco,%20monospace;-moz-tab-size:%204;tab-size:%204;text-transform:%20none;white-space:%20pre-wrap;color:brown;%7Dtextarea%20%7Bwidth:%20100%25%7Dlegend%20h2,%20legend%20h3%20%7Bmargin:%200;%7Dtable%20%7Bborder-collapse:%20collapse;%7Dth,td%20%7Bpadding:%2010px;border:2px%20solid%20%232b7a82;%7Dtable%20caption%20%7Bfont-weight:%20bold;text-align:%20left;margin:1em%200;%7D%3C/style%3E%3Ch1%3EList%20of%20links%20on%20this%20page.%3C/h1%3E%27;%0As%2B=%27%3Cinput%20type=%22checkbox%22%20id=%22showPotentialProblemsOnly%22%3E%3Clabel%20for=%22showPotentialProblemsOnly%22%3EShow%20only%20links%20where%20there%20*may*%20be%20issues%20(%27%20%2B%20issueCount%20%2B%20%27%20found)%3C/label%3E%27;%0As%2B=%27%20%3Cbutton%20class=%22highlightButtonAll%22%20type=%22button%22%20aria-pressed=%22false%22%3EHighlight%20all%20links%20on%20page%3C/button%3E%27;%0As%2B=%27%3Ctable%20border=%221%22%20cellpadding=%225%22%3E%3Ccaption%3EAll%20links%20(anchors%20or%20elements%20with%20role=%22link%22)%20on%20this%20page,%20the%20accessible%20name%20and%20any%20issues%20found%3C/caption%3E%3Cthead%3E%3Ctr%20valign=top%3E%3Cth%3ELink%20type%3C/th%3E%3Cth%20scope=%22col%22%3ELink%20text%3C/th%3E%3Cth%20scope=%22col%22%3EAccessible%20name%3C/th%3E%3Cth%20scope=%22col%22%3ENotes%3C/th%3E%3Cth%3EHighlight%20on%20the%20page%3C/th%3E%3C/tr%3E%3C/thead%3E%3Ctbody%3E%27%20%2B%20row%20%2B%20%27%3C/tbody%3E%3C/table%3E%27;%0As%2B=%27%3Cscript%3Efunction%20showLinks()%7B%27;%0As%2B=%27var%20refWindow=window.opener;%27;%0As%2B=%27var%20highlightButtons=document.querySelectorAll(%22.highlightButton%22);var%20linkToHighlight;Array.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.addEventListener(%22click%22,%20e%20=%3E%20%7BlinkToHighlight=%22[data-link-ref=%5C%27%22%20%2B%20highlightButton.getAttribute(%22data-link-ref%22)%20%2B%20%22%5C%27]%22;if%20(highlightButton.getAttribute(%22aria-pressed%22)===%22false%22)%20%7BrefWindow.document.querySelector(linkToHighlight).focus();refWindow.document.querySelector(linkToHighlight).style.outline=%224px%20dashed%20darkblue%22;refWindow.document.querySelector(linkToHighlight).style.outlineOffset=%22-4px%22;highlightButton.setAttribute(%22aria-pressed%22,%22true%22);%7D%20else%20%7BrefWindow.document.querySelector(linkToHighlight).style.outline=%22%22;highlightButton.setAttribute(%22aria-pressed%22,%22false%22);%7D%7D);%7D);%27;%0As%2B=%27var%20highlightButtonAll=document.querySelector(%22.highlightButtonAll%22);highlightButtonAll.addEventListener(%22click%22,%20e%20=%3E%20%7Bif%20(highlightButtonAll.getAttribute(%22aria-pressed%22)===%22false%22)%20%7BArray.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.setAttribute(%22aria-pressed%22,%22false%22);highlightButton.click();%7D);highlightButtonAll.setAttribute(%22aria-pressed%22,%22true%22);%7D%20else%20%7BArray.from(highlightButtons).forEach(highlightButton%20=%3E%20%7BhighlightButton.setAttribute(%22aria-pressed%22,%22true%22);highlightButton.click();%7D);highlightButtonAll.setAttribute(%22aria-pressed%22,%22false%22);%7D%7D);%27;%0As%2B=%27var%20linksToCopy=document.querySelectorAll(%22.linkToCopy%22);Array.from(linksToCopy).forEach(linkToCopy%20=%3E%20%7BlinkToCopy.addEventListener(%22focus%22,%20e%20=%3E%20%7BlinkToCopy.select();%7D);%7D);%27;%0As%2B=%27function%20hideGoodRows()%7BArray.from(trsWithoutIssue).forEach(trWithoutIssue%20=%3E%20%7BtrWithoutIssue.setAttribute(%22hidden%22,%22hidden%22);%7D);%7Dfunction%20showGoodRows()%7BArray.from(trsWithoutIssue).forEach(trWithoutIssue%20=%3E%20%7BtrWithoutIssue.removeAttribute(%22hidden%22);%7D);%7Dvar%20trsWithoutIssue=document.querySelectorAll(%22tbody%20tr:not(.issue)%22);var%20showProblemCheckbox=document.querySelector(%22%23showPotentialProblemsOnly%22);showProblemCheckbox.addEventListener(%22click%22,%20e%20=%3E%20%7Bif%20(showProblemCheckbox.checked)%20%7BhideGoodRows();%7D%20else%20%7BshowGoodRows();%7D%7D);%27;%0As%2B=%27%7Dwindow.addEventListener(%22load%22,%20(event)%20=%3E%20%7BshowLinks();%7D);%3C/script%3E%27;%0As%2B=%27%3Cscript%3E%27;%0As%2B=%27var%20dcUrl%20=%20%22https://lloydi.com/a11y-tools/markup-de-crapulator/index.html?markup=%22;%27;%0As%2B=%27const%20dcs%20=%20document.querySelectorAll(%22.decrapulate%22);%27;%0As%2B=%27Array.from(dcs).forEach(function%20(dc)%20%7B%27;%0As%2B=%27dc.addEventListener(%22click%22,%20e%20=%3E%20%7B%27;%0As%2B=%27var%20m%20=%20dc.previousElementSibling.value;%27;%0As%2B=%27m%20=%20encodeURIComponent(m);%27;%0As%2B=%27window.open(dcUrl%20%2B%20m,%20%22dcWin%22,%20%22height=800,width=1000%22);%27;%0As%2B=%27%7D);%27;%0As%2B=%27%7D);%27;%0As%2B=%27const%20sss%20=%20document.querySelectorAll(%22.showSnippet%22);%27;%0As%2B=%27Array.from(sss).forEach(function%20(ss)%20%7B%27;%0As%2B=%27ss.addEventListener(%22click%22,%20e%20=%3E%20%7B%27;%0As%2B=%27let%20n%20=%20ss.nextElementSibling;%27;%0As%2B=%27if%20(ss.getAttribute(%22aria-expanded%22)===%22false%22)%20%7B%27;%0As%2B=%27n.removeAttribute(%22hidden%22);%27;%0As%2B=%27ss.setAttribute(%22aria-expanded%22,%22true%22);%27;%0As%2B=%27%7D%20else%20%7B%27;%0As%2B=%27n.setAttribute(%22hidden%22,%22hidden%22);%27;%0As%2B=%27ss.setAttribute(%22aria-expanded%22,%22false%22);%27;%0As%2B=%27%7D%27;%0As%2B=%27%7D);%27;%0As%2B=%27%7D);%27;%0As%2B=%27%3C/script%3E%27;%0Aconst%20popUpWinLinks=window.open(%27%27,%20%27popUpWinLinks%27,%20%27height=800,width=1000%27);%0Aif(!popUpWinLinks)%7Balert(%22Allow%20pop-ups%20for%20the%20link%20report.%22);return%7DpopUpWinLinks.document.open();%0ApopUpWinLinks.document.write(s);%0ApopUpWinLinks.document.close();%0A%7D%0AlistLinks();%7D)()</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/link-audit.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

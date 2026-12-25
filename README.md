@@ -28,6 +28,17 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 - [Expand & Collapse](https://hypercub3.github.io/Bookmarklets/Bookmarklets/expand-collapse.html) — Toggle disclosure panels, dropdowns and accordion buttons across the page.
 - [Enable Context Menu](https://hypercub3.github.io/Bookmarklets/Bookmarklets/context-menu.html) — Restore text selection and right-click on pages that suppress them.
 - [Heading Map v1](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-v1.html) — Use the earlier version of the floating outline to navigate a long article.
+- [Readable](https://hypercub3.github.io/Bookmarklets/Bookmarklets/readable.html) — Read the main article in dark text on gray. Choose from four color presets. · Versions: Standard / Blue on charcoal / Black on green / Blue on black
+- [WikiReader](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wiki-reader.html) — Apply a reading stylesheet to wiki tables, galleries, image captions and differences between revisions.
+- [Zoom In](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zoom-in.html) — Enlarge the page by 20% each time you use the bookmark.
+- [Larger Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/larger-type.html) — Increase inline font sizes by two pixels across the page.
+- [Smaller Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/smaller-type.html) — Decrease inline font sizes by two pixels across the page.
+- [Jump to Bottom](https://hypercub3.github.io/Bookmarklets/Bookmarklets/jump-bottom.html) — Scroll to the end of the current document.
+- [Site Root](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-root.html) — Go to the root path of the current website.
+- [Up One Level](https://hypercub3.github.io/Bookmarklets/Bookmarklets/parent-path.html) — Move to the parent directory of the current page.
+- [PageZipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pagezipper.html) — Load PageZipper to join successive pages into one scrolling view.
+- [Keep Alive](https://hypercub3.github.io/Bookmarklets/Bookmarklets/keep-alive.html) — Display the page in a full-window frame that reloads every 15 minutes.
+- [Pop Out](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pop-out.html) — Open this page in a separate 1000 × 700 window.
 
 ### Highlighting
 
@@ -60,8 +71,31 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 - [Black Background](https://hypercub3.github.io/Bookmarklets/Bookmarklets/darken.html) — Force gray text on a black background with distinct colors for links and visited links. · Versions: Standard / Stylesheet toggle / Legacy · one-way
 - [Crop with Styles](https://hypercub3.github.io/Bookmarklets/Bookmarklets/crop-style.html) — Keep only your selection for printing and carry over the page’s stylesheets.
 - [Plain Crop](https://hypercub3.github.io/Bookmarklets/Bookmarklets/crop.html) — Strip the document head and replace the body with your selected content.
-- [Isolate Selection](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolate.html) — Put the selection in a centered column up to 800 pixels wide and try to preserve its styling.
-- [Element Isolator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolator.html) — Hover to inspect page elements, then click to keep a section using its XPath.
+- [Isolate Selection](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolate.html) — Put the selection in a centered column up to 800 pixels wide and try to preserve its styling. · Versions: Standard / Fit to selection
+- [Element Isolator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isolator.html) — Hover to inspect page elements, then click to keep a section using its XPath. · Versions: Standard / Keyboard controls
+- [Invert Colors](https://hypercub3.github.io/Bookmarklets/Bookmarklets/invert-lightness.html) — Reverse the lightness of text, background and border colors throughout the page.
+- [Zap Style](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zap-style.html) — Disable the document’s stylesheets to see its underlying structure.
+- [Linearize](https://hypercub3.github.io/Bookmarklets/Bookmarklets/linearize.html) — Stack table cells and columns vertically and hide embedded media.
+- [PageEdit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-edit.html) — Turn editing of the current page’s text on or off.
+- [PrintWhatYouLike](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-what-you-like.html) — Open the PrintWhatYouLike controls to edit a page before printing.
+- [PrintFriendly](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-friendly.html) — Open PrintFriendly to prepare a simplified copy for printing.
+- [Printliminator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/printliminator.html) — Load the Printliminator tool to remove unwanted elements before printing.
+- [Simple Print](https://hypercub3.github.io/Bookmarklets/Bookmarklets/simple-print.html) — Pass the article URL to FiveFilters Simple Print for a letter-size PDF.
+- [Liquid Page](https://hypercub3.github.io/Bookmarklets/Bookmarklets/liquid-page.html) — Load Liquid Page to rearrange page elements.
+- [X-Ray Goggles](https://hypercub3.github.io/Bookmarklets/Bookmarklets/x-ray-goggles.html) — Open the X-Ray Goggles editor to inspect and change HTML on the page.
+- [Clippable](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clippable.html) — Load Brett Terpstra’s Clippable script and stylesheet to simplify an article for copying.
+- [ClipR](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clipr.html) — Point to a section or table to outline it in red, then click to keep it for printing.
+- [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
+- [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
+
+### Images
+
+- [Double Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/images-larger.html) — Double the width and height of every image on the page.
+- [Halve Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/images-smaller.html) — Reduce each image on the page to half its current dimensions.
+- [Blank Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/hide-images.html) — Blank out images while keeping the image elements.
+- [Zap Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zap-images.html) — Replace each image with its alternative text.
+- [Get Images v4](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-picker.html) — Browse a grid of page images and check the ones whose URLs you want to collect.
+- [ImgOps](https://hypercub3.github.io/Bookmarklets/Bookmarklets/imgops.html) — Load the ImgOps bookmarklet to choose a page image for further processing.
 
 ### Links & page details
 
@@ -71,16 +105,34 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 - [Page Info with Favicon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info-icon.html) — Show the title, URL, referrer, modification date and metadata alongside the site icon. · Versions: Standard / Tall pop-up / Pop-up · 800 × 600
 - [Page Info](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info.html) — Show the title, URL, referrer, modification date and metadata in a new window. · Versions: Standard / Tall pop-up / Pop-up · 800 × 600
 - [Open in App](https://hypercub3.github.io/Bookmarklets/Bookmarklets/protocol.html) — Replace http or https with a custom URL scheme to hand the page to an installed app. · Versions: Standard / New tab / Current tab via window.open
+- [Copy Title & URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-title-url.html) — Copy the page title and address as plain text and a formatted link.
+- [Search Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-links.html) — Find links whose text or address contains a phrase and list them in a pop-up.
+- [Link Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-audit.html) — Compare link text with accessible names, flag possible issues and highlight links on the page.
+- [Open Selected Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/selected-links.html) — Count links in your selection and ask before opening them in separate windows.
+- [New Window Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/open-links-new.html) — Make clicked links open in a new window and try to keep focus on the current page.
+- [Reuse Link Window](https://hypercub3.github.io/Bookmarklets/Bookmarklets/shared-window.html) — Route all existing links to a single reusable tab or window.
+- [Remove Redirects](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-redirects.html) — Look for embedded destination URLs and replace redirect links with those destinations.
+- [Shorten with is.gd](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isgd.html) — Send the current URL to is.gd to create a short link.
 
 ### Search & transcripts
 
 - [Google Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-google.html) — Search the current hostname with Google. Selected text fills in the search box. · Versions: Standard / Same tab
-- [Bing Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-bing.html) — Search the current hostname with Bing. Selected text fills in the search box.
-- [Yandex Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-yandex.html) — Search the current hostname with Yandex. Selected text fills in the search box.
-- [Yandex URL Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/yandex-url.html) — Search within the current URL path or limit the search to this exact address. · Versions: Standard / Exact URL
+- [Bing Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-bing.html) — Search the current hostname with Bing. Selected text fills in the search box. · Versions: Standard / Same tab
+- [Yandex Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-yandex.html) — Search the current hostname with Yandex. Selected text fills in the search box. · Versions: Standard / Same tab
+- [Yandex URL Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/yandex-url.html) — Search within the current URL path or limit the search to this exact address. · Versions: Standard / Exact URL / Path · same tab
 - [Similar Pages](https://hypercub3.github.io/Bookmarklets/Bookmarklets/related.html) — Send the current URL to Google with the legacy related search operator. · Versions: Standard / Same tab / Legacy escaping · new tab / Legacy escaping · same tab
 - [YouTubeToTranscript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/youtube-transcript.html) — Open the current YouTube video in YouTubeToTranscript and request an English transcript.
 - [Tactiq](https://hypercub3.github.io/Bookmarklets/Bookmarklets/tactiq.html) — Open the current YouTube video in Tactiq to look for a transcript.
+- [Google Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-selection.html) — Search Google for the selected text or a phrase you enter. · Versions: Standard / English · 30 results
+- [Bing Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bing-selection.html) — Search Bing for the selected words or type a query.
+- [Dictionary.com](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dictionary.html) — Look up the selected word or a word you enter at Dictionary.com.
+- [Online Tools](https://hypercub3.github.io/Bookmarklets/Bookmarklets/online-tools.html) — Enter a search phrase and open Online Tools in a new tab.
+- [Portable Freeware](https://hypercub3.github.io/Bookmarklets/Bookmarklets/portable-freeware.html) — Search The Portable Freeware Collection for an application.
+- [RefSeek](https://hypercub3.github.io/Bookmarklets/Bookmarklets/refseek.html) — Look for academic resources using selected or typed words.
+- [Wikipedia Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wikipedia.html) — Run a full-text search on English Wikipedia.
+- [SimilarSites](https://hypercub3.github.io/Bookmarklets/Bookmarklets/similar-sites.html) — Look up sites similar to the current domain on SimilarSites.
+- [CamelCamelCamel](https://hypercub3.github.io/Bookmarklets/Bookmarklets/price-history.html) — Look up price history for an Amazon product or add price-history links next to Amazon links.
+- [Google Translate](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-translate.html) — Add the Google Translate language selector at the top of the page.
 
 ### Web archives
 
@@ -94,6 +146,7 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 - [Corner Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/corner-timer.html) — Start a floating stopwatch or switch to a countdown with a chime. Drag the timer anywhere.
 - [Filled Form Bookmarklet Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/filled_form_bookmarklet_maker.html) — Create a second bookmark that restores form values without submitting them. Avoid sensitive information.
 - [Reveal Password Fields](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reveal.html) — Show the contents of password fields as plain text on the current page.
+- [Enable Form Autocomplete](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remember-password.html) — Turn on existing autocomplete attributes and clear inline form submission handlers.
 
 ### Home screen
 
@@ -101,6 +154,22 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 - [Toggle Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-toggle.html) — Switch mobile web app tags on or off and briefly display the new state. · Versions: Standard / Apple only
 - [Enable Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-enable.html) — Add Apple and standard mobile web app tags to request a standalone window. · Versions: Standard / Apple only / Apple only · console feedback
 - [Disable Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-disable.html) — Remove standalone mode tags before saving a new home screen shortcut. · Versions: Standard / Apple only / Apple only · console feedback
+
+### Open in apps
+
+- [Opener](https://hypercub3.github.io/Bookmarklets/Bookmarklets/opener.html) — Send the page URL to Opener to choose an app.
+- [iCab](https://hypercub3.github.io/Bookmarklets/Bookmarklets/icab.html) — Open the current page in iCab using its web or webs scheme.
+- [Google Chrome](https://hypercub3.github.io/Bookmarklets/Bookmarklets/chrome.html) — Open the page in Chrome with the googlechrome or googlechromes scheme.
+- [Firefox](https://hypercub3.github.io/Bookmarklets/Bookmarklets/firefox.html) — Hand the current page address to Firefox using its app scheme.
+- [Puffin Browser](https://hypercub3.github.io/Bookmarklets/Bookmarklets/puffin.html) — Pass the page to Puffin using the scheme matching HTTP or HTTPS.
+- [Notebooks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/notebooks.html) — Send the current page address and title to Notebooks. · Versions: Standard / Inbox
+- [PDF Expert](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pdf-expert.html) — Open the page address in PDF Expert using its prefixed web URL.
+- [ReaddleDocs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/readdle-docs.html) — Pass the current page to ReaddleDocs using its prefixed web URL.
+- [GoodReader](https://hypercub3.github.io/Bookmarklets/Bookmarklets/goodreader.html) — Send the current page URL to GoodReader. · Versions: Standard / First video
+- [PDF Converter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pdf-converter.html) — Send the current page to PDF Converter using the pdf-prefixed web address.
+- [PDF PROvider](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pdf-provider.html) — Open the page in PDF PROvider using its pdfpro scheme.
+- [Wikipanion](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wikipanion.html) — Pass a Wikipedia page to Wikipanion using its wiki scheme.
+- [Downcast](https://hypercub3.github.io/Bookmarklets/Bookmarklets/downcast.html) — Send the current address to Downcast using its app scheme.
 
 ### Community shortcuts
 
@@ -122,6 +191,9 @@ Remove the star for a regular entry. Commit to main and wait for Pages to deploy
 <!-- catalog:end -->
 
 ## Sources and versions
+
+- The Firefox import adds 74 scripts, including 11 alternate versions. Folders named Dead, Old, Archive and Broken were excluded before matching. Existing bookmarklets were kept when the only differences were formatting, encoding, variable names or minor repairs.
+- The four Readable presets apply the saved colors and typography locally. Some Firefox scripts use updated HTTPS addresses, selection handling or pop-up checks. App shortcuts require the matching app and URL scheme. Bookmarklets marked External script run third-party code on the active page.
 
 - The original [installers](Bookmarklets/), [highlighter files](Highlighters/), [scrolling notes](Auto-Scroll%20v1-noalert%20bookmarklet-docs.md) and [site searches](Current%20Site%20Searches.md) are preserved. The [previous homepage](history/previous-index.html) and [original introduction](history/previous-README.md) are archived.
 - Related versions share a menu. Under Key Features, each alternative links to its own [standalone installer](Versions/). Repeated source listings, encoded copies, incomplete drafts, color samples and saved conversation links are omitted. Complete, distinct scripts from development notes are included without private conversations. The installers contain the bookmarklet code. Use View raw bookmarklet code to inspect it.

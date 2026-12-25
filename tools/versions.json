@@ -74,7 +74,8 @@
     "Search this hostname using Google and open the results in the current tab."
   ],
   "yandex-url": [
-    "Search Yandex for a phrase restricted to the exact current URL."
+    "Search Yandex for a phrase restricted to the exact current URL.",
+    "Search within the current URL path using Yandex and keep the results in this tab. Use public addresses only."
   ],
   "related": [
     "Use Google’s legacy related search in this tab. The operator may be ignored.",
@@ -136,5 +137,31 @@
   "page-info-icon": [
     "Show the page title, URL, referrer, last modification date and metadata with the site icon in a tall pop-up.",
     "Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up."
+  ],
+  "isolate": [
+    "Crop to the selection and size the result to its width, up to 95% of the viewport. Use a duplicate tab because this replaces the document."
+  ],
+  "isolator": [
+    "Hover over an element, use the arrow keys to move between relatives, then press Enter to isolate it. Work in a duplicate tab."
+  ],
+  "site-bing": [
+    "Search the current hostname with Bing using selected or typed words and show results in this tab."
+  ],
+  "site-yandex": [
+    "Search the current hostname with Yandex and show results in this tab."
+  ],
+  "readable": [
+    "Read blue text on charcoal in a column 85% of the page width. Run again to restore the page.",
+    "Read black text on a pale green background with blue links. Run again to restore the page.",
+    "Read blue text on black with red links and a larger sans-serif font. Run again to restore the page."
+  ],
+  "google-selection": [
+    "Ask Google for 30 results in English with SafeSearch off. Account and browser policies may override these parameters."
+  ],
+  "notebooks": [
+    "Send the page address and title to the Inbox folder in Notebooks. Requires the app."
+  ],
+  "goodreader": [
+    "Send the first video’s source URL to GoodReader. Requires an accessible video source and the app."
   ]
 }

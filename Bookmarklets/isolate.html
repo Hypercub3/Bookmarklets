@@ -230,7 +230,7 @@ footer{color:#475569}
 <span class="badge">Display &amp; printing</span>
 <h1>Isolate Selection</h1>
 <p class="lead">Put the selection in a centered column up to 800 pixels wide and try to preserve its styling.</p>
-<div class="config"></div>
+<div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bconst%20s=window.getSelection();if(!s%7C%7Cs.isCollapsed%7C%7Cs.rangeCount===0)%7Balert(%27Please%20select%20some%20content%20first!%27);return;%7Dconst%20r=s.getRangeAt(0),c=r.cloneContents(),y=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%5Cn%27)%7Dcatch(e)%7Breturn%27%27%7D%7D).join(%27%5Cn%27),d=document.createElement(%27div%27);d.appendChild(c);const%20e=d.getElementsByTagName(%27*%27);Array.from(e).forEach(e=%3E%7Bconst%20c=window.getComputedStyle(e),i=Array.from(c).map(p=%3E%60%24%7Bp%7D:%24%7Bc.getPropertyValue(p)%7D%60).join(%27;%27);e.setAttribute(%27style%27,i)%7D);const%20p=window.scrollY;document.head.innerHTML=%60%3Cstyle%3E%24%7By%7Dbody%7Bpadding:20px;margin:0%20auto;max-width:800px;%7D%3C/style%3E%60;document.body.innerHTML=%27%27;document.body.appendChild(d);window.scrollTo(0,p);%7D)();">Standard</option><option value="javascript:(function()%7Bconst%20s=window.getSelection();if(!s%7C%7Cs.isCollapsed%7C%7Cs.rangeCount===0)%7Balert(%27Please%20select%20some%20content%20first!%27);return;%7Dconst%20r=s.getRangeAt(0),w=r.getBoundingClientRect().width,c=r.cloneContents(),y=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%5Cn%27)%7Dcatch(e)%7Breturn%27%27%7D%7D).join(%27%5Cn%27),d=document.createElement(%27div%27);d.appendChild(c);const%20e=d.getElementsByTagName(%27*%27);Array.from(e).forEach(e=%3E%7Bconst%20c=window.getComputedStyle(e),i=Array.from(c).map(p=%3E%60%24%7Bp%7D:%24%7Bc.getPropertyValue(p)%7D%60).join(%27;%27);e.setAttribute(%27style%27,i)%7D);const%20p=window.scrollY;document.head.innerHTML=%60%3Cstyle%3E%24%7By%7Dbody%7Bpadding:20px;margin:0%20auto;max-width:min(%24%7BMath.max(w,600)%7Dpx,95vw);overflow-x:auto%7Dimg,table,pre,video,iframe%7Bmax-width:100%25;height:auto%7Dpre,table%7Boverflow-x:auto;white-space:pre;display:block%7D%3C/style%3E%60;document.body.innerHTML=%27%27;document.body.appendChild(d);window.scrollTo(0,p);%7D)();">Fit to selection</option></select></label></div>
 <div class="install-box">
 <a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bconst%20s=window.getSelection();if(!s%7C%7Cs.isCollapsed%7C%7Cs.rangeCount===0)%7Balert(%27Please%20select%20some%20content%20first!%27);return;%7Dconst%20r=s.getRangeAt(0),c=r.cloneContents(),y=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%5Cn%27)%7Dcatch(e)%7Breturn%27%27%7D%7D).join(%27%5Cn%27),d=document.createElement(%27div%27);d.appendChild(c);const%20e=d.getElementsByTagName(%27*%27);Array.from(e).forEach(e=%3E%7Bconst%20c=window.getComputedStyle(e),i=Array.from(c).map(p=%3E%60%24%7Bp%7D:%24%7Bc.getPropertyValue(p)%7D%60).join(%27;%27);e.setAttribute(%27style%27,i)%7D);const%20p=window.scrollY;document.head.innerHTML=%60%3Cstyle%3E%24%7By%7Dbody%7Bpadding:20px;margin:0%20auto;max-width:800px;%7D%3C/style%3E%60;document.body.innerHTML=%27%27;document.body.appendChild(d);window.scrollTo(0,p);%7D)();">Isolate Selection</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
@@ -241,8 +241,13 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Work in a duplicate tab. This replaces the visible document and can discard unsaved edits. Print from the browser, then reload to get the original page back.</p>
+<h3>Using this tool</h3>
+<p>The alternate version sizes the result to your selection. Work in a duplicate tab. This replaces the visible document and can discard unsaved edits. Print from the browser, then reload to get the original page back.</p>
 
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Standard</li>
+<li><a href="../Versions/isolate-v2.html">Fit to selection</a> — Crop to the selection and size the result to its width, up to 95% of the viewport. Use a duplicate tab because this replaces the document.</li></ul>
 </section>
 <section>
 <h2>How to install</h2>

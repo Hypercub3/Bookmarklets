@@ -16,6 +16,9 @@ const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->
 assert.equal(bounds.match(/^- /gm).length, rows.length, 'A README entry could not be parsed');
 assert.equal(new Set(rows.map(item=>item.path)).size, rows.length);
 assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookmarklets').filter(f=>f.endsWith('.html')).map(f=>'Bookmarklets/'+f).sort().join('\n'));
+// A version menu intentionally mirrors the primary link. Compare only the
+// installable choices, not the generated copies in Versions/.
+const unique = new Map();
 let count = 0;
 for (const item of rows) {
   const html = read(item.path);
@@ -36,6 +39,9 @@ for (const item of rows) {
   for (const attr of options.length ? options : [href]) {
     const js = decodeURIComponent(unescape(attr).slice(11));
     assert(js.trim().length > 10);
+    const key = js.trim().replace(/;+$/, '');
+    assert(!unique.has(key), 'Duplicate script in '+item.path+' and '+unique.get(key));
+    unique.set(key,item.path);
     new Script(js,{filename:item.path});
     count++;
   }
