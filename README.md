@@ -142,6 +142,25 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [CamelCamelCamel](https://hypercub3.github.io/Bookmarklets/Bookmarklets/price-history.html) — Look up price history for an Amazon product or add price-history links next to Amazon links.
 - [Google Translate](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-translate.html) — Add a Google Translate widget or translate selected text and whole pages into English. · Versions: Standard / Selection or page
 
+### Save to Services
+<!-- visible: yes -->
+
+- [Raindrop.io](https://hypercub3.github.io/Bookmarklets/Bookmarklets/raindrop.html) — Save the current link to a Raindrop.io collection with its title filled in.
+- [Instapaper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/instapaper.html) — Send an article to your Instapaper reading list through AddToAny.
+- [Offline Pages](https://hypercub3.github.io/Bookmarklets/Bookmarklets/offline-pages.html) — Queue the current page for offline reading in Offline Pages on iPhone or iPad.
+- [Flip It](https://hypercub3.github.io/Bookmarklets/Bookmarklets/flipboard.html) — Add the current page to a Flipboard magazine through AddToAny.
+- [Share on Facebook](https://hypercub3.github.io/Bookmarklets/Bookmarklets/facebook-share.html) — Open the Facebook sharing dialog for the current page.
+- [Mix](https://hypercub3.github.io/Bookmarklets/Bookmarklets/mix.html) — Send the current page to Mix through AddToAny.
+- [Evernote Clipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/evernote.html) — Save a link and its page title to Evernote through AddToAny.
+- [Feedly](https://hypercub3.github.io/Bookmarklets/Bookmarklets/feedly.html) — Find an RSS or Atom feed on the current page and open it in Feedly.
+- [AddToAny](https://hypercub3.github.io/Bookmarklets/Bookmarklets/addtoany.html) — Choose a sharing service for the current page from the AddToAny menu.
+- [Gmail](https://hypercub3.github.io/Bookmarklets/Bookmarklets/gmail.html) — Draft a Gmail message with the page title, link and any selected text.
+- [Outlook.com](https://hypercub3.github.io/Bookmarklets/Bookmarklets/outlook.html) — Draft an Outlook.com email with the current page link through AddToAny.
+- [Reddit Submit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reddit-submit.html) — Start a Reddit link post with the current page title and URL.
+- [Pinterest Pin It](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pinterest.html) — Choose an image on the page to save to a Pinterest board. Loads an external script.
+- [WishList.com](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wishlist-com.html) — Add the current product to a WishList.com list. Loads an external script.
+- [Wishlistr](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wishlistr.html) — Send the current link and selected product text to Wishlistr. Loads an external script.
+
 ### Web archives
 
 - [Wayback History](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wayback.html) — Look up earlier snapshots of the current URL in the Internet Archive. · Versions: Standard / Same tab / Same tab · escaped URL
@@ -201,6 +220,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 
 ## Sources and versions
 
+- Save to Services includes 15 tools adapted from the Add to bookmarklets export. Plus signs in that export identify add-to actions. They carry no recommendation rating. Wayback and Archive.ph remain under Web archives. The installers identify sharing destinations and external scripts. Offline Pages uses the installed app, and Instapaper uses AddToAny so the public copies contain no personal account identifiers.
 - The Firefox import includes 79 scripts. Archive folders contribute five distinct additions, including two alternate versions. Dead, Old and Broken folders remain excluded. Existing bookmarklets were kept when the only differences were formatting, encoding, variable names or minor repairs.
 - The four Readable presets apply the saved colors and typography locally. Some Firefox scripts use updated HTTPS addresses, selection handling or pop-up checks. App shortcuts require the matching app and URL scheme. Bookmarklets marked External script run third-party code on the active page.
 
