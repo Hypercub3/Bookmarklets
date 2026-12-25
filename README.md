@@ -14,7 +14,7 @@ Within each category, personal favorites come first, followed by my ★ picks, m
 
 ## Edit the catalog
 
-**Show or hide imported highlighters** by changing `no` to `yes` or back on the line immediately below `### Highlighting` in the Markdown source. This one switch covers both Highlighting and Color palettes. It defaults to `no`. Your original highlighters stay visible in either case. The live site reads the change after publication. Run `node tools/sync.cjs` to refresh the offline copy.
+**Show or hide imported highlighters** by changing `no` to `yes` or back on the line immediately below `### Highlighting` in the Markdown source. The switch includes color palettes. It defaults to `no`. Your original highlighters stay visible in either case. The live site reads the change after publication. Run `node tools/sync.cjs` to refresh the offline copy.
 
 The highlighter files in [the collection before the import](https://github.com/Hypercub3/Bookmarklets/tree/ab66d7d0eb2b7e043531299f5a999f045f81c24b/Highlighters) determine the original set. End a bullet with `<!-- imported -->` to put the whole tool behind the switch. For a mixed menu, `<!-- originals: 1,3 -->` keeps the first and third versions visible when the switch is off. Count from 1 for Standard. Unmarked entries are always available unless their category is hidden.
 
@@ -64,9 +64,6 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Blue Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-blue.html) — Mark all occurrences of a selected or typed phrase in blue, ignoring case. · Versions: Standard / Always prompt / Compact v2.1 <!-- imported -->
 - [Red Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-red.html) — Mark all occurrences of a selected or typed phrase in red, ignoring case. · Versions: Standard / Always prompt <!-- imported -->
 - [Gray Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-gray.html) — Mark all occurrences of a selected or typed phrase in gray, ignoring case. <!-- imported -->
-
-### Color palettes
-
 - [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Original · with neutrals / Early Material build <!-- originals: 1,3 -->
 - [Paired Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paired.html) — Choose a light and dark color set for highlighting on pages with different themes. · Versions: Standard / Palette 1 / Palette 2 · all colors / Palette 3 / Experimental A / Experimental B <!-- imported -->
 - [Pastel Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pastel-palettes.html) — Highlight matching words with a random color from a fixed set of soft shades. · Versions: Standard / 30 shades / C2 / Original 9 shades / Original 30 shades / Classic 30 · v2.1 <!-- imported -->
