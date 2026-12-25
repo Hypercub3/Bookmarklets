@@ -1,41 +1,125 @@
 const existing = document.getElementById('hc-notes');
 if (existing?.shadowRoot) {
-  existing.shadowRoot.querySelector('.close').click();
+  existing.shadowRoot.querySelector('.close')?.click();
   return;
 }
 const ui = panel('notes', 'Sticky Notes');
-const store = pageStore(ui);
-if (!store) return;
 node(ui.root, 'style', `
-  article{position:fixed;display:flex;flex-direction:column;color:#242735;box-shadow:0 6px 24px #38270035;
-    border:1px solid #161e3033;border-radius:12px;padding:8px;
-    font:14px/1.45 system-ui;max-height:calc(100dvh - 16px);overflow:auto}
-  article header{flex-wrap:nowrap;font-size:14px}
-  article strong{padding:8px;flex:1;touch-action:none;cursor:move;user-select:none}
-  article button{background:#ffffff80;color:inherit}
-  article textarea{flex:1;min-height:42px;background:transparent;border:0;color:inherit;font-size:16px;resize:none}
-  article footer{gap:0;flex-wrap:nowrap}
-  article footer button{background:transparent;min-width:0;padding:0;width:34px;height:34px;font-size:18px}
-  article footer button:hover{background:#ffffff99}
-  .swatch:before{content:"";display:block;border-radius:50%;margin:auto;background:var(--color);
-    width:19px;height:19px;border:1px solid #151d384d}
-  .swatch[aria-pressed=true]:before{outline:2px solid #29364c;outline-offset:2px}
-  .resize{margin-left:auto;touch-action:none;cursor:nwse-resize}
+  section{position:relative;z-index:2147483647;width:auto;overflow:visible;background:none;
+    border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:flex-end}
+  .bar,.menu,[role=status]:not(:empty){display:flex;align-items:center;padding:3px;gap:2px;
+    border-radius:11px;background:#fff;border:1px solid #15274726;box-shadow:0 3px 12px #15274724}
+  .menu,[role=status]:not(:empty){position:absolute;right:0;top:calc(100% + 5px)}
+  .menu[hidden],[role=status]:empty{display:none}
+  [role=status]:not(:empty){width:min(260px,100vw - 24px);padding:8px;margin:0;z-index:2}
+  button{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;
+    border-radius:7px;background:transparent;color:#263956;font:600 18px/1 system-ui}
+  button:hover,button[aria-expanded=true]{background:#e8effb}
+  button:focus-visible{outline:2px solid #2458a2;outline-offset:-2px}
+  .bar button:first-child{background:#2053a1;color:white}
+  .menu button:last-child{width:auto;padding:0 7px;color:#b21b31;font-size:13px}
+  .swatch:before{content:"";width:17px;height:17px;border:1px solid #151d384d;
+    border-radius:50%;background:var(--color)}
+  .swatch[aria-pressed=true]:before{outline:2px solid #29364c;outline-offset:1px}
+  article{position:fixed;border-radius:10px;color:#242735;box-shadow:0 4px 18px #38270026;
+    outline:1px solid #161e3024;color-scheme:light}
+  article.selected{outline:1px solid #26395666;box-shadow:0 6px 22px #38270038}
+  article textarea{display:block;width:100%;height:100%;padding:10px 11px;resize:none;
+    font:16px/1.4 system-ui;background:transparent;border:0;outline:none;color:inherit;border-radius:inherit}
+  article button{position:absolute;touch-action:none;background:none;opacity:0}
+  article:hover button,article:focus-within button,article button:focus-visible{opacity:1}
+  article button:hover{background:transparent}
+  .move{top:-3px;left:8px;width:calc(100% - 16px);height:13px;cursor:move}
+  .move:before{content:"";width:29px;height:3px;border-radius:3px;background:#202d4660}
+  .resize{bottom:0;right:0;width:16px;height:16px;cursor:nwse-resize}
+  .resize:before{content:"";width:6px;height:6px;border:solid #202d4680;border-width:0 2px 2px 0}
+  @media(pointer:coarse){section button{min-width:34px;height:34px}
+    article button{opacity:1}.move{height:20px;top:-9px}.resize{width:22px;height:22px}}
 `);
 const colors = {Yellow:'#fff3b6', Mint:'#cdf4d9', Sky:'#cee7ff', Lavender:'#e4dcff', Rose:'#ffd7df'};
 const notes = new Map();
-let topLayer = 1;
+let topLayer = 1, active;
+const close = ui.root.querySelector('.close');
+const bar = document.createElement('div');
+bar.className = 'bar';
+ui.box.replaceChildren(bar, ui.status);
+const menu = node(ui.box, 'div');
+menu.className = 'menu';
+function control(parent, label, icon, action) {
+  const el = button(parent, icon, action);
+  el.title = label;
+  el.setAttribute('aria-label', label);
+  return el;
+}
+const create = control(bar, 'New note', '+', () => add());
+const next = control(bar, 'Next note', '⇥', () => {
+  const cards = [...notes.keys()];
+  if (cards.length) bringForward(cards.reduce((a,b) => +a.style.zIndex <= +b.style.zIndex ? a : b));
+});
+const options = control(bar, 'Note options', '⋯', () => showMenu(menu.hidden));
+bar.append(close);
+close.title = 'Close';
+close.setAttribute('aria-label', 'Close');
+close.textContent = '×';
+function showMenu(show) {
+  menu.hidden = !show;
+  options.setAttribute('aria-expanded', String(show));
+  if (show) for (const el of menu.querySelectorAll('.swatch'))
+    el.setAttribute('aria-pressed', String(el.title === notes.get(active).color));
+}
+for (const [name, color] of Object.entries(colors)) {
+  const swatch = control(menu, name, '', () => {
+    notes.get(active).color = name;
+    active.style.backgroundColor = color;
+    save();
+    bringForward(active);
+  });
+  swatch.className = 'swatch';
+  swatch.style.setProperty('--color', color);
+}
+button(menu, 'Delete', () => {
+  if (notes.get(active).text && !confirm('Delete this note?')) return;
+  notes.delete(active);
+  active.remove();
+  active = null;
+  const last = [...notes.keys()].sort((a,b) => b.style.zIndex - a.style.zIndex)[0];
+  if (last) bringForward(last);
+  else { showMenu(false); create.focus(); }
+  syncButtons();
+  save();
+});
+function syncButtons() {
+  next.disabled = notes.size < 2;
+  options.disabled = !active;
+}
+showMenu(false);
+syncButtons();
+const store = pageStore(ui);
+if (!store) { create.disabled = true; return; }
+ui.root.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.hidden) { showMenu(false); options.focus(); }
+});
+document.addEventListener('pointerdown', event => {
+  if (event.target !== ui.host) showMenu(false);
+}, {signal:ui.signal});
+function select(card) {
+  active?.classList.remove('selected');
+  active = card;
+  active.classList.add('selected');
+  active.style.zIndex = ++topLayer;
+  showMenu(false);
+  syncButtons();
+}
 function bringForward(card) {
-  card.style.zIndex = ++topLayer;
+  select(card);
   card.querySelector('textarea').focus({preventScroll:true});
 }
 function save() {
-  if (store.write(notes.size ? [...notes.values()] : null))
-    ui.status.textContent = notes.size ? 'Saved on this site. Drag a title to move a note.' : 'No notes saved.';
+  if (store.write(notes.size ? [...notes.values()] : null)) ui.status.textContent = '';
 }
 function place(card, note) {
-  card.style.width = Math.min(innerWidth - 16, Math.max(228, note.width)) + 'px';
-  card.style.height = Math.min(innerHeight - 16, Math.max(158, note.height)) + 'px';
+  card.style.width = Math.min(innerWidth - 16, Math.max(116, note.width)) + 'px';
+  card.style.height = Math.min(innerHeight - 16, Math.max(72, note.height)) + 'px';
   note.x = Math.max(8, Math.min(note.x, innerWidth - card.offsetWidth - 8));
   note.y = Math.max(8, Math.min(note.y, innerHeight - card.offsetHeight - 8));
   card.style.left = note.x + 'px';
@@ -48,49 +132,29 @@ function add(data) {
   note.color = Object.hasOwn(colors, data?.color) ? data.color : 'Yellow';
   const card = node(ui.root, 'article');
   notes.set(card, note);
-  const head = node(card, 'header');
-  const drag = node(head, 'strong', 'Sticky note');
-  button(head, 'Delete', () => {
-    if (note.text && !confirm('Delete this note?')) return;
-    notes.delete(card);
-    card.remove();
-    save();
-  });
+  card.style.backgroundColor = colors[note.color];
+  const drag = control(card, 'Move note', '', () => {});
+  drag.className = 'move';
   const text = node(card, 'textarea');
   text.setAttribute('aria-label', 'Note text');
-  text.rows = 5;
   text.placeholder = 'Write a note…';
   text.value = note.text;
   text.oninput = () => { note.text = text.value; save(); };
-  const footer = node(card, 'footer');
-  function paint(name) {
-    note.color = name;
-    card.style.backgroundColor = colors[name];
-    for (const swatch of footer.querySelectorAll('.swatch'))
-      swatch.setAttribute('aria-pressed', String(swatch.title === name));
-  }
-  for (const [name, color] of Object.entries(colors)) {
-    const swatch = button(footer, '', () => { paint(name); save(); });
-    swatch.className = 'swatch';
-    swatch.style.setProperty('--color', color);
-    swatch.title = name;
-    swatch.setAttribute('aria-label', name);
-  }
-  paint(note.color);
-  const grip = button(footer, '↘', () => {});
+  text.onfocus = () => select(card);
+  const grip = control(card, 'Resize note', '', () => {});
   grip.className = 'resize';
-  grip.title = 'Resize with drag or arrow keys';
-  grip.setAttribute('aria-label', grip.title);
   function resize(w, h) {
-    note.width = Math.min(innerWidth - note.x - 8, Math.max(228, w));
-    note.height = Math.min(innerHeight - note.y - 8, Math.max(158, h));
+    note.width = Math.min(innerWidth - note.x - 8, Math.max(116, w));
+    note.height = Math.min(innerHeight - note.y - 8, Math.max(72, h));
     place(card, note);
   }
-  grip.onkeydown = event => {
+  drag.onfocus = grip.onfocus = () => select(card);
+  drag.onkeydown = grip.onkeydown = event => {
     const step = {ArrowLeft:[-16,0], ArrowRight:[16,0], ArrowUp:[0,-16], ArrowDown:[0,16]}[event.key];
     if (!step) return;
     event.preventDefault();
-    resize(card.offsetWidth + step[0], card.offsetHeight + step[1]);
+    if (event.currentTarget === grip) resize(card.offsetWidth + step[0], card.offsetHeight + step[1]);
+    else { note.x += step[0]; note.y += step[1]; place(card, note); }
     save();
   };
   grip.onpointerdown = event => {
@@ -101,6 +165,7 @@ function add(data) {
   };
   place(card, note);
   if (!data) {
+    showMenu(false);
     const w = card.offsetWidth, h = card.offsetHeight;
     const controls = ui.box.getBoundingClientRect();
     const occupied = [...notes.keys()].filter(el => el !== card).map(el => el.getBoundingClientRect());
@@ -120,7 +185,7 @@ function add(data) {
     }
   }
   place(card, note);
-  card.onpointerdown = () => { card.style.zIndex = ++topLayer; };
+  card.onpointerdown = () => select(card);
   drag.onpointerdown = event => {
     const dx = event.clientX - note.x, dy = event.clientY - note.y;
     drag.setPointerCapture(event.pointerId);
@@ -133,15 +198,12 @@ function add(data) {
   };
   if (!data) bringForward(card);
 }
-button(ui.actions, 'New note', () => add());
-button(ui.actions, 'Next note', () => {
-  const cards = [...notes.keys()];
-  if (cards.length) bringForward(cards.reduce((a,b) => +a.style.zIndex <= +b.style.zIndex ? a : b));
-});
-ui.status.textContent = 'Drag a title to move a note. This site can read saved notes.';
-if (Array.isArray(store.saved) && store.saved.length) {
-  for (const data of store.saved) if (typeof data?.text === 'string' && Number.isFinite(data.x) && Number.isFinite(data.y)) add(data);
-} else add();
+if (Array.isArray(store.saved)) {
+  for (const data of store.saved)
+    if (typeof data?.text === 'string' && Number.isFinite(data.x) && Number.isFinite(data.y)) add(data);
+}
+if (notes.size) select([...notes.keys()].at(-1));
+else add();
 window.addEventListener('resize', () => {
   for (const [card, note] of notes) place(card, note);
 }, {signal:ui.signal});
