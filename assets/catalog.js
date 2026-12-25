@@ -10,6 +10,10 @@
         groups.push({category: line.slice(4).trim(), rows: []});
         continue;
       }
+      if (groups.length && /^<!--\s*visible:\s*no\s*-->$/i.test(line)) {
+        groups.at(-1).hidden = true;
+        continue;
+      }
       const match = line.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
       if (!match || !groups.length) continue;
       const [,mark,title,path,info] = match;
@@ -33,7 +37,7 @@
       return item.mark === '+' ? 2 : 1;
     }
     // Sort a filtered copy so ties always follow the original README order.
-    return groups.map(g => ({
+    return groups.filter(g => !g.hidden).map(g => ({
       category: g.category, rows: g.rows.filter(matches).sort((a,b) => rank(a) - rank(b))
     }));
   }
@@ -132,6 +136,7 @@
   }
   function draw() {
     const filtered = visibleGroups(groups, view, query.value, favorites);
+    if (category && !filtered.some(g => g.category === category)) category = '';
     const total = filtered.reduce((n,g) => n + g.rows.length,0);
     let shown = 0;
     const content = document.createDocumentFragment();

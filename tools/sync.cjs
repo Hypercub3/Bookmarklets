@@ -52,8 +52,10 @@ function publishVariants(item, html) {
 }
 
 const sections = [];
-for (const {category, rows} of groups) {
-  sections.push('<section><h2>'+escape(category)+'</h2>');
+for (const {category, rows, hidden} of groups) {
+  // Keep generating installers and versions even for a hidden category.
+  const section = [];
+  section.push('<section><h2>'+escape(category)+'</h2>');
   for (const item of rows) {
     const {path, title, desc, mark} = item;
     const html = read(path);
@@ -65,11 +67,12 @@ for (const {category, rows} of groups) {
       if (updated !== html) write(path, updated);
     }
     const label = escape((mark ? mark+' ' : '')+title);
-    sections.push('<a class="row" href="'+path+'" data-item="'+escape(JSON.stringify(item))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
+    section.push('<a class="row" href="'+path+'" data-item="'+escape(JSON.stringify(item))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
   }
-  sections.push('</section>');
+  section.push('</section>');
+  if (!hidden) sections.push(...section);
 }
 const index = read('index.html');
-const target = /<div id="catalog">[^]*?<\/section>\n<\/div>/;
+const target = /<div id="catalog">(?:[^]*?<\/section>)?\n<\/div>/;
 if (!target.test(index)) throw Error('Missing fallback catalog');
 write('index.html', index.replace(target, () => '<div id="catalog">'+sections.join('\n')+'\n</div>'));

@@ -35,6 +35,25 @@ assert.deepEqual(titles('mine'), [[],[]]);
 assert.deepEqual(titles('all'), [['Star','Other','Plus','First','Second'],['Another']]);
 assert.deepEqual(sample[0].rows.map(r => r.title), ['First','Plus','Star','Second','Other']);
 
+// A hidden group keeps its installers and saved stars, but has no filter or search hits.
+const toggleSample = `<!-- catalog:start -->
+### Temporary
+<!-- visible: no -->
+- [★ Demo](Bookmarklets/demo.html) — Example
+### Permanent
+- [Other](Bookmarklets/other.html) — Example
+<!-- catalog:end -->`;
+const demoStars = new Set(['Bookmarklets/demo.html']);
+const groups = parse(toggleSample);
+assert.equal(groups.length, 2);
+for (const view of ['all','recommended','mine']) {
+  const filtered = parse.visibleGroups(groups, view, 'demo', demoStars);
+  assert.deepEqual(filtered.map(g => g.category), ['Permanent']);
+  assert.equal(filtered[0].rows.length, 0);
+}
+const restored = parse(toggleSample.replace('visible: no','visible: yes'));
+assert.equal(parse.visibleGroups(restored,'mine','demo',demoStars)[0].rows[0].title,'Demo');
+
 const sections = parse(md);
 const rows = sections.flatMap(section => section.rows);
 const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];

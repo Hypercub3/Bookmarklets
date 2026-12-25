@@ -14,6 +14,8 @@ Within each category, personal favorites come first, followed by my ★ picks, m
 
 ## Edit the catalog
 
+**Hide a category** by putting `<!-- visible: no -->` on the line below its heading. Change `no` to `yes` to restore it. The change applies to the live catalog, search, recommendations and personal favorites. Installer links and saved stars stay intact. Run `node tools/sync.cjs` to update the offline copy too.
+
 The homepage reads the list between the two catalog comments in this file. To change the order, move an entire bullet or a whole category, including its `###` heading. Use the same format to add an installer. The link must point to an HTML file in `Bookmarklets/`. The title, recommendation marker, description and optional version list are all editable here. Use plain text for headings and descriptions.
 
 ```md
