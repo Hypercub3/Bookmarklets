@@ -99,8 +99,16 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Clippable](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clippable.html) — Load Brett Terpstra’s Clippable script and stylesheet to simplify an article for copying.
 - [ClipR](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clipr.html) — Point to a section or table to outline it in red, then click to keep it for printing.
 - [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
-- [Copy as Markdown](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-markdown.html) — Copy selected text as Markdown with headings, links, lists, formatting and simple tables.
 - [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
+
+### Copy & extract
+
+- [Copy as Markdown](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-markdown.html) — Copy selected text as Markdown with headings, links, lists, formatting and simple tables.
+- [Copy as Plain Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-plain-text.html) — Copy selected text without formatting. Normalize spaces and keep line breaks.
+- [Copy as HTML](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-html.html) — Copy the HTML source of a selection, including its links and inline formatting.
+- [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Remove extra blank lines, redundant spaces, soft hyphens and stray invisible characters from selected text.
+- [Copy Article](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-article.html) — Copy the main article as plain text while filtering out navigation, sidebars and other clutter.
+- [Copy Image URLs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-image-urls.html) — Copy unique web addresses for page images, one per line in page order.
 
 ### Images
 
