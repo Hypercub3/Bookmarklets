@@ -7,15 +7,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('
 const write = (file, text) => fs.writeFileSync(path.join(root, file), text);
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const md = read('README.md');
-const groups = parse(md, {includeAll:true});
-const published = new Map(parse(md).flatMap(g => g.rows.map(item => [item.path,item])));
+const groups = parse(md);
 const body = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
 if (body.match(/^\s*[-*] /gm)?.length !== groups.flatMap(g=>g.rows).length)
   throw Error('Check the Markdown format of the catalog entries.');
 
 const style = read('assets/install.css').trimEnd();
 const script = read('assets/install.js').trimEnd();
-const originals = read('assets/originals.js').trimEnd();
 const descriptions = require('./versions.json');
 fs.mkdirSync(path.join(root,'Versions'),{recursive:true});
 
@@ -27,12 +25,21 @@ function publishVariants(item, html) {
   const slug = path.basename(item.path, '.html');
   if (descriptions[slug]?.length !== options.length - 1)
     throw Error('Update tools/versions.json for '+slug);
-  const list = ['<li>Standard</li>'];
+  const ids = html.match(/data-version-ids="([^"]+)"/)?.[1].split(',').map(Number)
+    ?? options.map((_,i) => i+1);
+  if (ids.length !== options.length || ids.some((n,i) => !Number.isInteger(n) || n <= (ids[i-1] || 0)))
+    throw Error('Check version IDs for '+slug);
+  const list = [];
   const section = /<h3>Available versions<\/h3>[^]*?<\/ul>/;
-  for (let i=1; i<options.length; ++i) {
+  for (let i=0; i<options.length; ++i) {
     const [,url,label] = options[i];
-    const file = 'Versions/'+slug+'-v'+(i+1)+'.html';
-    const lead = escape(descriptions[slug][i-1]);
+    if (ids[i] === 1) {
+      list.push('<li>'+label+'</li>');
+      continue;
+    }
+    // Keep a standalone link when a former alternative becomes the default.
+    const file = 'Versions/'+slug+'-v'+ids[i]+'.html';
+    const lead = escape(i ? descriptions[slug][i-1] : item.desc);
     const name = escape(item.title)+' · '+label;
     const scheme = html.includes('id="scheme"');
     const page = html
@@ -75,25 +82,13 @@ for (const {category, rows, hidden} of groups) {
     const html = read(path);
     if (html.includes('<style data-installer>')) {
       const embedded = html
-        .replace(/<script data-originals>[^]*?<\/script>\n/, '')
-        .replace(/<div data-version-section>([^]*?<\/ul>)<\/div>/, '$1')
         .replace(/<style data-installer>[^]*?<\/style>/, () => '<style data-installer>\n'+style+'\n</style>')
         .replace(/<script data-installer>[^]*?<\/script>/, () => '<script data-installer>\n'+script+'\n</script>');
-      let updated = publishVariants(item, embedBookmarklet(item, embedded));
-      // Only mixed menus need the extra script. Keep standalone versions self-contained.
-      if (item.originals) {
-        updated = updated
-          .replace(/<h3>Available versions<\/h3>[^]*?<\/ul>/, html =>
-            '<div data-version-section>'+html.replace('<ul>', '<ul data-versions>')+'</div>')
-          .replace('<script data-installer>', () =>
-            '<script data-originals>\n'+originals+'\n</script>\n<script data-installer>');
-      }
+      const updated = publishVariants(item, embedBookmarklet(item, embedded));
       if (updated !== html) write(path, updated);
     }
-    const row = published.get(path);
-    if (!row) continue;
     const label = escape((mark ? mark+' ' : '')+title);
-    section.push('<a class="row" href="'+(row.href || path)+'" data-item="'+escape(JSON.stringify(row))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
+    section.push('<a class="row" href="'+path+'" data-item="'+escape(JSON.stringify(item))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
   }
   section.push('</section>');
   if (!hidden && section.length > 2) sections.push(...section);

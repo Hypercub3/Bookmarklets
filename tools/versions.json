@@ -7,51 +7,15 @@
   "highlight-hsla": [
     "Mark a selected phrase with translucent highlights and log each stage in the browser console."
   ],
-  "highlight-black": [
-    "Assign a pastel from the palette to each phrase and generate another color when all shades are in use.",
-    "Generate a pastel background for each search and set matching letters in black.",
-    "Give matching text a randomly generated background. This early version keeps the page’s text color."
-  ],
   "highlight-adaptive": [
     "Pick a color for the page background and restore the selected range after highlighting.",
-    "Pick a color for the page background without restoring the original selection.",
-    "Use a shorter script to adjust the highlight background while keeping the existing text color."
-  ],
-  "highlight-menu": [
-    "Open a floating menu with four highlight colors."
+    "Pick a color for the page background without restoring the original selection."
   ],
   "material": [
-    "Highlight text with a Material palette that includes neutral shades.",
     "Use the earlier Material color pairs to highlight a selected or typed phrase."
   ],
-  "paired": [
-    "Use the first light and dark palette pair for matching phrases.",
-    "Use the second pair of palettes, including neutral shades.",
-    "Use the third set of paired highlights on light and dark pages.",
-    "Try an early color-matching algorithm with an expanded palette. Some backgrounds may give poor contrast.",
-    "Try an experimental palette without gray shades. Some backgrounds may give poor contrast."
-  ],
-  "pastel-palettes": [
-    "Highlight matching phrases using a palette of 30 soft background colors.",
-    "Choose a random color from the C2 pastel palette for each phrase.",
-    "Pick one of the original nine pastel backgrounds at random for matching text.",
-    "Pick one of the original 30 backgrounds at random without tracking previous colors.",
-    "Select from the classic 30 shades, favoring colors that are not already in use."
-  ],
   "black-palettes": [
-    "Highlight phrases with black text using the second palette.",
-    "Use the second palette without its gray shades for black text.",
-    "Cycle through seven light backgrounds and force the matching text to black.",
     "Use the original extended set of background colors for black text."
-  ],
-  "seven-colors": [
-    "Recolor a repeated phrase immediately without a confirmation prompt.",
-    "Change a phrase’s color on each run and override the site’s text color with black.",
-    "Use a random pastel from a seven-color palette and black text without keeping a color history.",
-    "Mark all occurrences of the selected or typed phrase in yellow with black text."
-  ],
-  "contrast": [
-    "Detect light or dark backgrounds using the earlier transparency check and choose contrasting text."
   ],
   "invert": [
     "Invert the page while compensating for pictures and video. Reload the page to reverse the change."
@@ -114,21 +78,6 @@
     "Search Google Images with the Creative Commons filter. Check the image’s own license before use.",
     "Search Google Images for pictures with transparent backgrounds.",
     "Search for videos with Google using a phrase you enter."
-  ],
-  "highlight-red": [
-    "Always prompt for a phrase and mark matching text in red."
-  ],
-  "highlight-blue": [
-    "Always prompt for a phrase and mark matching text in blue.",
-    "Use the compact v2.1 script to highlight a selected or typed phrase in blue."
-  ],
-  "highlight-green": [
-    "Always prompt for a phrase and mark matching text in green.",
-    "Use the compact v2.1 script to highlight a selected or typed phrase in green."
-  ],
-  "highlight-yellow": [
-    "Always prompt for a phrase and mark matching text in yellow.",
-    "Use the compact v2.1 script to highlight a selected or typed phrase in yellow."
   ],
   "page-info": [
     "Show the page title, URL, referrer, last modification date and metadata in a tall pop-up.",

@@ -54,41 +54,8 @@ for (const view of ['all','recommended','mine']) {
 const restored = parse(toggleSample.replace('visible: no','visible: yes'));
 assert.equal(parse.visibleGroups(restored,'mine','demo',demoStars)[0].rows[0].title,'Demo');
 
-const sections = parse(md, {includeAll:true});
+const sections = parse(md);
 const rows = sections.flatMap(section => section.rows);
-
-// A selected entry in a mixed menu can be an alternate, even when Standard is imported.
-const importsSample = `<!-- catalog:start -->
-<!-- show imported highlighters: no -->
-### Highlights
-- [Original](Bookmarklets/original.html) — Original
-- [+ Extra](Bookmarklets/extra.html) — Added <!-- imported -->
-### Palettes
-- [Mixed](Bookmarklets/mixed.html) — Mixed · Versions: Standard / First / Extra / Second <!-- originals: 2,4 -->
-### Elsewhere
-- [Other](Bookmarklets/other.html) — Other
-<!-- catalog:end -->`;
-const stars = new Set(['Bookmarklets/extra.html','Bookmarklets/mixed.html']);
-const visible = (show, view='all', query='') => {
-  const source = show ? importsSample.replace('highlighters: no','highlighters: yes') : importsSample;
-  return parse.visibleGroups(parse(source),view,query,stars).flatMap(g=>g.rows);
-};
-assert.deepEqual(parse(importsSample.replace('<!-- show imported highlighters: no -->','')),parse(importsSample));
-assert.deepEqual(visible().map(r=>r.title), ['Original','Mixed','Other']);
-assert.deepEqual(visible(false,'mine').map(r=>r.title), ['Mixed']);
-assert.deepEqual(visible(false,'recommended'), []);
-assert.deepEqual(visible(false,'all','extra'), []);
-assert.deepEqual(visible()[1].labels, ['First','Second']);
-assert.equal(visible()[1].href, 'Bookmarklets/mixed.html?originals=2,4');
-assert.equal(visible(true,'mine').length, 2);
-assert.equal(visible(true,'recommended')[0].title, 'Extra');
-assert.equal(visible(true,'all','extra').length, 2);
-assert.equal(visible(true)[2].labels.length, 4);
-assert.equal(visible(true)[2].href, undefined);
-assert.equal(visible()[1].labels.length, 2);
-assert.equal(stars.size,2);
-const picker = read('assets/originals.js').trimEnd();
-new Script(picker);
 
 const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
 assert.equal(bounds.match(/^- /gm).length, rows.length, 'A README entry could not be parsed');
@@ -101,22 +68,6 @@ let count = 0;
 for (const item of rows) {
   const html = read(item.path);
   assert(html.includes('<title>'),item.path);
-  if (item.originals) {
-    assert(html.includes('<script data-originals>\n'+picker+'\n</script>'), item.path);
-    assert(html.includes('<ul data-versions>'),item.path);
-    const nodes = () => item.labels.map(label=>({label,remove(){this.removed=true}}));
-    const options = nodes(), children = nodes(), style = {}, section = {};
-    const select = {options, get length(){return options.filter(o=>!o.removed).length},closest(){return {style}}};
-    const list = {children,closest(){return section}};
-    const document = {querySelector:key=>key==='#version'?select:list};
-    const location = new URL(item.path+'?originals='+item.originals.join(','),'https://example.org/');
-    new Script(picker).runInNewContext({document, location, URLSearchParams});
-    for (const nodes of [options,children]) {
-      assert.deepEqual(nodes.filter(o=>!o.removed).map(o=>o.label),item.originals.map(n=>item.labels[n-1]));
-    }
-    assert.equal(style.display === 'none',item.originals.length === 1);
-    assert.equal(Boolean(section.hidden),item.originals.length === 1);
-  }
   const options = [...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m => m[1]);
   const href = html.match(/(?:href|data-template)="(javascript:[^"]+)"/)?.[1];
   assert(href, item.path);
@@ -161,6 +112,7 @@ async function checkInstaller(file, html, urls) {
   const copy = nodes['#copy-btn'];
   link[scheme ? 'data-template' : 'href'] = urls[0];
   if (version) {
+    version['data-version-ids'] = html.match(/data-version-ids="([^"]+)"/)?.[1];
     version.length = urls.length;
     version.selectedIndex = 0;
     version.value = urls[0];
@@ -170,6 +122,17 @@ async function checkInstaller(file, html, urls) {
   const navigator = {clipboard:{writeText(text){copied=text}}};
   const document = {querySelector:key=>nodes[key],execCommand:()=>false};
   const inline = html.match(/<script data-installer>([^]*?)<\/script>/)[1];
+  const ids = version?.['data-version-ids']?.split(',').map(Number);
+  if (ids) {
+    for (const [i,id] of ids.entries()) {
+      const location = {protocol:'https:',href:'https://example.org/'+file,hash:'#v'+id};
+      const history = {replaceState:(_,__,url)=>{assert.equal(url,id===1 ? location.href : location.hash,file)}};
+      version.selectedIndex = 0;
+      runInNewContext(inline,{document,navigator,location,history});
+      assert.equal(version.selectedIndex,i,file);
+    }
+    version.selectedIndex = 0;
+  }
   runInNewContext(inline,{document,navigator,location:{protocol:'file:',hash:''}});
   if (scheme) {
     assert(copy.disabled && !link.href,file);
@@ -203,8 +166,12 @@ async function checkPages(){
     const options=[...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m=>m[1]);
     const primary=html.match(/(?:href|data-template)="(javascript:[^"]+)"/)[1];
     await checkInstaller(path,html,options.length?options:[primary]);
-    for (let i=1;i<options.length;i++) {
-      const file=path.replace('Bookmarklets/','Versions/').replace('.html','-v'+(i+1)+'.html');
+    const ids = html.match(/data-version-ids="([^"]+)"/)?.[1].split(',').map(Number)
+      ?? options.map((_,i)=>i+1);
+    assert.equal(ids.length,options.length,path);
+    for (const [i,id] of ids.entries()) {
+      if (id === 1) continue;
+      const file=path.replace('Bookmarklets/','Versions/').replace('.html','-v'+id+'.html');
       assert(html.includes('href="../'+file+'"'),file);
       const page=read(file);
       assert(!page.includes('<select') && page.includes('href="../'+path+'"'),file);

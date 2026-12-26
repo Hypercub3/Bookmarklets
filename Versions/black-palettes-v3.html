@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Text Palettes · Palette 2 · no grays · Bookmarklets</title>
-<meta name="description" content="Use the second palette without its gray shades for black text.">
+<meta name="description" content="Shuffle a palette of background colors while keeping the highlighted text black.">
 <style data-installer>
 
     :root {
@@ -229,7 +229,7 @@ footer{color:#475569}
 <div class="hero">
 <span class="badge">Color palettes</span>
 <h1>Black Text Palettes · Palette 2 · no grays</h1>
-<p class="lead">Use the second palette without its gray shades for black text.</p>
+<p class="lead">Shuffle a palette of background colors while keeping the highlighted text black.</p>
 <div class="config"></div>
 <div class="install-box">
 <a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20styleId=%22myHighlightTermGlobalStyle%22;if(!document.getElementById(styleId))%7Bvar%20style=document.createElement(%22style%22);style.id=styleId,style.type=%22text/css%22,style.appendChild(document.createTextNode(%22[data-highlight-term]%20%7B%20color:%20black%20!important;%20%7D%22)),document.head.appendChild(style)%7Dvar%20highlighters=[%27%23B2EBF2%27,%27%23FFCCBC%27,%27%23C8E6C9%27,%27%23E1BEE7%27,%27%23FFF59D%27,%27%23B3E5FC%27,%27%23F8BBD0%27,%27%23C5CAE9%27];function%20shuffle(array)%7Bfor(var%20i=array.length-1;i%3E0;i--)%7Bvar%20j=Math.floor(Math.random()*(i%2B1));[array[i],array[j]]=[array[j],array[i]]%7Dreturn%20array%7Dwindow.myHighlightMapping%7C%7C(window.myHighlightMapping=%7B%7D),window.myHighlightPalette%7C%7C(window.myHighlightPalette=highlighters),window.myHighlightColorCycle%7C%7C(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice()));var%20selection=window.getSelection().toString().trim(),term=selection%7C%7Cprompt(%22Enter%20text%20to%20highlight:%22);if(term)%7Bfunction%20getNextColor()%7Breturn%200===window.myHighlightColorCycle.length%26%26(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice())),window.myHighlightColorCycle.shift()%7Dfunction%20escapeRegExp(string)%7Breturn%20string.replace(/[.*%2B?%5E%24%7B%7D()%7C[%5C]%5C%5C]/g,%22%5C%5C%24%26%22)%7Dvar%20newColor=getNextColor();window.myHighlightMapping[term]=newColor,function(term,color)%7Bvar%20safeTerm=%22undefined%22!=typeof%20CSS%26%26CSS.escape?CSS.escape(term):term.replace(/%27/g,%22%5C%5C%27%22);document.querySelectorAll(%27span[data-highlight-term=%22%27%2BsafeTerm%2B%27%22]%27).forEach(function(span)%7Bspan.style.backgroundColor=color%7D)%7D(term,newColor);!function%20highlightTerm(node,term,color)%7Bif(3===node.nodeType%26%26!function%20isInsideHighlight(node)%7Bfor(;node.parentNode;)%7Bif((node=node.parentNode).nodeType===1%26%26node.hasAttribute(%22data-highlight-term%22))return!0%7Dreturn!1%7D(node))%7Bvar%20regex=new%20RegExp(escapeRegExp(term),%22gi%22);if(regex.test(node.data))%7Bvar%20span=document.createElement(%22span%22);span.innerHTML=node.data.replace(regex,function(match)%7Breturn%27%3Cspan%20data-highlight-term=%22%27%2Bterm%2B%27%22%20style=%22background-color:%27%2Bcolor%2B%27;%22%3E%27%2Bmatch%2B%22%3C/span%3E%22%7D),node.parentNode.replaceChild(span,node)%7D%7Delse%20if(1===node.nodeType%26%26!/(script%7Cstyle%7Ctextarea%7Cnoscript)/i.test(node.tagName))for(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)highlightTerm(node.childNodes[i],term,color)%7D(document.body,term,newColor)%7D%7D)();">Black Text Palettes · Palette 2 · no grays</a>
@@ -241,7 +241,7 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<h3>Using this tool</h3><p>Use the second palette without its gray shades for black text.</p>
+<h3>Using this tool</h3><p>Shuffle a palette of background colors while keeping the highlighted text black.</p>
 <h3>Try it here</h3><p class="sample">Select “page” in this paragraph, then click the dark button. Every matching word on the page should light up. Reload the page to clear the marks.</p>
 <p><a href="../Bookmarklets/black-palettes.html">See all versions of Black Text Palettes</a></p>
 </section>
@@ -265,6 +265,8 @@ footer{color:#475569}
   const copy = document.querySelector('#copy-btn');
   const raw = document.querySelector('#raw-code');
   const versions = document.querySelector('#version');
+  // A menu can retain its published version numbers after options are removed.
+  const ids = versions?.getAttribute('data-version-ids')?.split(',').map(Number);
   const scheme = document.querySelector('#scheme');
   const message = document.querySelector('#status');
   const original = link.getAttribute('href') || link.getAttribute('data-template');
@@ -287,11 +289,15 @@ footer{color:#475569}
     message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
     raw.textContent = valid ? code : '';
     document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
-    if (versions && location.protocol !== 'file:') history.replaceState(null, '', versions.selectedIndex ? '#v' + (versions.selectedIndex+1) : location.href.split('#')[0]);
+    if (versions && location.protocol !== 'file:') {
+      const id = ids?.[versions.selectedIndex] ?? versions.selectedIndex + 1;
+      history.replaceState(null, '', id === 1 ? location.href.split('#')[0] : '#v' + id);
+    }
   }
   if (versions) {
     const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
-    if (n > 0 && n <= versions.length) versions.selectedIndex = n-1;
+    const index = ids ? ids.indexOf(n) : n - 1;
+    if (index >= 0 && index < versions.length) versions.selectedIndex = index;
     versions.addEventListener('change', update);
   }
   scheme?.addEventListener('input', update);
