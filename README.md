@@ -128,7 +128,6 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Bing Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-bing.html) — Search the current hostname with Bing. Selected text fills in the search box. · Versions: Standard / Same tab
 - [Yandex Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-yandex.html) — Search the current hostname with Yandex. Selected text fills in the search box. · Versions: Standard / Same tab
 - [Yandex URL Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/yandex-url.html) — Search within the current URL path or limit the search to this exact address. · Versions: Standard / Exact URL / Path · same tab
-- [Similar Pages](https://hypercub3.github.io/Bookmarklets/Bookmarklets/related.html) — Send the current URL to Google with the legacy related search operator. · Versions: Standard / Same tab / Legacy escaping · new tab / Legacy escaping · same tab
 - [YouTubeToTranscript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/youtube-transcript.html) — Open the current YouTube video in YouTubeToTranscript and request an English transcript.
 - [Tactiq](https://hypercub3.github.io/Bookmarklets/Bookmarklets/tactiq.html) — Open the current YouTube video in Tactiq to look for a transcript.
 - [Google Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/google-selection.html) — Search Google for the selected text or a phrase you enter. · Versions: Standard / English · 30 results

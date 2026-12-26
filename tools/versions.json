@@ -48,11 +48,6 @@
     "Search Yandex for a phrase restricted to the exact current URL.",
     "Search within the current URL path using Yandex and keep the results in this tab. Use public addresses only."
   ],
-  "related": [
-    "Use Google’s legacy related search in this tab. The operator may be ignored.",
-    "Send the page address to Google in a new tab using the older escape function.",
-    "Search Google in this tab using the legacy related operator and escape function."
-  ],
   "wayback": [
     "Look up the current page in the Wayback Machine in this tab.",
     "Use the older escape function to look up the page address in this tab."
