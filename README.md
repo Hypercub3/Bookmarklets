@@ -160,7 +160,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Filled Form Bookmarklet Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/filled_form_bookmarklet_maker.html) — Create a second bookmark that restores form values without submitting them. Avoid sensitive information.
 - [Reveal Password Fields](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reveal.html) — Show the contents of password fields as plain text on the current page.
 - [Enable Form Autocomplete](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remember-password.html) — Turn on existing autocomplete attributes and clear inline form submission handlers.
-- [Custom Web Clip Icon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/webclip.html) — Supply an image URL to add an Apple touch icon to the current page.
+- [+ Custom Web Clip Icon](https://hypercub3.github.io/Bookmarklets/Bookmarklets/webclip.html) — Supply an image URL to add an Apple touch icon to the current page.
 - [Standalone Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/standalone-toggle.html) — Toggle, enable or disable standalone mode before adding a page to your home screen. · Versions: Toggle / Toggle · Apple only / Enable / Enable · Apple only / Enable · Apple console / Disable / Disable · Apple only / Disable · Apple console
 - [Restore Right-Click](https://hypercub3.github.io/Bookmarklets/Bookmarklets/context-menu.html) — Restore the context menu or clear document-level mouse handlers. · Versions: Enable context menu / Simple right-click
 - [Keep Alive](https://hypercub3.github.io/Bookmarklets/Bookmarklets/keep-alive.html) — Display the page in a full-window frame that reloads every 15 minutes.
