@@ -227,7 +227,7 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Search &amp; transcripts</span>
+<span class="badge">Search &amp; research</span>
 <h1>Google Search</h1>
 <p class="lead">Search Google for the selected text or a phrase you enter.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bvar%20q%20=%20%22%22%20%2B%20(window.getSelection%20?%20window.getSelection()%20:%20document.getSelection%20?%20document.getSelection()%20:%20document.selection.createRange().text);%20if%20(!q)%20q%20=%20prompt(%22Search%20words%22,%20%22%22);%20if%20(q!=null)%20location=%22https://www.google.com/search?q=%22%20%2B%20encodeURIComponent(q).replace(/%20/g,%20%22%2B%22);%20void%200;%7D)();">Standard</option><option value="javascript:(function()%7Bvar%20Qr=String(window.getSelection()).trim();if(!Qr)%7Bvoid(Qr=prompt(%27Google%27,%27%27))%7D;if(Qr)location.href=%27https://www.google.com/search?num=30%26hl=en%26safe=off%26site=webhp%26q=%27%2BencodeURIComponent(Qr);%7D)();">English · 30 results</option></select></label></div>

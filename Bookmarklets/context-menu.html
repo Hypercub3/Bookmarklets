@@ -227,7 +227,7 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Reading &amp; navigation</span>
+<span class="badge">Utilities</span>
 <h1>Restore Right-Click</h1>
 <p class="lead">Restore the context menu or clear document-level mouse handlers.</p>
 <div class="config"><label>Version<select id="version" data-default-description="Restore text selection and right-click on pages that suppress them."><option value="javascript:(function()%7Bif(typeof%20preventContextMenu===%27function%27)document.body.removeEventListener(%27contextmenu%27,preventContextMenu,!0);document.addEventListener(%27contextmenu%27,function(e)%7Be.stopPropagation();return!0%7D,!0);document.querySelectorAll(%27*%27).forEach(function(e)%7Be.removeAttribute(%27oncontextmenu%27);e.style.userSelect=e.style.webkitUserSelect=e.style.MozUserSelect=e.style.msUserSelect=%27auto%27%7D);const%20s=document.createElement(%27style%27);s.textContent=%27*%7B-webkit-user-select:auto!important;-moz-user-select:auto!important;-ms-user-select:auto!important;user-select:auto!important%7D%27;document.head.appendChild(s);const%20n=document.createElement(%27div%27);n.style.cssText=%27position:fixed;top:20px;right:20px;background:%234CAF50;color:white;padding:16px;border-radius:4px;z-index:9999;box-shadow:0%202px%205px%20rgba(0,0,0,0.2)%27;n.textContent=%27Context%20menu%20enabled!%27;document.body.appendChild(n);setTimeout(()=%3En.remove(),3000)%7D)();">Enable context menu</option><option value="javascript:(function()%7Bvar%20d=document;d.onmousedown=null;d.onmouseup=null;d.oncontextmenu=null%7D)()">Simple right-click</option></select></label></div>

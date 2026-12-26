@@ -227,7 +227,7 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Display &amp; printing</span>
+<span class="badge">Display &amp; editing</span>
 <h1>Page Crop</h1>
 <p class="lead">Keep just the selected content for printing, with or without page styles.</p>
 <div class="config"><label>Version<select id="version" data-default-description="Keep only your selection for printing and carry over the page’s stylesheets."><option value="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument(),l=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%27)%7Dcatch(e)%7Blet%20l=document.createElement(%27link%27);return%20l.rel=%27stylesheet%27,l.href=s.href,l%7D%7D).filter(Boolean),h=document.createElement(%27style%27);h.textContent=l.filter(s=%3Etypeof%20s===%27string%27).join(%27%5Cn%27);d.head.appendChild(h);l.filter(s=%3Etypeof%20s!==%27string%27).forEach(l=%3Ed.head.appendChild(l.cloneNode()));d.body.appendChild(t);document.head.innerHTML=d.head.innerHTML;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">With styles</option><option value="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument();d.body.appendChild(t);document.head.innerHTML=%27%27;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">Plain crop</option></select></label></div>

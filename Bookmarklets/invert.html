@@ -227,7 +227,7 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Display &amp; printing</span>
+<span class="badge">Display &amp; editing</span>
 <h1>Smart Invert</h1>
 <p class="lead">Invert page colors while keeping most pictures and videos in their original colors.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bfunction%20toggleGrayScale(doc)%7Bconst%20existingStyle=doc.querySelector(%27style[data-grayscale]%27);if(existingStyle)%7BexistingStyle.remove();%7Delse%7Bconst%20style=doc.createElement(%27style%27);style.setAttribute(%27data-grayscale%27,%27true%27);doc.head.appendChild(style);const%20sheet=style.sheet;sheet.insertRule(%27body%20%7B%20filter:%20invert(100%25);%20%7D%27,0);sheet.insertRule(%27img,%20svg,%20figure,%20video%20%7B%20filter:%20invert(100%25);%20%7D%27,0);%7D%7DtoggleGrayScale(document);const%20iframes=document.querySelectorAll(%27iframe%27);Array.from(iframes).forEach(iframe=%3E%7Btry%7BtoggleGrayScale(iframe.contentWindow.document);%7Dcatch(e)%7Bconsole.warn(%27Could%20not%20access%20iframe:%27,e);%7D%7D);%7D)();">Standard</option><option value="javascript:(function()%7Bfunction%20grayScale(e)%7Bvar%20r,a=e.createElement(%22style%22);e.head.appendChild(a),(r=a.sheet).insertRule(%22body%20%7Bfilter:invert(100%25);%7D%22,0),r.insertRule(%22img,svg,figure,video%7Bfilter:invert(100%25);%7D%22,0)%7DgrayScale(document);var%20iframes=document.querySelectorAll(%22iframe%22);Array.from(iframes).forEach(e=%3E%7BgrayScale(e.contentWindow.document)%7D)%7D)()">Original · one-way</option></select></label></div>

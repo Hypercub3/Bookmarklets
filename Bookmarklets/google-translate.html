@@ -227,7 +227,7 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Search &amp; transcripts</span>
+<span class="badge">Search &amp; research</span>
 <h1>Google Translate</h1>
 <p class="lead">Add a Google Translate widget or translate selected text and whole pages into English.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:(()=%3E%7Bif(document.getElementById(%27google_translate_element%27))return;const%20d=document.createElement(%27div%27);d.id=%27google_translate_element%27;document.body.prepend(d);window.googleTranslateElementInit=()=%3E%7Bnew%20google.translate.TranslateElement(%7BpageLanguage:document.documentElement.lang.split(%27-%27)[0]%7C%7C%27en%27%7D,d.id)%7D;const%20s=document.createElement(%27script%27);s.src=%27https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit%27;s.onerror=()=%3E%7Bd.remove();alert(%27Translation%20widget%20unavailable.%27)%7D;document.head.append(s)%7D)()">Standard</option><option value="javascript:(()=%3E%7Bconst%20text=String(window.getSelection()%7C%7C%27%27).trim();const%20url=new%20URL(text?%27https://translate.google.com/%27:%27https://translate.google.com/translate%27);url.searchParams.set(%27sl%27,%27auto%27);url.searchParams.set(%27tl%27,%27en%27);url.searchParams.set(text?%27text%27:%27u%27,text%7C%7Clocation.href);if(text)url.searchParams.set(%27op%27,%27translate%27);location.href=url.href%7D)()">Selection or page</option></select></label></div>
