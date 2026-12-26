@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iCab · Bookmarklets</title>
-<meta name="description" content="Open the current page in iCab using its web or webs scheme.">
+<title>Standalone Mode · Disable · Apple console · Bookmarklets</title>
+<meta name="description" content="Remove the Apple standalone web app tag and report the result in the console.">
 <style data-installer>
 
     :root {
@@ -227,12 +227,12 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Open in apps</span>
-<h1>iCab</h1>
-<p class="lead">Open the current page in iCab using its web or webs scheme.</p>
+<span class="badge">Home screen</span>
+<h1>Standalone Mode · Disable · Apple console</h1>
+<p class="lead">Remove the Apple standalone web app tag and report the result in the console.</p>
 <div class="config"></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Blocation.href=%27web%27%2Blocation.href.substring(4);%7D)();">iCab</a>
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bvar%20meta=document.querySelector(%27meta[name=%22apple-mobile-web-app-capable%22]%27);if(meta)%7Bmeta.remove();console.log(%27Standalone%20mode%20disabled.%20Reload%20the%20page%20to%20open%20in%20the%20browser.%27);%7Delse%7Bconsole.log(%27No%20standalone%20mode%20meta%20tag%20found.%27);%7D%7D)();">Standalone Mode · Disable · Apple console</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,8 +241,8 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Requires the corresponding app and a browser that supports its URL scheme. Only send public addresses to an app you trust. Older app versions may use a different scheme.</p>
-
+<h3>Using this tool</h3><p>Remove the Apple standalone web app tag and report the result in the console.</p>
+<p><a href="../Bookmarklets/standalone-toggle.html">See all versions of Standalone Mode</a></p>
 </section>
 <section>
 <h2>How to install</h2>
@@ -251,12 +251,12 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>iCab</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Standalone Mode · Disable · Apple console</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
-<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Blocation.href=%27web%27%2Blocation.href.substring(4);%7D)();</pre></details>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20meta=document.querySelector(%27meta[name=%22apple-mobile-web-app-capable%22]%27);if(meta)%7Bmeta.remove();console.log(%27Standalone%20mode%20disabled.%20Reload%20the%20page%20to%20open%20in%20the%20browser.%27);%7Delse%7Bconsole.log(%27No%20standalone%20mode%20meta%20tag%20found.%27);%7D%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
 </section>
-<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/icab.html">View on GitHub</a></footer>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/standalone-toggle-v8.html">View on GitHub</a></footer>
 </main>
 <script data-installer>
 (() => {

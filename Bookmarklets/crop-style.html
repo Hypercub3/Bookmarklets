@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crop with Styles · Bookmarklets</title>
-<meta name="description" content="Keep only your selection for printing and carry over the page’s stylesheets.">
+<title>Page Crop · Bookmarklets</title>
+<meta name="description" content="Keep just the selected content for printing, with or without page styles.">
 <style data-installer>
 
     :root {
@@ -228,11 +228,11 @@ footer{color:#475569}
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
 <span class="badge">Display &amp; printing</span>
-<h1>Crop with Styles</h1>
-<p class="lead">Keep only your selection for printing and carry over the page’s stylesheets.</p>
-<div class="config"></div>
+<h1>Page Crop</h1>
+<p class="lead">Keep just the selected content for printing, with or without page styles.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Keep only your selection for printing and carry over the page’s stylesheets."><option value="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument(),l=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%27)%7Dcatch(e)%7Blet%20l=document.createElement(%27link%27);return%20l.rel=%27stylesheet%27,l.href=s.href,l%7D%7D).filter(Boolean),h=document.createElement(%27style%27);h.textContent=l.filter(s=%3Etypeof%20s===%27string%27).join(%27%5Cn%27);d.head.appendChild(h);l.filter(s=%3Etypeof%20s!==%27string%27).forEach(l=%3Ed.head.appendChild(l.cloneNode()));d.body.appendChild(t);document.head.innerHTML=d.head.innerHTML;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">With styles</option><option value="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument();d.body.appendChild(t);document.head.innerHTML=%27%27;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">Plain crop</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument(),l=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%27)%7Dcatch(e)%7Blet%20l=document.createElement(%27link%27);return%20l.rel=%27stylesheet%27,l.href=s.href,l%7D%7D).filter(Boolean),h=document.createElement(%27style%27);h.textContent=l.filter(s=%3Etypeof%20s===%27string%27).join(%27%5Cn%27);d.head.appendChild(h);l.filter(s=%3Etypeof%20s!==%27string%27).forEach(l=%3Ed.head.appendChild(l.cloneNode()));d.body.appendChild(t);document.head.innerHTML=d.head.innerHTML;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">Crop with Styles</a>
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument(),l=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%27)%7Dcatch(e)%7Blet%20l=document.createElement(%27link%27);return%20l.rel=%27stylesheet%27,l.href=s.href,l%7D%7D).filter(Boolean),h=document.createElement(%27style%27);h.textContent=l.filter(s=%3Etypeof%20s===%27string%27).join(%27%5Cn%27);d.head.appendChild(h);l.filter(s=%3Etypeof%20s!==%27string%27).forEach(l=%3Ed.head.appendChild(l.cloneNode()));d.body.appendChild(t);document.head.innerHTML=d.head.innerHTML;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();">Page Crop</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,8 +241,12 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Work in a duplicate tab. This replaces the visible document and can discard unsaved edits. Print from the browser, then reload to get the original page back.</p>
-
+<h3>Using this tool</h3>
+<p>Select content in a duplicate tab. Cropping replaces the document and can discard unsaved edits. Print, then reload to restore the page.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>With styles — <span class="version-note">Keep only your selection for printing and carry over the page’s stylesheets.</span></li>
+<li><a href="../Versions/crop-style-v2.html">Plain crop</a> — <span class="version-note">Strip the document head and replace the body with your selected content.</span></li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -251,7 +255,7 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Crop with Styles</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Page Crop</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
 <details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Blet%20s=window.getSelection();if(s.isCollapsed%7C%7C!s.rangeCount)return;let%20r=s.getRangeAt(0),t=r.cloneContents(),d=document.implementation.createHTMLDocument(),l=Array.from(document.styleSheets).map(s=%3E%7Btry%7Breturn%20Array.from(s.cssRules).map(r=%3Er.cssText).join(%27%27)%7Dcatch(e)%7Blet%20l=document.createElement(%27link%27);return%20l.rel=%27stylesheet%27,l.href=s.href,l%7D%7D).filter(Boolean),h=document.createElement(%27style%27);h.textContent=l.filter(s=%3Etypeof%20s===%27string%27).join(%27%5Cn%27);d.head.appendChild(h);l.filter(s=%3Etypeof%20s!==%27string%27).forEach(l=%3Ed.head.appendChild(l.cloneNode()));d.body.appendChild(t);document.head.innerHTML=d.head.innerHTML;document.body.innerHTML=d.body.innerHTML;window.getSelection().removeAllRanges();%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
@@ -329,6 +333,19 @@ footer{color:#475569}
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
 })();
 </script>
 </body>

@@ -67,12 +67,38 @@ function publishVariants(item, html) {
 function embedBookmarklet(item, html) {
   const helpers = html.match(/data-helpers="([a-z ]+)"/);
   if (!helpers) return html;
-  const names = [...helpers[1].split(' '), path.basename(item.path, '.html')];
-  const code = names.map(name => read('tools/bookmarklets/'+name+'.js').trim()).join('\n');
-  const url = 'javascript:' + encodeURIComponent('(() => {\n'+code+'\n})()');
+  const sources = html.match(/data-sources="([^"]+)"/)?.[1].split(' ') || [path.basename(item.path, '.html')];
+  const urls = sources.map(source => {
+    const names = [...helpers[1].split(' '), source];
+    const code = names.map(name => read('tools/bookmarklets/'+name+'.js').trim()).join('\n');
+    return 'javascript:' + encodeURIComponent('(() => {\n'+code+'\n})()');
+  });
+  if (urls.length > 1) {
+    let index = 0;
+    html = html.replace(/<option value="javascript:[^"]+"/g, () => '<option value="'+urls[index++]+'"');
+    if (index !== urls.length) throw Error('Check source count for '+item.path);
+  }
+  const url = urls[0];
   return html
     .replace(/href="javascript:[^"]*"/, () => 'href="'+url+'"')
     .replace(/<pre id="raw-code">.*?<\/pre>/, () => '<pre id="raw-code">'+url+'</pre>');
+}
+
+// Preserve links to both the old grouped pages and their standalone alternatives.
+for (const [old, [target, first, count]] of Object.entries(parse.merged)) {
+  const item = groups.flatMap(g => g.rows).find(r => r.path === 'Bookmarklets/'+target+'.html');
+  if (!item || first + count - 1 > item.labels.length) throw Error('Check redirect for '+old);
+  for (let i = 1; i <= count; i++) {
+    const file = i === 1 ? 'Bookmarklets/'+old+'.html' : 'Versions/'+old+'-v'+i+'.html';
+    const base = (i === 1 ? '' : '../Bookmarklets/')+target+'.html#v';
+    const url = base+(first+i-1);
+    const script = i === 1 && count > 1
+      ? '<script>const n = Number(location.hash.match(/^#v(\\d+)$/)?.[1]);\n'+
+        'location.replace("'+base+'"+('+first+' + (n >= 1 && n <= '+count+' ? n-1 : 0)));</script>\n'
+      : '';
+    write(file, '<!doctype html>\n<meta charset="utf-8">\n<title>'+escape(item.title)+'</title>\n'+script+
+      '<meta http-equiv="refresh" content="0; url='+url+'">\n<a href="'+url+'">'+escape(item.title)+'</a>\n');
+  }
 }
 
 const sections = [];

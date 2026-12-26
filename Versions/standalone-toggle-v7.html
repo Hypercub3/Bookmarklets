@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open in App · New tab · Bookmarklets</title>
-<meta name="description" content="Open the current address in a new tab with your chosen app scheme in place of HTTP or HTTPS.">
+<title>Standalone Mode · Disable · Apple only · Bookmarklets</title>
+<meta name="description" content="Remove the Apple standalone web app tag and display an alert.">
 <style data-installer>
 
     :root {
@@ -227,12 +227,12 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Links &amp; page details</span>
-<h1>Open in App · New tab</h1>
-<p class="lead">Open the current address in a new tab with your chosen app scheme in place of HTTP or HTTPS.</p>
-<div class="config"><label>App scheme<input required id="scheme" pattern="[A-Za-z][A-Za-z0-9+.\-]*" placeholder="obsidian" autocomplete="off"></label></div>
+<span class="badge">Home screen</span>
+<h1>Standalone Mode · Disable · Apple only</h1>
+<p class="lead">Remove the Apple standalone web app tag and display an alert.</p>
+<div class="config"></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" data-template="javascript:(function()%7Bvar%20u=location.href.replace(/%5Ehttps?:/,%27yourprotocol:%27);window.open(u,%27_blank%27)%7D)();">Open in App · New tab</a>
+<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bvar%20meta=document.querySelector(%27meta[name=%22apple-mobile-web-app-capable%22]%27);if(meta)%7Bmeta.remove();alert(%27Standalone%20mode%20disabled%20when%20added%20to%20the%20home%20screen%27);%7Delse%7Balert(%27No%20standalone%20mode%20meta%20tag%20found.%27);%7D%7D)();">Standalone Mode · Disable · Apple only</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,9 +241,8 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<h3>Using this tool</h3><p>Open the current address in a new tab with your chosen app scheme in place of HTTP or HTTPS.</p>
-
-<p><a href="../Bookmarklets/protocol.html">See all versions of Open in App</a></p>
+<h3>Using this tool</h3><p>Remove the Apple standalone web app tag and display an alert.</p>
+<p><a href="../Bookmarklets/standalone-toggle.html">See all versions of Standalone Mode</a></p>
 </section>
 <section>
 <h2>How to install</h2>
@@ -252,12 +251,12 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Open in App · New tab</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Standalone Mode · Disable · Apple only</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
-<details><summary>View raw bookmarklet code</summary><pre id="raw-code"></pre></details>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20meta=document.querySelector(%27meta[name=%22apple-mobile-web-app-capable%22]%27);if(meta)%7Bmeta.remove();alert(%27Standalone%20mode%20disabled%20when%20added%20to%20the%20home%20screen%27);%7Delse%7Balert(%27No%20standalone%20mode%20meta%20tag%20found.%27);%7D%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
 </section>
-<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/protocol-v2.html">View on GitHub</a></footer>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/standalone-toggle-v7.html">View on GitHub</a></footer>
 </main>
 <script data-installer>
 (() => {

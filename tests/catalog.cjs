@@ -70,7 +70,21 @@ const noteTexts = [...read(simple.path).matchAll(/<span class="version-note">([^
 assert.equal(noteTexts.length, simple.labels.length);
 assert.deepEqual(noteTexts.slice(1), require('../tools/versions.json')['simple-highlighters']);
 const highlighters = sections.find(section => section.category === 'Highlighting').rows;
-assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookmarklets').filter(f=>f.endsWith('.html') && f!=='highlight-yellow.html').map(f=>'Bookmarklets/'+f).sort().join('\n'));
+const redirects = new Set(['highlight-yellow.html']);
+const oldVersions = new Set();
+for (const [old, [target, first, count]] of Object.entries(parse.merged)) {
+  redirects.add(old+'.html');
+  const row = rows.find(r=>r.path==='Bookmarklets/'+target+'.html');
+  assert(row && first+count-1 <= row.labels.length, old);
+  for (let i=1; i<=count; i++) {
+    const file = i===1 ? 'Bookmarklets/'+old+'.html' : 'Versions/'+old+'-v'+i+'.html';
+    if (i>1) oldVersions.add(file);
+    const html = read(file);
+    assert(html.includes(target+'.html#v'+(first+i-1)+'"'),file);
+    assert(!html.includes('javascript:'),file);
+  }
+}
+assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookmarklets').filter(f=>f.endsWith('.html') && !redirects.has(f)).map(f=>'Bookmarklets/'+f).sort().join('\n'));
 // A version menu intentionally mirrors the primary link. Compare only the
 // installable choices, not the generated copies in Versions/.
 const unique = new Map();
@@ -193,7 +207,7 @@ async function checkPages(){
       files.add(file);
     }
   }
-  assert.equal(files.size,readdirSync('Versions').filter(f=>f.endsWith('.html')).length);
+  assert.equal(files.size+oldVersions.size,readdirSync('Versions').filter(f=>f.endsWith('.html')).length);
   console.log(files.size+' separate versions match their menus. Copy and manual fallback checks passed.');
 }
 checkPages().catch(error=>{ console.error(error); process.exitCode=1; });

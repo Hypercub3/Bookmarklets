@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Double Images · Bookmarklets</title>
-<meta name="description" content="Double the width and height of every image on the page.">
+<title>Resize Images · Bookmarklets</title>
+<meta name="description" content="Double or halve the dimensions of images on the page.">
 <style data-installer>
 
     :root {
@@ -228,11 +228,11 @@ footer{color:#475569}
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
 <span class="badge">Images</span>
-<h1>Double Images</h1>
-<p class="lead">Double the width and height of every image on the page.</p>
-<div class="config"></div>
+<h1>Resize Images</h1>
+<p class="lead">Double or halve the dimensions of images on the page.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Double the width and height of every image on the page."><option value="javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],%202);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();">Double images</option><option value="javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],.5);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();">Halve images</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],%202);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();">Double Images</a>
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],%202);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();">Resize Images</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,8 +241,12 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Each use doubles the current scale. Images may overflow their containers.</p>
-
+<h3>Using this tool</h3>
+<p>Each run scales the current image sizes. Enlarged images can overflow their containers. Reload to reset.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Double images — <span class="version-note">Double the width and height of every image on the page.</span></li>
+<li><a href="../Versions/images-larger-v2.html">Halve images</a> — <span class="version-note">Reduce each image on the page to half its current dimensions.</span></li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -251,7 +255,7 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Double Images</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Resize Images</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
 <details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],%202);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
@@ -329,6 +333,19 @@ footer{color:#475569}
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
 })();
 </script>
 </body>

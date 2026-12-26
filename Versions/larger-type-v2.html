@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wikipanion · Bookmarklets</title>
-<meta name="description" content="Pass a Wikipedia page to Wikipanion using its wiki scheme.">
+<title>Text Size · Smaller text · Bookmarklets</title>
+<meta name="description" content="Decrease inline font sizes by two pixels across the page.">
 <style data-installer>
 
     :root {
@@ -227,12 +227,12 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Open in apps</span>
-<h1>Wikipanion</h1>
-<p class="lead">Pass a Wikipedia page to Wikipanion using its wiki scheme.</p>
+<span class="badge">Reading &amp; navigation</span>
+<h1>Text Size · Smaller text</h1>
+<p class="lead">Decrease inline font sizes by two pixels across the page.</p>
 <div class="config"></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:(function()%7Bwindow.location=%27wiki://%27%2Bwindow.location.toString().replace(/%5Ehttps?:%5C/%5C//,%27%27);%7D)();">Wikipanion</a>
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds-=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();">Text Size · Smaller text</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,8 +241,8 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Requires the corresponding app and a browser that supports its URL scheme. Only send public addresses to an app you trust. Older app versions may use a different scheme.</p>
-
+<h3>Using this tool</h3><p>Decrease inline font sizes by two pixels across the page.</p>
+<p><a href="../Bookmarklets/larger-type.html">See all versions of Text Size</a></p>
 </section>
 <section>
 <h2>How to install</h2>
@@ -251,12 +251,12 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Wikipanion</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Text Size · Smaller text</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
-<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bwindow.location=%27wiki://%27%2Bwindow.location.toString().replace(/%5Ehttps?:%5C/%5C//,%27%27);%7D)();</pre></details>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds-=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
 </section>
-<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/wikipanion.html">View on GitHub</a></footer>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/larger-type-v2.html">View on GitHub</a></footer>
 </main>
 <script data-installer>
 (() => {

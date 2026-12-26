@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Larger Text · Bookmarklets</title>
-<meta name="description" content="Increase inline font sizes by two pixels across the page.">
+<title>Text Size · Bookmarklets</title>
+<meta name="description" content="Increase or decrease text size in two-pixel steps.">
 <style data-installer>
 
     :root {
@@ -228,11 +228,11 @@ footer{color:#475569}
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
 <span class="badge">Reading &amp; navigation</span>
-<h1>Larger Text</h1>
-<p class="lead">Increase inline font sizes by two pixels across the page.</p>
-<div class="config"></div>
+<h1>Text Size</h1>
+<p class="lead">Increase or decrease text size in two-pixel steps.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Increase inline font sizes by two pixels across the page."><option value="javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds%2B=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();">Larger text</option><option value="javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds-=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();">Smaller text</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds%2B=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();">Larger Text</a>
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds%2B=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();">Text Size</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,9 +241,12 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Starts at 12 pixels when an element has no inline size. Reload to undo.</p>
-
-<p class="sample">Try the dark button on this page. Reload to reset the example.</p>
+<h3>Using this tool</h3>
+<p>Run again to adjust the size further. Reload to restore the original text.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Larger text — <span class="version-note">Increase inline font sizes by two pixels across the page.</span></li>
+<li><a href="../Versions/larger-type-v2.html">Smaller text</a> — <span class="version-note">Decrease inline font sizes by two pixels across the page.</span></li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -252,7 +255,7 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Larger Text</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Text Size</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
 <details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7Bvar%20p=document.getElementsByTagName(%27*%27);for(var%20i=0;i%3Cp.length;i%2B%2B)%7Bif(p[i].style.fontSize)%7Bvar%20s=parseInt(p[i].style.fontSize.replace(%22px%22,%22%22));%7Delse%7Bvar%20s=12;%7Ds%2B=2;p[i].style.fontSize=s%2B%22px%22%7D;%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
@@ -330,6 +333,19 @@ footer{color:#475569}
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
 })();
 </script>
 </body>

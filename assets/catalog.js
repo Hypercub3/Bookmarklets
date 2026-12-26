@@ -1,4 +1,20 @@
 (() => {
+  // Former slug -> [collection, first version number, number of choices].
+  const merged = {
+    "heading-map-v1": ["heading-map-bookmarklet-install", 2, 1],
+    "page-info-icon": ["page-info", 4, 3],
+    "smaller-type": ["larger-type", 2, 1],
+    "images-smaller": ["images-larger", 2, 1],
+    "right-click": ["context-menu", 2, 1],
+    "standalone-enable": ["standalone-toggle", 3, 3],
+    "standalone-disable": ["standalone-toggle", 6, 3],
+    "crop": ["crop-style", 2, 1],
+    "site-bing": ["site-google", 3, 2],
+    "site-yandex": ["site-google", 5, 2],
+    "copy-as-plain-text": ["copy-as-markdown", 2, 1],
+    "copy-as-html": ["copy-as-markdown", 3, 1]
+  };
+
   // Catalog grammar is documented next to the list in README.md.
   function parse(markdown) {
     const body = markdown.split('<!-- catalog:start -->')[1]?.split('<!-- catalog:end -->')[0];
@@ -45,6 +61,7 @@
 
   if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
     module.exports = parse;
+    module.exports.merged = merged;
     module.exports.visibleGroups = visibleGroups;
     return;
   }
@@ -70,6 +87,9 @@
       if (Array.isArray(saved)) {
         const paths = new Set(saved.filter(path => typeof path === 'string'));
         if (paths.delete('Bookmarklets/highlight-yellow.html')) paths.add('Bookmarklets/simple-highlighters.html');
+        for (const [old, [target]] of Object.entries(merged)) {
+          if (paths.delete("Bookmarklets/"+old+".html")) paths.add("Bookmarklets/"+target+".html");
+        }
         return paths;
       }
     } catch {

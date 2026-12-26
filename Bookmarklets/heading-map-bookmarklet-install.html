@@ -1,10 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heading Map Bookmarklet — Installation</title>
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heading Map · Bookmarklets</title>
+<meta name="description" content="Jump between headings using a floating, collapsible outline.">
+<style data-installer>
+
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
@@ -201,100 +203,150 @@
       color: var(--slate-400);
       margin-top: 32px;
     }
-  </style>
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <span class="badge">Browser Bookmarklet · Desktop &amp; iPad</span>
-      <h1>Heading Map</h1>
-      <p class="lead">
-        A lightweight, pinned table of contents for any webpage. Scans visible
-        <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> elements into a collapsible,
-        clickable hierarchy that stays in view as you scroll.
-      </p>
-
-      <div class="install-box">
-        <a class="bookmarklet-btn" id="bm-link" href="javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener(&#x27;pointermove&#x27;,om);window.addEventListener(&#x27;pointerup&#x27;,ou);window.addEventListener(&#x27;pointercancel&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;pointermove&#x27;,om);window.removeEventListener(&#x27;pointerup&#x27;,ou);window.removeEventListener(&#x27;pointercancel&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();">
-          <span>&#9776;</span>
-          <span>Heading Map</span>
-        </a>
-        <button type="button" class="copy-btn" id="copy-btn">Copy Bookmarklet Code</button>
-        <p class="drag-hint">
-          <strong>Install (PC/Mac):</strong> Drag the <strong>Heading Map</strong> button above directly onto your browser's bookmarks bar.
-          <br>
-          <strong>Install (iPad):</strong> Tap <strong>Copy Bookmarklet Code</strong>, bookmark any page, then edit that bookmark and replace its URL with the copied code.
-          <br>
-          <strong>Test it now:</strong> Tap or click the button to launch the heading map on this page.
-        </p>
-      </div>
-    </div>
-
-    <section>
-      <h2>How to Install</h2>
-      <h3>Option 1: Drag and Drop (Desktop)</h3>
-      <ol>
-        <li>Make sure your bookmarks bar is visible (<code>Ctrl+Shift+B</code> on Windows/Linux or <code>Cmd+Shift+B</code> on macOS).</li>
-        <li>Click and drag the dark <strong>Heading Map</strong> button above onto your bookmarks bar.</li>
-        <li>Open any article or documentation page and click the bookmark to toggle the map.</li>
-      </ol>
-
-      <h3>Option 2: Manual Setup (iPad &amp; Mobile)</h3>
-      <ol>
-        <li>Tap <strong>Copy Bookmarklet Code</strong> above.</li>
-        <li>In Safari, bookmark any page (Share &rarr; <strong>Add Bookmark</strong>) and save it to your <strong>Favorites</strong>.</li>
-        <li>Open the Bookmarks sidebar, tap <strong>Edit</strong>, select the bookmark, rename it to <code>Heading Map</code>, and replace the URL with the copied code.</li>
-      </ol>
-
-      <details>
-        <summary>View raw bookmarklet code</summary>
-        <pre id="raw-code">javascript:(()=&gt;{const I='__hm_root__',E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,' '),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement('div');h.id=I;h.style.cssText='position:fixed;top:16px;right:16px;z-index:2147483647;';const sh=h.attachShadow({mode:'open'}),st=document.createElement('style');st.textContent='*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}';const p=document.createElement('div');p.className='p';const hd=document.createElement('div');hd.className='hd';hd.innerHTML='&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class="hb"&gt;&lt;button class="mb" title="Collapse/Expand"&gt;−&lt;/button&gt;&lt;button class="cb" title="Close"&gt;×&lt;/button&gt;&lt;/div&gt;';const b=document.createElement('div');b.className='b';const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove('a');A=n;if(A){A.classList.add('a');A.scrollIntoView({block:'nearest'});}};const bl=ns=&gt;{const u=document.createElement('ul');for(const n of ns){const li=document.createElement('li'),r=document.createElement('div');r.className='r';if(n.c.length){const g=document.createElement('button');g.className='tg';g.textContent='▾';g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle('x')?'▸':'▾';};r.appendChild(g);}else{const d=document.createElement('span');d.className='dt';d.textContent='•';r.appendChild(d);}const lb=document.createElement('span');lb.className='lb';lb.textContent=n.t;const tk=document.createElement('span');tk.className='tk';tk.textContent='H'+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:'smooth',block:'start'});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML='&lt;div class="em"&gt;No visible headings found.&lt;/div&gt;';let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener('scroll',os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+'px';h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+'px';h.style.right='auto';};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener('pointerdown',e=&gt;{if(e.target.closest('button'))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener('pointermove',om);window.addEventListener('pointerup',ou);window.addEventListener('pointercancel',ou);const cl=()=&gt;{window.removeEventListener('scroll',os);window.removeEventListener('pointermove',om);window.removeEventListener('pointerup',ou);window.removeEventListener('pointercancel',ou);};h._c=cl;const mb=hd.querySelector('.mb');mb.onclick=()=&gt;{mb.textContent=p.classList.toggle('m')?'+':'−';};hd.querySelector('.cb').onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();</pre>
-      </details>
-    </section>
-
-    <section>
-      <h2>Key Features</h2>
-      <h3>Navigation &amp; Hierarchy</h3>
-      <ul>
-        <li><strong>Collapsible Tree:</strong> Headings are automatically nested by level with disclosure triangles (<code>▾</code> / <code>▸</code>) to expand or collapse branches.</li>
-        <li><strong>Smooth Click-to-Scroll:</strong> Tap or click any heading in the map to jump smoothly to that section.</li>
-        <li><strong>Live Scroll Spy:</strong> Automatically highlights the heading for the section you are currently reading.</li>
-      </ul>
-
-      <h3>Design &amp; Compatibility</h3>
-      <ul>
-        <li><strong>Pinned &amp; Draggable (Mouse, Touch &amp; Apple Pencil):</strong> Stays fixed in the top-right corner while scrolling and can be dragged anywhere by its header bar on both desktop and iPad.</li>
-        <li><strong>Minimize &amp; Toggle:</strong> Collapse the panel to its header bar with <code>−</code>, dismiss it with <code>×</code>, or tap the bookmarklet again to cleanly remove it.</li>
-        <li><strong>Shadow DOM Isolation:</strong> Encapsulated styles prevent host webpage CSS from breaking the widget.</li>
-      </ul>
-    </section>
-
-    <footer>
-      Runs 100% locally in your browser &middot; Zero external dependencies
-    </footer>
-  </div>
-
-  <script>
-    const copyBtn = document.getElementById('copy-btn');
-    const bmLink = document.getElementById('bm-link');
-    copyBtn.addEventListener('click', async () => {
-      const code = bmLink.getAttribute('href');
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Reading &amp; navigation</span>
+<h1>Heading Map</h1>
+<p class="lead">Jump between headings using a floating, collapsible outline.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Jump between headings in a collapsible outline that follows you as you scroll."><option value="javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener(&#x27;pointermove&#x27;,om);window.addEventListener(&#x27;pointerup&#x27;,ou);window.addEventListener(&#x27;pointercancel&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;pointermove&#x27;,om);window.removeEventListener(&#x27;pointerup&#x27;,ou);window.removeEventListener(&#x27;pointercancel&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();">Current</option><option value="javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:14px;line-height:1;padding:2px 6px;border-radius:4px}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 16px;height:18px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:11px}.tg:hover{color:#0f172a}.dt{flex:0 0 16px;text-align:center;color:#94a3b8;font-size:10px;line-height:18px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map v1&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0;const om=e=&gt;{if(!dg)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=()=&gt;{dg=0;};hd.onmousedown=e=&gt;{if(e.target.tagName===&#x27;BUTTON&#x27;)return;dg=1;const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;};window.addEventListener(&#x27;mousemove&#x27;,om);window.addEventListener(&#x27;mouseup&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;mousemove&#x27;,om);window.removeEventListener(&#x27;mouseup&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();">Original v1</option></select></label></div>
+<div class="install-box">
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener(&#x27;pointermove&#x27;,om);window.addEventListener(&#x27;pointerup&#x27;,ou);window.addEventListener(&#x27;pointercancel&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;pointermove&#x27;,om);window.removeEventListener(&#x27;pointerup&#x27;,ou);window.removeEventListener(&#x27;pointercancel&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();">Heading Map</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Run on a page with headings. Click a heading to jump to it. Run the bookmarklet again to close the outline.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Current — <span class="version-note">Jump between headings in a collapsible outline that follows you as you scroll.</span></li>
+<li><a href="../Versions/heading-map-bookmarklet-install-v2.html">Original v1</a> — <span class="version-note">Use the earlier version of the floating outline to navigate a long article.</span></li></ul>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Heading Map</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(()=&gt;{const I=&#x27;__hm_root__&#x27;,E=document.getElementById(I);if(E){E._c&amp;&amp;E._c();E.remove();return;}const H=[...document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6&#x27;)].filter(e=&gt;{const r=e.getBoundingClientRect();return e.textContent.trim()&amp;&amp;(r.width&gt;0||r.height&gt;0);});const R={l:0,c:[]},S=[R];for(const e of H){const n={e,l:+e.tagName[1],t:e.textContent.trim().replace(/\s+/g,&#x27; &#x27;),c:[]};while(S.length&gt;1&amp;&amp;S[S.length-1].l&gt;=n.l)S.pop();S[S.length-1].c.push(n);S.push(n);}const h=document.createElement(&#x27;div&#x27;);h.id=I;h.style.cssText=&#x27;position:fixed;top:16px;right:16px;z-index:2147483647;&#x27;;const sh=h.attachShadow({mode:&#x27;open&#x27;}),st=document.createElement(&#x27;style&#x27;);st.textContent=&#x27;*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}.p{width:280px;max-height:75vh;display:flex;flex-direction:column;background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);overflow:hidden;font-size:13px}.p.m .b{display:none}.hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#1e293b;color:#f8fafc;cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;font-weight:600}.hb{display:flex;gap:4px}.hd button{background:transparent;border:none;color:#cbd5e1;cursor:pointer;font-size:15px;line-height:1;padding:4px 8px;border-radius:4px;touch-action:manipulation}.hd button:hover{background:rgba(255,255,255,.15);color:#fff}.b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 6px}.em{padding:12px;color:#64748b;text-align:center}ul{list-style:none;margin:0;padding-left:14px}.b&gt;ul{padding-left:0}li{margin:2px 0}li.x&gt;ul{display:none}.r{display:flex;align-items:flex-start;gap:4px;padding:4px 6px;border-radius:6px;cursor:pointer;transition:background .15s}.r:hover{background:#f1f5f9}.r.a{background:#dbeafe;color:#1d4ed8;font-weight:600}.tg{flex:0 0 18px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#64748b;cursor:pointer;padding:0;font-size:12px}.tg:hover{color:#0f172a}.dt{flex:0 0 18px;text-align:center;color:#94a3b8;font-size:10px;line-height:20px}.lb{flex:1;line-height:1.35;word-break:break-word}.tk{flex:0 0 auto;font-size:10px;color:#94a3b8;margin-left:4px;align-self:center}&#x27;;const p=document.createElement(&#x27;div&#x27;);p.className=&#x27;p&#x27;;const hd=document.createElement(&#x27;div&#x27;);hd.className=&#x27;hd&#x27;;hd.innerHTML=&#x27;&lt;span&gt;Heading Map&lt;/span&gt;&lt;div class=&quot;hb&quot;&gt;&lt;button class=&quot;mb&quot; title=&quot;Collapse/Expand&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;cb&quot; title=&quot;Close&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&#x27;;const b=document.createElement(&#x27;div&#x27;);b.className=&#x27;b&#x27;;const M=new Map();let A=null;const sa=e=&gt;{const n=M.get(e);if(n===A)return;if(A)A.classList.remove(&#x27;a&#x27;);A=n;if(A){A.classList.add(&#x27;a&#x27;);A.scrollIntoView({block:&#x27;nearest&#x27;});}};const bl=ns=&gt;{const u=document.createElement(&#x27;ul&#x27;);for(const n of ns){const li=document.createElement(&#x27;li&#x27;),r=document.createElement(&#x27;div&#x27;);r.className=&#x27;r&#x27;;if(n.c.length){const g=document.createElement(&#x27;button&#x27;);g.className=&#x27;tg&#x27;;g.textContent=&#x27;▾&#x27;;g.onclick=e=&gt;{e.stopPropagation();g.textContent=li.classList.toggle(&#x27;x&#x27;)?&#x27;▸&#x27;:&#x27;▾&#x27;;};r.appendChild(g);}else{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dt&#x27;;d.textContent=&#x27;•&#x27;;r.appendChild(d);}const lb=document.createElement(&#x27;span&#x27;);lb.className=&#x27;lb&#x27;;lb.textContent=n.t;const tk=document.createElement(&#x27;span&#x27;);tk.className=&#x27;tk&#x27;;tk.textContent=&#x27;H&#x27;+n.l;r.append(lb,tk);r.onclick=()=&gt;{n.e.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;});sa(n.e);};M.set(n.e,r);li.appendChild(r);if(n.c.length)li.appendChild(bl(n.c));u.appendChild(li);}return u;};if(R.c.length)b.appendChild(bl(R.c));else b.innerHTML=&#x27;&lt;div class=&quot;em&quot;&gt;No visible headings found.&lt;/div&gt;&#x27;;let tk=0;const os=()=&gt;{if(tk)return;tk=1;requestAnimationFrame(()=&gt;{let cur=H[0];for(const x of H){if(x.getBoundingClientRect().top&lt;=120)cur=x;else break;}if(cur)sa(cur);tk=0;});};window.addEventListener(&#x27;scroll&#x27;,os,{passive:true});os();let dx=0,dy=0,dg=0,pid=null;const om=e=&gt;{if(!dg||e.pointerId!==pid)return;h.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-dx))+&#x27;px&#x27;;h.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+&#x27;px&#x27;;h.style.right=&#x27;auto&#x27;;};const ou=e=&gt;{if(e.pointerId===pid){dg=0;pid=null;}};hd.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target.closest(&#x27;button&#x27;))return;dg=1;pid=e.pointerId;hd.setPointerCapture&amp;&amp;hd.setPointerCapture(pid);const r=h.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;e.preventDefault();});window.addEventListener(&#x27;pointermove&#x27;,om);window.addEventListener(&#x27;pointerup&#x27;,ou);window.addEventListener(&#x27;pointercancel&#x27;,ou);const cl=()=&gt;{window.removeEventListener(&#x27;scroll&#x27;,os);window.removeEventListener(&#x27;pointermove&#x27;,om);window.removeEventListener(&#x27;pointerup&#x27;,ou);window.removeEventListener(&#x27;pointercancel&#x27;,ou);};h._c=cl;const mb=hd.querySelector(&#x27;.mb&#x27;);mb.onclick=()=&gt;{mb.textContent=p.classList.toggle(&#x27;m&#x27;)?&#x27;+&#x27;:&#x27;−&#x27;;};hd.querySelector(&#x27;.cb&#x27;).onclick=()=&gt;{cl();h.remove();};p.append(hd,b);sh.append(st,p);document.body.appendChild(h);})();</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/heading-map-bookmarklet-install.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  // A menu can retain its published version numbers after options are removed.
+  const ids = versions?.getAttribute('data-version-ids')?.split(',').map(Number);
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') {
+      const id = ids?.[versions.selectedIndex] ?? versions.selectedIndex + 1;
+      history.replaceState(null, '', id === 1 ? location.href.split('#')[0] : '#v' + id);
+    }
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    const index = ids ? ids.indexOf(n) : n - 1;
+    if (index >= 0 && index < versions.length) versions.selectedIndex = index;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
       try {
-        await navigator.clipboard.writeText(code);
-        copyBtn.textContent = 'Copied!';
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = code;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        copyBtn.textContent = 'Copied!';
-      }
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy Bookmarklet Code';
-      }, 2000);
-    });
-  </script>
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
+})();
+</script>
 </body>
 </html>

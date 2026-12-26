@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Downcast · Bookmarklets</title>
-<meta name="description" content="Send the current address to Downcast using its app scheme.">
+<title>Resize Images · Halve images · Bookmarklets</title>
+<meta name="description" content="Reduce each image on the page to half its current dimensions.">
 <style data-installer>
 
     :root {
@@ -227,12 +227,12 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Open in apps</span>
-<h1>Downcast</h1>
-<p class="lead">Send the current address to Downcast using its app scheme.</p>
+<span class="badge">Images</span>
+<h1>Resize Images · Halve images</h1>
+<p class="lead">Reduce each image on the page to half its current dimensions.</p>
 <div class="config"></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" href="javascript:window.location=%27downcast://%27%2Bwindow.location.href">Downcast</a>
+<a class="bookmarklet-btn" data-preview id="bm-link" href="javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],.5);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();">Resize Images · Halve images</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -241,8 +241,8 @@ footer{color:#475569}
 </div>
 <section>
 <h2>Key Features</h2>
-<p>Requires the corresponding app and a browser that supports its URL scheme. Only send public addresses to an app you trust. Older app versions may use a different scheme.</p>
-
+<h3>Using this tool</h3><p>Reduce each image on the page to half its current dimensions.</p>
+<p><a href="../Bookmarklets/images-larger.html">See all versions of Resize Images</a></p>
 </section>
 <section>
 <h2>How to install</h2>
@@ -251,12 +251,12 @@ footer{color:#475569}
 <li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
 <h3>Save manually on iPad or mobile</h3>
 <ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
-<li>Edit the bookmark, name it <strong>Downcast</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Edit the bookmark, name it <strong>Resize Images · Halve images</strong> and replace its entire address with the copied code. Save it.</li>
 <li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
-<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:window.location=%27downcast://%27%2Bwindow.location.href</pre></details>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(function()%7B%20function%20zoomImage(image,%20amt)%20%7B%20if(image.initialHeight%20==%20null)%20%7B%20/*%20avoid%20accumulating%20integer-rounding%20error%20*/%20image.initialHeight=image.height;%20image.initialWidth=image.width;%20image.scalingFactor=1;%20%7D%20image.scalingFactor*=amt;%20image.width=image.scalingFactor*image.initialWidth;%20image.height=image.scalingFactor*image.initialHeight;%20%7D%20var%20i,L=document.images.length;%20for%20(i=0;i%3CL;%2B%2Bi)%20zoomImage(document.images[i],.5);%20if%20(!L)%20alert(%22This%20page%20contains%20no%20images.%22);%20%7D)();</pre></details>
 <details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
 </section>
-<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/downcast.html">View on GitHub</a></footer>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Versions/images-larger-v2.html">View on GitHub</a></footer>
 </main>
 <script data-installer>
 (() => {

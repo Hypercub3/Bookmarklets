@@ -37,12 +37,12 @@
   "link-frames": [
     "Open a preview frame for every eligible link. Use a small page because each frame makes its own request."
   ],
-  "protocol": [
-    "Open the current address in a new tab with your chosen app scheme in place of HTTP or HTTPS.",
-    "Send the current address to an app using window.open in this tab."
-  ],
   "site-google": [
-    "Search this hostname using Google and open the results in the current tab."
+    "Search this hostname using Google and open the results in the current tab.",
+    "Search the current hostname in a new tab with Bing. Selected text fills in the search box.",
+    "Search the current hostname with Bing using selected or typed words and show results in this tab.",
+    "Search the current hostname in a new tab with Yandex. Selected text fills in the search box.",
+    "Search the current hostname with Yandex and show results in this tab."
   ],
   "yandex-url": [
     "Search Yandex for a phrase restricted to the exact current URL.",
@@ -59,13 +59,11 @@
     "Open the newest available Archive.ph snapshot of the current address."
   ],
   "standalone-toggle": [
-    "Toggle the Apple standalone web app tag and briefly display the result."
-  ],
-  "standalone-enable": [
+    "Toggle the Apple standalone web app tag and briefly display the result.",
+    "Add Apple and standard mobile web app tags to request a standalone window.",
     "Add the Apple standalone web app tag and display an alert.",
-    "Add the Apple standalone web app tag and report the result in the console."
-  ],
-  "standalone-disable": [
+    "Add the Apple standalone web app tag and report the result in the console.",
+    "Remove standalone mode tags before saving a new home screen shortcut.",
     "Remove the Apple standalone web app tag and display an alert.",
     "Remove the Apple standalone web app tag and report the result in the console."
   ],
@@ -83,9 +81,8 @@
   ],
   "page-info": [
     "Show the page title, URL, referrer, last modification date and metadata in a tall pop-up.",
-    "Show the page title, URL, referrer, last modification date and metadata in an 800 × 600 pop-up."
-  ],
-  "page-info-icon": [
+    "Show the page title, URL, referrer, last modification date and metadata in an 800 × 600 pop-up.",
+    "Show the title, URL, referrer, modification date and metadata alongside the site icon.",
     "Show the page title, URL, referrer, last modification date and metadata with the site icon in a tall pop-up.",
     "Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up."
   ],
@@ -95,12 +92,6 @@
   "isolator": [
     "Hover over an element, use the arrow keys to move between relatives, then press Enter to isolate it. Work in a duplicate tab."
   ],
-  "site-bing": [
-    "Search the current hostname with Bing using selected or typed words and show results in this tab."
-  ],
-  "site-yandex": [
-    "Search the current hostname with Yandex and show results in this tab."
-  ],
   "readable": [
     "Read blue text on charcoal in a column 85% of the page width. Run again to restore the page.",
     "Read black text on a pale green background with blue links. Run again to restore the page.",
@@ -109,16 +100,29 @@
   "google-selection": [
     "Ask Google for 30 results in English with SafeSearch off. Account and browser policies may override these parameters."
   ],
-  "notebooks": [
-    "Send the page address and title to the Inbox folder in Notebooks. Requires the app."
-  ],
-  "goodreader": [
-    "Send the first video’s source URL to GoodReader. Requires an accessible video source and the app."
-  ],
   "google-translate": [
     "Open Google Translate in this tab to translate selected text into English. With no selection, send the page URL instead."
   ],
   "page-edit": [
     "Enable editing for the entire document with designMode. This version stays on until you reload. Print or copy your edits before leaving the page."
+  ],
+  "heading-map-bookmarklet-install": [
+    "Use the earlier version of the floating outline to navigate a long article."
+  ],
+  "larger-type": [
+    "Decrease inline font sizes by two pixels across the page."
+  ],
+  "images-larger": [
+    "Reduce each image on the page to half its current dimensions."
+  ],
+  "context-menu": [
+    "Clear the document’s mouse-down, mouse-up and context menu handlers."
+  ],
+  "crop-style": [
+    "Strip the document head and replace the body with your selected content."
+  ],
+  "copy-as-markdown": [
+    "Copy selected text without formatting. Normalize spaces and keep line breaks.",
+    "Copy the HTML source of a selection, including its links and inline formatting."
   ]
 }
