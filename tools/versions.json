@@ -11,6 +11,13 @@
     "Pick a color for the page background and restore the selected range after highlighting.",
     "Pick a color for the page background without restoring the original selection."
   ],
+  "simple-highlighters": [
+    "Mark every match in vivid lime green.",
+    "Mark every match in light sky blue.",
+    "Mark every match in soft coral red.",
+    "Mark every match in light gray for a subtler highlight.",
+    "Choose a color each time you run the bookmarklet. A menu opens in the upper-left corner of the page with all five colors."
+  ],
   "material": [
     "Use the earlier Material color pairs to highlight a selected or typed phrase."
   ],

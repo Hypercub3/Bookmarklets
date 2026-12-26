@@ -60,7 +60,17 @@ const rows = sections.flatMap(section => section.rows);
 const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
 assert.equal(bounds.match(/^- /gm).length, rows.length, 'A README entry could not be parsed');
 assert.equal(new Set(rows.map(item=>item.path)).size, rows.length);
-assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookmarklets').filter(f=>f.endsWith('.html')).map(f=>'Bookmarklets/'+f).sort().join('\n'));
+// The previous yellow installer remains a redirect for saved links.
+const oldYellow = read('Bookmarklets/highlight-yellow.html');
+assert(oldYellow.includes('<meta http-equiv="refresh" content="0; url=simple-highlighters.html">'));
+assert(!oldYellow.includes('javascript:'));
+const simple = rows.find(item => item.path === 'Bookmarklets/simple-highlighters.html');
+assert.equal(simple.labels.length, 6);
+const noteTexts = [...read(simple.path).matchAll(/<span class="version-note">([^<]+)<\/span>/g)].map(m=>unescape(m[1]));
+assert.equal(noteTexts.length, simple.labels.length);
+assert.deepEqual(noteTexts.slice(1), require('../tools/versions.json')['simple-highlighters']);
+const highlighters = sections.find(section => section.category === 'Highlighting').rows;
+assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookmarklets').filter(f=>f.endsWith('.html') && f!=='highlight-yellow.html').map(f=>'Bookmarklets/'+f).sort().join('\n'));
 // A version menu intentionally mirrors the primary link. Compare only the
 // installable choices, not the generated copies in Versions/.
 const unique = new Map();
@@ -84,6 +94,9 @@ for (const item of rows) {
   for (const attr of options.length ? options : [href]) {
     const js = decodeURIComponent(unescape(attr).slice(11));
     assert(js.trim().length > 10);
+    if (highlighters.includes(item) && js.includes('prompt(')) {
+      assert(/getSelection\(\)[^]*?prompt\(/.test(js), 'Check for selected text before prompting in '+item.path);
+    }
     const key = js.trim().replace(/;+$/, '');
     assert(!unique.has(key), 'Duplicate script in '+item.path+' and '+unique.get(key));
     unique.set(key,item.path);

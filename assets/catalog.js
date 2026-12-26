@@ -67,7 +67,11 @@
   function loadFavorites() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(saved)) return new Set(saved.filter(path => typeof path === 'string'));
+      if (Array.isArray(saved)) {
+        const paths = new Set(saved.filter(path => typeof path === 'string'));
+        if (paths.delete('Bookmarklets/highlight-yellow.html')) paths.add('Bookmarklets/simple-highlighters.html');
+        return paths;
+      }
     } catch {
       // The page still works without access to storage.
     }

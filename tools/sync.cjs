@@ -30,11 +30,13 @@ function publishVariants(item, html) {
   if (ids.length !== options.length || ids.some((n,i) => !Number.isInteger(n) || n <= (ids[i-1] || 0)))
     throw Error('Check version IDs for '+slug);
   const list = [];
+  const defaultNote = html.match(/<select [^>]*data-default-description="([^"]+)"/)?.[1];
+  const note = text => defaultNote ? '<span class="version-note">'+text+'</span>' : text;
   const section = /<h3>Available versions<\/h3>[^]*?<\/ul>/;
   for (let i=0; i<options.length; ++i) {
     const [,url,label] = options[i];
     if (ids[i] === 1) {
-      list.push('<li>'+label+'</li>');
+      list.push('<li>'+label+(defaultNote ? ' — '+note(defaultNote) : '')+'</li>');
       continue;
     }
     // Keep a standalone link when a former alternative becomes the default.
@@ -47,6 +49,7 @@ function publishVariants(item, html) {
       .replace(/<meta name="description".*?>/, () => '<meta name="description" content="'+lead+'">')
       .replace(/<h1>.*?<\/h1>/, () => '<h1>'+name+'</h1>')
       .replace(/<p class="lead">.*?<\/p>/, () => '<p class="lead">'+lead+'</p>')
+      .replace(/<script data-version-notes>[^]*?<\/script>\n?/, '')
       .replace(/<label>Version<select[^]*?<\/select><\/label>/,'')
       .replace(/((?:href|data-template)=")javascript:[^"]+">[^<]+<\/a>/, (_,prefix) => prefix+url+'">'+name+'</a>')
       .replace(/<pre id="raw-code">.*?<\/pre>/, () => '<pre id="raw-code">'+(scheme?'':url)+'</pre>')
@@ -55,7 +58,7 @@ function publishVariants(item, html) {
       .replace(/name it <strong>.*?<\/strong>/, () => 'name it <strong>'+name+'</strong>')
       .replace('/blob/main/'+item.path, '/blob/main/'+file);
     write(file, page);
-    list.push('<li><a href="../'+file+'">'+label+'</a> — '+lead+'</li>');
+    list.push('<li><a href="../'+file+'">'+label+'</a> — '+note(lead)+'</li>');
   }
   return html.replace(section, () => '<h3>Available versions</h3>\n<p>Choose a version above or open its separate installer below.</p>\n<ul>'+list.join('\n')+'</ul>');
 }

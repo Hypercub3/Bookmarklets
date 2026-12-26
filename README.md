@@ -55,7 +55,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [★ Translucent Highlighter · HSLA](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsla.html) — Mark every match with a transparent color on light or dark pages. Repeat a term to change its color. · Versions: Standard / With console logging
 - [★ Pastel Highlighter · HSL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsl.html) — Give each search a random pastel background and set matching text to black.
 - [Adaptive Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-adaptive.html) — Check the background at your selection and choose a matching light or dark palette. · Versions: Standard / Early build · keep selection / Early build · simple
-- [Yellow Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-yellow.html) — Mark all occurrences of a selected or typed phrase in yellow, ignoring case.
+- [Simple Highlighters](https://hypercub3.github.io/Bookmarklets/Bookmarklets/simple-highlighters.html) — Highlight a selection or a typed phrase in yellow, green, blue, red or gray. Choose one color or install the five-color menu. · Versions: 🟨 Yellow / 🟩 Green / 🟦 Blue / 🟥 Red / ⬜ Gray / 🌈 Combined v2.0
 - [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Early Material build
 - [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Palette 2 · no grays / Original large palette
 
