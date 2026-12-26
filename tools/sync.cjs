@@ -41,7 +41,7 @@ function publishVariants(item, html) {
     }
     // Keep a standalone link when a former alternative becomes the default.
     const file = 'Versions/'+slug+'-v'+ids[i]+'.html';
-    const lead = escape(i ? descriptions[slug][i-1] : item.desc);
+    const lead = i ? escape(descriptions[slug][i-1]) : (defaultNote || escape(item.desc));
     const name = escape(item.title)+' · '+label;
     const scheme = html.includes('id="scheme"');
     const page = html
@@ -87,7 +87,10 @@ function embedBookmarklet(item, html) {
 // Preserve links to both the old grouped pages and their standalone alternatives.
 for (const [old, [target, first, count]] of Object.entries(parse.merged)) {
   const item = groups.flatMap(g => g.rows).find(r => r.path === 'Bookmarklets/'+target+'.html');
-  if (!item || first + count - 1 > item.labels.length) throw Error('Check redirect for '+old);
+  const ids = read(item.path).match(/data-version-ids="([^"]+)"/)?.[1].split(',').map(Number)
+    ?? item.labels.map((_, i) => i + 1);
+  const valid = Array.from({length: count}, (_, i) => first + i).every(id => ids.includes(id));
+  if (!valid) throw Error('Check redirect for '+old);
   for (let i = 1; i <= count; i++) {
     const file = i === 1 ? 'Bookmarklets/'+old+'.html' : 'Versions/'+old+'-v'+i+'.html';
     const base = (i === 1 ? '' : '../Bookmarklets/')+target+'.html#v';

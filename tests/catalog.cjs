@@ -75,7 +75,10 @@ const oldVersions = new Set();
 for (const [old, [target, first, count]] of Object.entries(parse.merged)) {
   redirects.add(old+'.html');
   const row = rows.find(r=>r.path==='Bookmarklets/'+target+'.html');
-  assert(row && first+count-1 <= row.labels.length, old);
+  const ids = read(row.path).match(/data-version-ids="([^"]+)"/)?.[1].split(',').map(Number)
+    ?? row.labels.map((_, i) => i + 1);
+  const valid = Array.from({length: count}, (_, i) => first + i).every(id => ids.includes(id));
+  assert(valid, old);
   for (let i=1; i<=count; i++) {
     const file = i===1 ? 'Bookmarklets/'+old+'.html' : 'Versions/'+old+'-v'+i+'.html';
     if (i>1) oldVersions.add(file);

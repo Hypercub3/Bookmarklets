@@ -95,7 +95,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Internal Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/internal-links.html) — Show a floating list of links whose hostname matches the current page.
 - [List Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/list-links.html) — Open a numbered list of the page’s links in a separate window. Hover to see the original link text. · Versions: Standard / Compact · 400 × 600
 - [Linked Page Previews](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-frames.html) — Open a window with a frame for each selected link, or for all links if none are selected. · Versions: Standard / All links
-- [Page Info](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info.html) — Inspect page metadata in a new window, with or without the site icon. · Versions: Standard / Tall pop-up / 800 × 600 / Favicon · standard / Favicon · tall / Favicon · 800 × 600
+- [Page Info](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info.html) — Show the site favicon, page title, URL, referrer, last modified date and metadata. · Versions: New tab or window / Pop-up · 800 px wide / Pop-up · 800 × 600
 - [Safari Bookmarklet Helper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/safari-bookmarklets.html) — Highlight bookmarklet links and prefix their addresses with #removeme_ for manual installation in Safari.
 - [Copy Title & URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-title-url.html) — Copy the page title and address as plain text and a formatted link.
 - [Search Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-links.html) — Find links whose text or address contains a phrase and list them in a pop-up.

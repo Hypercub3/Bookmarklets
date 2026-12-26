@@ -80,11 +80,8 @@
     "Search for videos with Google using a phrase you enter."
   ],
   "page-info": [
-    "Show the page title, URL, referrer, last modification date and metadata in a tall pop-up.",
-    "Show the page title, URL, referrer, last modification date and metadata in an 800 × 600 pop-up.",
-    "Show the title, URL, referrer, modification date and metadata alongside the site icon.",
-    "Show the page title, URL, referrer, last modification date and metadata with the site icon in a tall pop-up.",
-    "Show the page title, URL, referrer, last modification date and metadata with the site icon in an 800 × 600 pop-up."
+    "Request a resizable pop-up 800 pixels wide. The browser chooses the height.",
+    "Request a resizable pop-up 800 pixels wide and 600 pixels high."
   ],
   "isolate": [
     "Crop to the selection and size the result to its width, up to 95% of the viewport. Use a duplicate tab because this replaces the document."
