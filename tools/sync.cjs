@@ -1,4 +1,4 @@
-// Optional maintenance for offline copies. GitHub Pages reads README.md directly.
+// Regenerate the offline catalog and standalone installer pages from README.md.
 const fs = require('node:fs');
 const path = require('node:path');
 const parse = require('../assets/catalog.js');
@@ -16,6 +16,23 @@ const style = read('assets/install.css').trimEnd();
 const script = read('assets/install.js').trimEnd();
 const descriptions = require('./versions.json');
 fs.mkdirSync(path.join(root,'Versions'),{recursive:true});
+
+// Use plain catalog text only in presentation fields. Leave bookmark URLs,
+// version notes and tool-specific instructions intact.
+function syncDetails(html, {title, desc}, category) {
+  const name = escape(title);
+  const lead = escape(desc);
+  return html
+    .replace(/<title>.*?<\/title>/, () => '<title>'+name+' \u00b7 Bookmarklets</title>')
+    .replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="'+lead+'">')
+    .replace(/<span class="badge">[^<]*<\/span>/, () => '<span class="badge">'+escape(category)+'</span>')
+    .replace(/<h1>[^<]*<\/h1>/, () => '<h1>'+name+'</h1>')
+    .replace(/<p class="lead">[^]*?<\/p>/, () => '<p class="lead">'+lead+'</p>')
+    .replace(/(<a [^>]*id="bm-link"[^>]*>)[^<]*<\/a>/, (_,open) => open+name+'</a>')
+    .replace(/(<a [^>]*id="bookmark"[^>]*>\u2726 )[^<]*<\/a>/, (_,open) => open+name+'</a>')
+    .replace(/(name it <strong>|<span id="bookmark-name">)[^<]+(?=<\/)/, (_,open) => open+name)
+    .replace(/(<(?:span|code|strong) data-name>)[^<]*(?=<\/)/g, (_,open) => open+name);
+}
 
 // Each alternate bookmark gets a direct, portable installer. Keep the original
 // version order and the #v links on the grouped installer stable.
@@ -111,14 +128,15 @@ for (const {category, rows, hidden} of groups) {
   section.push('<section><h2>'+escape(category)+'</h2>');
   for (const item of rows) {
     const {path, title, desc, mark} = item;
-    const html = read(path);
+    const original = read(path);
+    let html = syncDetails(original, item, category);
     if (html.includes('<style data-installer>')) {
       const embedded = html
         .replace(/<style data-installer>[^]*?<\/style>/, () => '<style data-installer>\n'+style+'\n</style>')
         .replace(/<script data-installer>[^]*?<\/script>/, () => '<script data-installer>\n'+script+'\n</script>');
-      const updated = publishVariants(item, embedBookmarklet(item, embedded));
-      if (updated !== html) write(path, updated);
+      html = publishVariants(item, embedBookmarklet(item, embedded));
     }
+    if (html !== original) write(path, html);
     const label = escape((mark ? mark+' ' : '')+title);
     section.push('<a class="row" href="'+path+'" data-item="'+escape(JSON.stringify(item))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
   }

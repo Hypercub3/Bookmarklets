@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple Highlighters · Bookmarklets</title>
-<meta name="description" content="Highlight every occurrence of a word or phrase, ignoring case. Install one color for quick access or choose Combined v2.0 to keep all five colors in one bookmark.">
+<meta name="description" content="Highlight a selection or a typed phrase in yellow, green, blue, red or gray. Choose one color or install the five-color menu.">
 <style data-installer>
 
     :root {
@@ -229,7 +229,7 @@ footer{color:#475569}
 <div class="hero">
 <span class="badge">Highlighting</span>
 <h1>Simple Highlighters</h1>
-<p class="lead">Highlight every occurrence of a word or phrase, ignoring case. Install one color for quick access or choose Combined v2.0 to keep all five colors in one bookmark.</p>
+<p class="lead">Highlight a selection or a typed phrase in yellow, green, blue, red or gray. Choose one color or install the five-color menu.</p>
 <div class="config"><label>Version<select id="version" data-default-description="Mark every match in bright yellow, the default color.">
 <option value="javascript:(function()%7Bvar%20count=0,text,dv;text=window.getSelection().toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Ddv=document.defaultView;function%20searchWithinNode(node,te,len)%7Bvar%20pos,skip,spannode,middlebit,endbit,middleclone;skip=0;if(node.nodeType==3)%7Bpos=node.data.toUpperCase().indexOf(te);if(pos%3E=0)%7Bspannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=%22yellow%22;middlebit=node.splitText(pos);endbit=middlebit.splitText(len);middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);%2B%2Bcount;skip=1;%7D%7Delse%20if(node.nodeType==1%26%26node.childNodes%26%26node.tagName.toUpperCase()!=%22SCRIPT%22%26%26node.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20child=0;child%3Cnode.childNodes.length;%2B%2Bchild)%7Bchild=child%2BsearchWithinNode(node.childNodes[child],te,len);%7D%7Dreturn%20skip;%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text.toUpperCase(),text.length);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;%7D)();">🟨 Yellow</option>
 <option value="javascript:(function()%7Bvar%20count=0,text,dv;text=window.getSelection().toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Ddv=document.defaultView;function%20searchWithinNode(node,te,len)%7Bvar%20pos,skip,spannode,middlebit,endbit,middleclone;skip=0;if(node.nodeType==3)%7Bpos=node.data.toUpperCase().indexOf(te);if(pos%3E=0)%7Bspannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=%22%2376ff03%22;middlebit=node.splitText(pos);endbit=middlebit.splitText(len);middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);%2B%2Bcount;skip=1;%7D%7Delse%20if(node.nodeType==1%26%26node.childNodes%26%26node.tagName.toUpperCase()!=%22SCRIPT%22%26%26node.tagName.toUpperCase()!=%22STYLE%22)%7Bfor(var%20child=0;child%3Cnode.childNodes.length;%2B%2Bchild)%7Bchild=child%2BsearchWithinNode(node.childNodes[child],te,len);%7D%7Dreturn%20skip;%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text.toUpperCase(),text.length);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;%7D)();">🟩 Green</option>
@@ -372,7 +372,7 @@ footer{color:#475569}
       hint.append(sample, "\u2002");
     }
     hint.append(notes[menu.selectedIndex].textContent);
-    const name = "Simple Highlighters · " + menu.selectedOptions[0].textContent;
+    const name = document.querySelector("h1").textContent + " · " + menu.selectedOptions[0].textContent;
     document.querySelector("#bm-link").textContent = name;
     document.querySelector("#bookmark-name").textContent = name;
   }

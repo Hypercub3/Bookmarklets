@@ -92,9 +92,19 @@ assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookma
 // installable choices, not the generated copies in Versions/.
 const unique = new Map();
 let count = 0;
+const categories = new Map(sections.flatMap(group => group.rows.map(row => [row.path,group.category])));
+function checkDetails(file, html, category, title, desc) {
+  const field = pattern => unescape(html.match(pattern)?.[1] ?? '');
+  assert.equal(field(/<title>([^<]*)</), title+' \u00b7 Bookmarklets',file);
+  assert.equal(field(/<h1>([^<]*)</), title,file);
+  assert.equal(field(/<span class="badge">([^<]*)</), category,file);
+  assert.equal(field(/<p class="lead">([^<]*)</), desc,file);
+  assert.equal(field(/<meta name="description" content="([^"]*)"/), desc,file);
+  assert.equal(field(/<a [^>]*id="(?:bm-link|bookmark)"[^>]*>(?:\s*<span>&#9201;<\/span>\s*<span data-name>|\u2726 )?([^<]*)</),title,file);
+}
 for (const item of rows) {
   const html = read(item.path);
-  assert(html.includes('<title>'),item.path);
+  checkDetails(item.path,html,categories.get(item.path),item.title,item.desc);
   const options = [...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m => m[1]);
   const href = html.match(/(?:href|data-template)="(javascript:[^"]+)"/)?.[1];
   assert(href, item.path);
@@ -190,7 +200,7 @@ async function checkInstaller(file, html, urls) {
 }
 async function checkPages(){
   const files = new Set();
-  for (const {path} of rows) {
+  for (const {path,title,labels,desc} of rows) {
     const html=read(path);
     if (!html.includes('<style data-installer>')) continue;
     const options=[...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m=>m[1]);
@@ -204,6 +214,10 @@ async function checkPages(){
       const file=path.replace('Bookmarklets/','Versions/').replace('.html','-v'+id+'.html');
       assert(html.includes('href="../'+file+'"'),file);
       const page=read(file);
+      const slug = path.slice('Bookmarklets/'.length,-5);
+      const note = i ? require('../tools/versions.json')[slug][i-1]
+        : unescape(html.match(/data-default-description="([^"]+)"/)?.[1] ?? '') || desc;
+      checkDetails(file,page,categories.get(path),title+' \u00b7 '+labels[i],note);
       assert(!page.includes('<select') && page.includes('href="../'+path+'"'),file);
       assert.equal(page.match(/(?:href|data-template)="(javascript:[^"]+)"/)[1],options[i],file);
       await checkInstaller(file,page,[options[i]]);
