@@ -52,6 +52,19 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Simple Highlighters](https://hypercub3.github.io/Bookmarklets/Bookmarklets/simple-highlighters.html) — Highlight a selection or a typed phrase in yellow, green, blue, red or gray. Choose one color or install the five-color menu. · Versions: 🟨 Yellow / 🟩 Green / 🟦 Blue / 🟥 Red / ⬜ Gray / 🌈 Combined v2.0
 - [Material Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/material.html) — Switch between ten pairs of Material colors according to the page background. · Versions: Standard / Early Material build
 - [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Palette 2 · no grays / Original large palette
+- [Highlight Navigator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-navigator.html) — Browse highlights by term and color, jump between matches, hide, recolor or remove them.
+- [Clear Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clear-highlights.html) — Remove labeled highlights without reloading the page or deleting saved passages.
+- [Highlight Selection Only](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-selection-only.html) — Highlight only the passage you select, even when it occurs elsewhere.
+- [Persistent Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/persistent-highlighter.html) — Save a selected passage locally and restore saved highlights when you run the tool again on this page.
+- [Highlight Heatmap](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-heatmap.html) — Show clickable colored markers along the right edge at highlighted passages.
+- [Highlight Paragraphs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-paragraphs.html) — Highlight entire paragraphs containing selected or entered text.
+- [Highlight Sentences](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-sentences.html) — Highlight complete sentences containing selected or entered text.
+- [Highlight by Category](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-by-category.html) — Assign words and phrases to four color-coded groups and highlight their matches.
+- [Highlight Differences](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-differences.html) — Compare two selected passages and mark differences in red and green.
+- [Highlight Recent Dates](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-recent-dates.html) — Highlight dates within a chosen number of days ending today.
+- [Focus on Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/focus-on-highlights.html) — Dim or hide paragraphs without highlights and restore them when you close the panel.
+- [Recolor All Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/recolor-all-highlights.html) — Give each highlighted term a coordinated pastel color with dark text.
+- [Export Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/export-highlights.html) — Download marked passages in page order as Markdown, HTML, JSON or plain text.
 
 ### Display & editing
 - [Desktop View](https://hypercub3.github.io/Bookmarklets/Bookmarklets/desktop-view.html) — Try the desktop address of a mobile page. If the address stays the same, request a 1280-pixel layout.
