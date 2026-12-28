@@ -129,6 +129,15 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [GitHub HTML Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/html-preview.html) — Preview a public GitHub HTML file through htmlpreview.github.io.
 
 ### Search & research
+- [Research Clipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/research-clipper.html) — Save quotations, source URLs and personal notes for this page in your browser.
+- [Citation Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/citation-generator.html) — Draft an editable APA, MLA, Chicago or BibTeX citation from page metadata.
+- [Find Publication Date](https://hypercub3.github.io/Bookmarklets/Bookmarklets/find-publication-date.html) — Compare publication and revision dates from metadata, structured data, time elements and article text.
+- [Exact Phrase Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/exact-phrase-search.html) — Search Google for selected or entered words enclosed in quotation marks.
+- [Multi-Engine Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/multi-engine-search.html) — Send selected or entered text to your choice of Google, Bing, DuckDuckGo and Google Scholar.
+- [Search Within Path](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-within-path.html) — Choose a section of the current website and search it with Google.
+- [Find References](https://hypercub3.github.io/Bookmarklets/Bookmarklets/find-references.html) — Collect marked citations, footnotes and outbound article links for copying.
+- [Word Frequency](https://hypercub3.github.io/Bookmarklets/Bookmarklets/word-frequency.html) — Rank the 100 most frequent words in the article with an editable list of ignored words.
+- [Concordance](https://hypercub3.github.io/Bookmarklets/Bookmarklets/concordance.html) — Show each match in context and select a row to jump to that passage.
 - [Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-google.html) — Search the current site with Google, Bing or Yandex in the same tab or a new one. · Versions: Google · new tab / Google · same tab / Bing · new tab / Bing · same tab / Yandex · new tab / Yandex · same tab
 - [Yandex URL Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/yandex-url.html) — Search within the current URL path or limit the search to this exact address. · Versions: Standard / Exact URL / Path · same tab
 - [YouTubeToTranscript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/youtube-transcript.html) — Open the current YouTube video in YouTubeToTranscript and request an English transcript.
@@ -166,6 +175,8 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Share via WhatsApp](https://hypercub3.github.io/Bookmarklets/Bookmarklets/whatsapp.html) — Open a WhatsApp draft containing the current page address.
 
 ### Web archives
+- [Archive Comparison](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-comparison.html) — Keep the current page open and look up a Wayback snapshot near a chosen date in a new tab.
+- [Archive Hub](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-hub.html) — Look up or request public snapshots of the current URL with Wayback Machine or Archive.ph.
 - [Wayback History](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wayback.html) — Look up earlier snapshots of the current URL in the Internet Archive. · Versions: Standard / Same tab / Same tab · escaped URL
 - [Save to Wayback](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wayback-save.html) — Open Save Page Now with the current address to request a new snapshot. · Versions: Standard / Same tab
 - [Archive.ph History](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-ph.html) — Look for archived copies of a page or go straight to its most recent snapshot. · Versions: Standard / Newest snapshot
