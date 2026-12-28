@@ -87,6 +87,15 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
 
 ### Copy, print & export
+- [Copy for AI](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-for-ai.html) — Prepare article text and source details as editable Markdown with an estimated token count, entirely in your browser.
+- [Copy Quote with Source](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-quote-with-source.html) — Copy a selected quotation with its page title, URL, author and publication date when available.
+- [Copy Markdown Link](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-markdown-link.html) — Copy a Markdown link using the current page title and address.
+- [Copy All Headings](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-all-headings.html) — Copy visible page headings as a nested Markdown outline.
+- [Copy All Code Blocks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-all-code-blocks.html) — Collect visible code blocks in one Markdown document with code fences.
+- [Copy Table](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-table.html) — Copy an HTML table as tab-separated text for Excel or Google Sheets.
+- [Extract Email Addresses](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-email-addresses.html) — List unique email addresses found in visible page text.
+- [Extract File Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-file-links.html) — Find, filter and export links to PDFs, archives, documents and other downloads.
+- [Copy Page Metadata](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-page-metadata.html) — Copy the page title, author, publication date, description, canonical URL and current address.
 - [Copy Selection](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-markdown.html) — Copy selected content as Markdown, plain text or HTML. · Versions: Markdown / Plain text / HTML
 - [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Remove extra blank lines, redundant spaces, soft hyphens and stray invisible characters from selected text.
 - [Copy Article](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-article.html) — Copy the main article as plain text while filtering out navigation, sidebars and other clutter.
