@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Highlighting</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Highlighting</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/material.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>Material Highlighter</h1>
 <p class="lead">Switch between ten pairs of Material colors according to the page background.</p>
 <div class="config"><label>Version<select id="version" data-version-ids="1,3"><option value="javascript:(function()%7Bvar%20count=0,text;const%20selection=window.getSelection();const%20originalRange=selection.rangeCount%3E0?selection.getRangeAt(0).cloneRange():null;text=selection.toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Dconst%20lightBgHighlights=[%27%23FFCCBC%27,%27%23FFCC80%27,%27%23E6EE9C%27,%27%23DCEDC8%27,%27%23C8E6C9%27,%27%23B2DFDB%27,%27%23B2EBF2%27,%27%23B3E5FC%27,%27%23E1BEE7%27,%27%23F8BBD0%27];const%20darkBgHighlights=[%27%23F4511E%27,%27%23EF6C00%27,%27%23827717%27,%27%23558B2F%27,%27%231B5E20%27,%27%2300796B%27,%27%2300838F%27,%27%2301579B%27,%27%23512DA8%27,%27%23AD1457%27];function%20isDarkBackground(element)%7Btry%7Blet%20bgColor=window.getComputedStyle(element).backgroundColor;let%20currentElement=element;while((bgColor===%27transparent%27%7C%7CbgColor===%27rgba(0,%200,%200,%200)%27)%26%26currentElement.parentElement%26%26currentElement.tagName!==%27HTML%27)%7BcurrentElement=currentElement.parentElement;bgColor=window.getComputedStyle(currentElement).backgroundColor;%7Dif(bgColor===%27transparent%27%7C%7CbgColor===%27rgba(0,%200,%200,%200)%27%7C%7C!bgColor)return%20false;const%20rgb=bgColor.match(/%5Cd%2B/g);if(!rgb)return%20false;const%20brightness=(parseInt(rgb[0])*299%2BparseInt(rgb[1])*587%2BparseInt(rgb[2])*114)/1000;return%20brightness%3C128;%7Dcatch(e)%7Bconsole.error(%27Error%20in%20background%20detection:%27,e);return%20false;%7D%7Dlet%20selectedNode=selection.anchorNode;const%20isDark=isDarkBackground(selectedNode?selectedNode.parentElement:document.body);const%20highlights=isDark?darkBgHighlights:lightBgHighlights;const%20existingHighlights=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(text)%7D%22]%60);existingHighlights.forEach(highlight=%3E%7Bconst%20parent=highlight.parentNode;const%20textNode=document.createTextNode(highlight.textContent);parent.replaceChild(textNode,highlight);parent.normalize();%7D);const%20currentHighlights=document.querySelectorAll(%27span[data-highlight-term]%27);const%20activeColors=new%20Set();currentHighlights.forEach(highlight=%3E%7Bif(highlight.getAttribute(%27data-highlight-term%27)!==text)%7BactiveColors.add(highlight.style.backgroundColor);%7D%7D);function%20rgbToHex(rgb)%7Btry%7Bif(rgb.startsWith(%27%23%27))return%20rgb;const%20values=rgb.match(/%5Cd%2B/g);if(!values)return%20%27%23000000%27;return%20%27%23%27%2Bvalues.map(x=%3E%7Bconst%20hex=parseInt(x).toString(16);return%20hex.length===1?%270%27%2Bhex:hex;%7D).join(%27%27);%7Dcatch(e)%7Breturn%20%27%23000000%27;%7D%7Dconst%20usedColors=Array.from(activeColors).map(rgbToHex);const%20availableColors=highlights.filter(color=%3E!usedColors.includes(color));const%20highlightColor=availableColors.length%3E0?availableColors[Math.floor(Math.random()*availableColors.length)]:highlights[Math.floor(Math.random()*highlights.length)];function%20getTextColor(bgColor)%7Btry%7Bconst%20hex=bgColor.replace(%27%23%27,%27%27);const%20r=parseInt(hex.substr(0,2),16);const%20g=parseInt(hex.substr(2,2),16);const%20b=parseInt(hex.substr(4,2),16);const%20brightness=(r*299%2Bg*587%2Bb*114)/1000;return%20brightness%3E128?%27%23000000%27:%27%23FFFFFF%27;%7Dcatch(e)%7Breturn%20isDark?%27%23FFFFFF%27:%27%23000000%27;%7D%7Dfunction%20searchWithinNode(node,searchText,len,color)%7Btry%7Bif(!node%7C%7C!node.textContent%7C%7Cnode.textContent.trim()===%27%27)%7Breturn%200;%7Dvar%20pos,skip=0;if(node.nodeType===3)%7Bconst%20nodeText=node.data.toUpperCase();searchText=searchText.toUpperCase();pos=nodeText.indexOf(searchText);if(pos%3E=0)%7Bconst%20spannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=color;spannode.style.color=getTextColor(color);spannode.setAttribute(%27data-highlight-term%27,text);const%20middlebit=node.splitText(pos);const%20endbit=middlebit.splitText(len);const%20middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);count%2B%2B;skip=1;%7D%7Delse%20if(node.nodeType===1%26%26node.childNodes%26%26!/(script%7Cstyle%7Ctextarea)/i.test(node.tagName))%7Bfor(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)%7Bi%2B=searchWithinNode(node.childNodes[i],searchText,len,color);%7D%7Dreturn%20skip;%7Dcatch(e)%7Bconsole.error(%27Error%20in%20searchWithinNode:%27,e);return%200;%7D%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text,text.length,highlightColor);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;if(originalRange)%7Bselection.removeAllRanges();selection.addRange(originalRange);%7D%7D)();">Standard</option><option value="javascript:(function()%7Bvar%20count=0,text;const%20selection=window.getSelection(),originalRange=selection.rangeCount%3E0?selection.getRangeAt(0).cloneRange():null;text=selection.toString().trim();if(text==null%7C%7Ctext.length==0)%7Btext=prompt(%22Search%20phrase:%22,%22%22);if(text==null%7C%7Ctext.length==0)return;%7Dconst%20lightBgHighlights=[%27%23E0E0E0%27,%27%23CFD8DC%27,%27%23D7CCC8%27,%27%23FFCCBC%27,%27%23FFCC80%27,%27%23E6EE9C%27,%27%23DCEDC8%27,%27%23C8E6C9%27,%27%23B2DFDB%27,%27%23B2EBF2%27,%27%23B3E5FC%27,%27%23E1BEE7%27,%27%23FCE4EC%27],darkBgHighlights=[%27%23616161%27,%27%23455A64%27,%27%235D4037%27,%27%23BF360C%27,%27%23E65100%27,%27%23827717%27,%27%23558B2F%27,%27%231B5E20%27,%27%2300796B%27,%27%2300838F%27,%27%2301579B%27,%27%23512DA8%27,%27%23AD1457%27];function%20isDarkBackground(element)%7Btry%7Blet%20bgColor=window.getComputedStyle(element).backgroundColor,currentElement=element;while((bgColor===%27transparent%27%7C%7CbgColor===%27rgba(0,%200,%200,%200)%27)%26%26currentElement.parentElement%26%26currentElement.tagName!==%27HTML%27)%7BcurrentElement=currentElement.parentElement;bgColor=window.getComputedStyle(currentElement).backgroundColor;%7Dif(bgColor===%27transparent%27%7C%7CbgColor===%27rgba(0,%200,%200,%200)%27%7C%7C!bgColor)return%20false;const%20rgb=bgColor.match(/%5Cd%2B/g);if(!rgb)return%20false;const%20brightness=(parseInt(rgb[0])*299%2BparseInt(rgb[1])*587%2BparseInt(rgb[2])*114)/1000;return%20brightness%3C128;%7Dcatch(e)%7Bconsole.error(%27Error%20in%20background%20detection:%27,e);return%20false;%7D%7Dlet%20selectedNode=selection.anchorNode;const%20isDark=isDarkBackground(selectedNode?selectedNode.parentElement:document.body),highlights=isDark?darkBgHighlights:lightBgHighlights;const%20existingHighlights=document.querySelectorAll(%60span[data-highlight-term=%22%24%7BCSS.escape(text)%7D%22]%60);existingHighlights.forEach(highlight=%3E%7Bconst%20parent=highlight.parentNode,textNode=document.createTextNode(highlight.textContent);parent.replaceChild(textNode,highlight);parent.normalize();%7D);const%20currentHighlights=document.querySelectorAll(%27span[data-highlight-term]%27),activeColors=new%20Set();currentHighlights.forEach(highlight=%3E%7Bif(highlight.getAttribute(%27data-highlight-term%27)!==text)activeColors.add(highlight.style.backgroundColor);%7D);function%20rgbToHex(rgb)%7Btry%7Bif(rgb.startsWith(%27%23%27))return%20rgb;const%20values=rgb.match(/%5Cd%2B/g);if(!values)return%20%27%23000000%27;return%20%27%23%27%2Bvalues.map(x=%3E%7Bconst%20hex=parseInt(x).toString(16);return%20hex.length===1?%270%27%2Bhex:hex;%7D).join(%27%27);%7Dcatch(e)%7Breturn%20%27%23000000%27;%7D%7Dconst%20usedColors=Array.from(activeColors).map(rgbToHex),availableColors=highlights.filter(color=%3E!usedColors.includes(color));const%20highlightColor=availableColors.length%3E0?availableColors[Math.floor(Math.random()*availableColors.length)]:highlights[Math.floor(Math.random()*highlights.length)];function%20getTextColor(bgColor)%7Btry%7Bconst%20hex=bgColor.replace(%27%23%27,%27%27),r=parseInt(hex.substr(0,2),16),g=parseInt(hex.substr(2,2),16),b=parseInt(hex.substr(4,2),16),brightness=(r*299%2Bg*587%2Bb*114)/1000;return%20brightness%3E128?%27%23000000%27:%27%23FFFFFF%27;%7Dcatch(e)%7Breturn%20isDark?%27%23FFFFFF%27:%27%23000000%27;%7D%7Dfunction%20searchWithinNode(node,searchText,len,color)%7Btry%7Bif(!node%7C%7C!node.textContent%7C%7Cnode.textContent.trim()===%27%27)return%200;var%20pos,skip=0;if(node.nodeType===3)%7Bconst%20nodeText=node.data.toUpperCase();searchText=searchText.toUpperCase();pos=nodeText.indexOf(searchText);if(pos%3E=0)%7Bconst%20spannode=document.createElement(%22SPAN%22);spannode.style.backgroundColor=color;spannode.style.color=getTextColor(color);spannode.setAttribute(%27data-highlight-term%27,text);const%20middlebit=node.splitText(pos),endbit=middlebit.splitText(len),middleclone=middlebit.cloneNode(true);spannode.appendChild(middleclone);middlebit.parentNode.replaceChild(spannode,middlebit);count%2B%2B;skip=1;%7D%7Delse%20if(node.nodeType===1%26%26node.childNodes%26%26!/(script%7Cstyle%7Ctextarea)/i.test(node.tagName))%7Bfor(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)%7Bi%2B=searchWithinNode(node.childNodes[i],searchText,len,color);%7D%7Dreturn%20skip;%7Dcatch(e)%7Bconsole.error(%27Error%20in%20searchWithinNode:%27,e);return%200;%7D%7Dwindow.status=%22Searching%20for%20%27%22%2Btext%2B%22%27...%22;searchWithinNode(document.body,text,text.length,highlightColor);window.status=%22Found%20%22%2Bcount%2B%22%20occurrence%22%2B(count==1?%22%22:%22s%22)%2B%22%20of%20%27%22%2Btext%2B%22%27.%22;if(originalRange)%7Bselection.removeAllRanges();selection.addRange(originalRange);%7D%7D)();">Early Material build</option></select></label></div>

@@ -1,0 +1,7 @@
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }

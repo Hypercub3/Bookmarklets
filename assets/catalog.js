@@ -59,7 +59,14 @@
     }));
   }
 
+  const storageKey = 'hypercub3.bookmarklets.favorites.v1';
+  const aliases = new Map([['Bookmarklets/highlight-yellow.html','Bookmarklets/simple-highlighters.html']]);
+  for (const [old, [target]] of Object.entries(merged))
+    aliases.set('Bookmarklets/'+old+'.html', 'Bookmarklets/'+target+'.html');
+
   if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
+    parse.storageKey = storageKey;
+    parse.aliases = aliases;
     module.exports = parse;
     module.exports.merged = merged;
     module.exports.visibleGroups = visibleGroups;
@@ -79,17 +86,13 @@
     category: section.querySelector('h2').textContent,
     rows: [...section.querySelectorAll('a')].map(a => JSON.parse(a.dataset.item))
   }));
-  const storageKey = 'hypercub3.bookmarklets.favorites.v1';
   let category = '', view = 'all';
   function loadFavorites() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (Array.isArray(saved)) {
         const paths = new Set(saved.filter(path => typeof path === 'string'));
-        if (paths.delete('Bookmarklets/highlight-yellow.html')) paths.add('Bookmarklets/simple-highlighters.html');
-        for (const [old, [target]] of Object.entries(merged)) {
-          if (paths.delete("Bookmarklets/"+old+".html")) paths.add("Bookmarklets/"+target+".html");
-        }
+        for (const [old, target] of aliases) if (paths.delete(old)) paths.add(target);
         return paths;
       }
     } catch {
@@ -98,6 +101,12 @@
     return new Set();
   }
   let favorites = loadFavorites();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      favorites = loadFavorites();
+      draw();
+    }
+  });
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) {
       favorites = loadFavorites();

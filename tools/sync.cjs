@@ -14,6 +14,27 @@ if (body.match(/^\s*[-*] /gm)?.length !== groups.flatMap(g=>g.rows).length)
 
 const style = read('assets/install.css').trimEnd();
 const script = read('assets/install.js').trimEnd();
+const favoriteStyle = read('assets/favorite.css').trimEnd();
+const favoriteScript = read('assets/favorite.js').trimEnd();
+// Include custom installers and pass the primary path on to all variants.
+function addFavorite(html, path) {
+  const aliases = [...parse.aliases].filter(([,target]) => target === path).map(([old]) => old);
+  const badge = html.match(/<span class="badge">[^<]*<\/span>/)?.[0];
+  if (!badge) throw Error('Missing badge in '+path);
+  const block = `<style data-favorite>
+${favoriteStyle}
+</style>
+<div class="installer-tools">
+  ${badge}
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="${parse.storageKey}" data-path="${path}" data-aliases="${aliases.join(' ')}"></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+${favoriteScript}
+</script>`;
+  return html.replace(/<style data-favorite>[^]*?<\/script>|<span class="badge">[^<]*<\/span>/, () => block);
+}
+
 const descriptions = require('./versions.json');
 fs.mkdirSync(path.join(root,'Versions'),{recursive:true});
 
@@ -129,7 +150,7 @@ for (const {category, rows, hidden} of groups) {
   for (const item of rows) {
     const {path, title, desc, mark} = item;
     const original = read(path);
-    let html = syncDetails(original, item, category);
+    let html = addFavorite(syncDetails(original, item, category), path);
     if (html.includes('<style data-installer>')) {
       const embedded = html
         .replace(/<style data-installer>[^]*?<\/style>/, () => '<style data-installer>\n'+style+'\n</style>')

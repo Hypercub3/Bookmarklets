@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Search &amp; research</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Search &amp; research</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/word-frequency.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>Word Frequency</h1>
 <p class="lead">Rank the 100 most frequent words in the article with an editable list of ignored words.</p>
 <div class="config"></div>

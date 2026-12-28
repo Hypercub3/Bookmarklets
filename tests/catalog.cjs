@@ -1,6 +1,6 @@
 // Run with node tests/catalog.cjs. No bookmarklet code is executed.
 const {readFileSync, readdirSync} = require('node:fs');
-const {Script} = require('node:vm');
+const {Script,runInNewContext} = require('node:vm');
 const assert = require('node:assert/strict');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const unescape = s => s.replaceAll('&#x27;',"'").replaceAll('&quot;','"')
@@ -93,6 +93,39 @@ assert.deepEqual(rows.map(item=>item.path).sort().join('\n'),readdirSync('Bookma
 const unique = new Map();
 let count = 0;
 const categories = new Map(sections.flatMap(group => group.rows.map(row => [row.path,group.category])));
+function checkFavorite(html,path) {
+  assert.equal(html.split('id="favorite"').length,2,path);
+  const [,key,primary,aliases] = html.match(/id="favorite"[^>]*data-key="([^"]+)" data-path="([^"]+)" data-aliases="([^"]*)"/);
+  assert.equal(primary,path);
+  assert.equal(key,parse.storageKey);
+  const script = html.match(/<script data-favorite>\n([^]*?)\n<\/script>/)[1];
+  assert.equal(script,read('assets/favorite.js').trimEnd(),path);
+  const events = {};
+  const button = {
+    dataset:{key,path,aliases},
+    setAttribute(k,v){this[k]=v}, getAttribute(k){return this[k]},
+    addEventListener(k,f){this[k]=f}
+  };
+  let saved = ['other.html'];
+  const localStorage = {
+    getItem(k){assert.equal(k,key);return JSON.stringify(saved)},
+    setItem(k,v){assert.equal(k,key);saved=JSON.parse(v)}
+  };
+  const document = {getElementById:id=>id==='favorite'?button:{}};
+  runInNewContext(script,{document,localStorage,window:{addEventListener(k,f){events[k]=f}}});
+  assert.equal(button['aria-pressed'],'false');
+  button.click();
+  assert.deepEqual(saved,['other.html',path]);
+  assert.equal(button['aria-pressed'],'true');
+  saved = ['other.html'];
+  events.storage({key});
+  assert.equal(button['aria-pressed'],'false');
+  saved.push(aliases.split(' ')[0] || path);
+  events.pageshow();
+  assert.equal(button['aria-pressed'],'true');
+  button.click();
+  assert.deepEqual(saved,['other.html']);
+}
 function checkDetails(file, html, category, title, desc) {
   const field = pattern => unescape(html.match(pattern)?.[1] ?? '');
   assert.equal(field(/<title>([^<]*)</), title+' \u00b7 Bookmarklets',file);
@@ -104,6 +137,7 @@ function checkDetails(file, html, category, title, desc) {
 }
 for (const item of rows) {
   const html = read(item.path);
+  checkFavorite(html,item.path);
   checkDetails(item.path,html,categories.get(item.path),item.title,item.desc);
   const options = [...html.matchAll(/<option value="(javascript:[^"]+)">/g)].map(m => m[1]);
   const href = html.match(/(?:href|data-template)="(javascript:[^"]+)"/)?.[1];
@@ -133,7 +167,6 @@ for (const item of rows) {
 }
 console.log(sections.length+' categories, '+rows.length+' pages, '+count+' bookmark URLs and '+rows.filter(r=>r.mark).length+' recommendations verified.');
 
-const {runInNewContext} = require('node:vm');
 // Exercise the installer UI without running page-changing bookmarklets.
 async function checkInstaller(file, html, urls) {
   const nodes = {};
@@ -217,6 +250,7 @@ async function checkPages(){
       const slug = path.slice('Bookmarklets/'.length,-5);
       const note = i ? require('../tools/versions.json')[slug][i-1]
         : unescape(html.match(/data-default-description="([^"]+)"/)?.[1] ?? '') || desc;
+      checkFavorite(page,path);
       checkDetails(file,page,categories.get(path),title+' \u00b7 '+labels[i],note);
       assert(!page.includes('<select') && page.includes('href="../'+path+'"'),file);
       assert.equal(page.match(/(?:href|data-template)="(javascript:[^"]+)"/)[1],options[i],file);

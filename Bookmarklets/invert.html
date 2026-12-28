@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Display &amp; editing</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Display &amp; editing</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/invert.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>Smart Invert</h1>
 <p class="lead">Invert page colors while keeping most pictures and videos in their original colors.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bfunction%20toggleGrayScale(doc)%7Bconst%20existingStyle=doc.querySelector(%27style[data-grayscale]%27);if(existingStyle)%7BexistingStyle.remove();%7Delse%7Bconst%20style=doc.createElement(%27style%27);style.setAttribute(%27data-grayscale%27,%27true%27);doc.head.appendChild(style);const%20sheet=style.sheet;sheet.insertRule(%27body%20%7B%20filter:%20invert(100%25);%20%7D%27,0);sheet.insertRule(%27img,%20svg,%20figure,%20video%20%7B%20filter:%20invert(100%25);%20%7D%27,0);%7D%7DtoggleGrayScale(document);const%20iframes=document.querySelectorAll(%27iframe%27);Array.from(iframes).forEach(iframe=%3E%7Btry%7BtoggleGrayScale(iframe.contentWindow.document);%7Dcatch(e)%7Bconsole.warn(%27Could%20not%20access%20iframe:%27,e);%7D%7D);%7D)();">Standard</option><option value="javascript:(function()%7Bfunction%20grayScale(e)%7Bvar%20r,a=e.createElement(%22style%22);e.head.appendChild(a),(r=a.sheet).insertRule(%22body%20%7Bfilter:invert(100%25);%7D%22,0),r.insertRule(%22img,svg,figure,video%7Bfilter:invert(100%25);%7D%22,0)%7DgrayScale(document);var%20iframes=document.querySelectorAll(%22iframe%22);Array.from(iframes).forEach(e=%3E%7BgrayScale(e.contentWindow.document)%7D)%7D)()">Original · one-way</option></select></label></div>

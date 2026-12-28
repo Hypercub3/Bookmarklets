@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Links &amp; page details</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Links &amp; page details</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/list-links.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>List Links</h1>
 <p class="lead">Open a numbered list of the page’s links in a separate window. Hover to see the original link text.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:var%20a=%27%27;for(var%20ln=0;ln%3Cdocument.links.length;ln%2B%2B)%7Bvar%20lk=document.links[ln];a%2B=ln%2B%22:%20%3Ca%20href=%27%22%2Blk%2B%22%27%20title=%27%22%2Blk.text%2B%22%27%3E%22%2Blk%2B%22%3C/a%3E%3Cbr%3E%5Cn%22;%7Dw=window.open(%27%27,%27Links%27,%27scrollbars,resizable,width=800,height=%27%2Bscreen.availHeight);w.document.write(a);">Standard</option><option value="javascript:var%20a=%27%27;for(var%20ln=0;ln%3Cdocument.links.length;ln%2B%2B)%7Bvar%20lk=document.links[ln];a%2B=ln%2B%27:%20%3Ca%20href=%5C%27%27%2Blk%2B%27%5C%27%20title=%5C%27%27%2Blk.text%2B%27%5C%27%3E%27%2Blk%2B%27%3C/a%3E%3Cbr%3E%5Cn%27;%7Dw=window.open(%27%27,%27Links%27,%27scrollbars,resizable,width=400,height=600%27);w.document.write(a);">Compact · 400 × 600</option></select></label></div>

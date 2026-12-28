@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Highlighting</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Highlighting</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/black-palettes.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>Black Text Palettes</h1>
 <p class="lead">Shuffle a palette of background colors while keeping the highlighted text black.</p>
 <div class="config"><label>Version<select id="version" data-version-ids="3,5"><option value="javascript:(function()%7Bvar%20styleId=%22myHighlightTermGlobalStyle%22;if(!document.getElementById(styleId))%7Bvar%20style=document.createElement(%22style%22);style.id=styleId,style.type=%22text/css%22,style.appendChild(document.createTextNode(%22[data-highlight-term]%20%7B%20color:%20black%20!important;%20%7D%22)),document.head.appendChild(style)%7Dvar%20highlighters=[%27%23B2EBF2%27,%27%23FFCCBC%27,%27%23C8E6C9%27,%27%23E1BEE7%27,%27%23FFF59D%27,%27%23B3E5FC%27,%27%23F8BBD0%27,%27%23C5CAE9%27];function%20shuffle(array)%7Bfor(var%20i=array.length-1;i%3E0;i--)%7Bvar%20j=Math.floor(Math.random()*(i%2B1));[array[i],array[j]]=[array[j],array[i]]%7Dreturn%20array%7Dwindow.myHighlightMapping%7C%7C(window.myHighlightMapping=%7B%7D),window.myHighlightPalette%7C%7C(window.myHighlightPalette=highlighters),window.myHighlightColorCycle%7C%7C(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice()));var%20selection=window.getSelection().toString().trim(),term=selection%7C%7Cprompt(%22Enter%20text%20to%20highlight:%22);if(term)%7Bfunction%20getNextColor()%7Breturn%200===window.myHighlightColorCycle.length%26%26(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice())),window.myHighlightColorCycle.shift()%7Dfunction%20escapeRegExp(string)%7Breturn%20string.replace(/[.*%2B?%5E%24%7B%7D()%7C[%5C]%5C%5C]/g,%22%5C%5C%24%26%22)%7Dvar%20newColor=getNextColor();window.myHighlightMapping[term]=newColor,function(term,color)%7Bvar%20safeTerm=%22undefined%22!=typeof%20CSS%26%26CSS.escape?CSS.escape(term):term.replace(/%27/g,%22%5C%5C%27%22);document.querySelectorAll(%27span[data-highlight-term=%22%27%2BsafeTerm%2B%27%22]%27).forEach(function(span)%7Bspan.style.backgroundColor=color%7D)%7D(term,newColor);!function%20highlightTerm(node,term,color)%7Bif(3===node.nodeType%26%26!function%20isInsideHighlight(node)%7Bfor(;node.parentNode;)%7Bif((node=node.parentNode).nodeType===1%26%26node.hasAttribute(%22data-highlight-term%22))return!0%7Dreturn!1%7D(node))%7Bvar%20regex=new%20RegExp(escapeRegExp(term),%22gi%22);if(regex.test(node.data))%7Bvar%20span=document.createElement(%22span%22);span.innerHTML=node.data.replace(regex,function(match)%7Breturn%27%3Cspan%20data-highlight-term=%22%27%2Bterm%2B%27%22%20style=%22background-color:%27%2Bcolor%2B%27;%22%3E%27%2Bmatch%2B%22%3C/span%3E%22%7D),node.parentNode.replaceChild(span,node)%7D%7Delse%20if(1===node.nodeType%26%26!/(script%7Cstyle%7Ctextarea%7Cnoscript)/i.test(node.tagName))for(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)highlightTerm(node.childNodes[i],term,color)%7D(document.body,term,newColor)%7D%7D)();">Palette 2 · no grays</option><option value="javascript:(function()%7Bvar%20styleId=%22myHighlightTermGlobalStyle%22;if(!document.getElementById(styleId))%7Bvar%20style=document.createElement(%22style%22);style.id=styleId,style.type=%22text/css%22,style.appendChild(document.createTextNode(%22[data-highlight-term]%20%7B%20color:%20black%20!important;%20%7D%22)),document.head.appendChild(style)%7Dvar%20defaultPalette=[%22%23FFFF99%22,%22%2399CCFF%22,%22%2399FF99%22,%22%23FFCC99%22,%22%23FF99CC%22,%22%23CC99FF%22,%22%2399FFCC%22,%22%23FFB3E6%22,%22%23FFE6E6%22,%22%23E6FFB3%22,%22%23B3FFFF%22,%22%23E6B3FF%22,%22%23FFEBB3%22,%22%23B3E6FF%22];function%20shuffle(array)%7Bfor(var%20i=array.length-1;i%3E0;i--)%7Bvar%20j=Math.floor(Math.random()*(i%2B1));[array[i],array[j]]=[array[j],array[i]]%7Dreturn%20array%7Dwindow.myHighlightMapping%7C%7C(window.myHighlightMapping=%7B%7D),window.myHighlightPalette%7C%7C(window.myHighlightPalette=defaultPalette),window.myHighlightColorCycle%7C%7C(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice()));var%20selection=window.getSelection().toString().trim(),term=selection%7C%7Cprompt(%22Enter%20text%20to%20highlight:%22);if(term)%7Bfunction%20getNextColor()%7Breturn%200===window.myHighlightColorCycle.length%26%26(window.myHighlightColorCycle=shuffle(window.myHighlightPalette.slice())),window.myHighlightColorCycle.shift()%7Dfunction%20escapeRegExp(string)%7Breturn%20string.replace(/[.*%2B?%5E%24%7B%7D()%7C[%5C]%5C%5C]/g,%22%5C%5C%24%26%22)%7Dvar%20newColor=getNextColor();window.myHighlightMapping[term]=newColor,function(term,color)%7Bvar%20safeTerm=%22undefined%22!=typeof%20CSS%26%26CSS.escape?CSS.escape(term):term.replace(/%27/g,%22%5C%5C%27%22);document.querySelectorAll(%27span[data-highlight-term=%22%27%2BsafeTerm%2B%27%22]%27).forEach(function(span)%7Bspan.style.backgroundColor=color%7D)%7D(term,newColor);!function%20highlightTerm(node,term,color)%7Bif(3===node.nodeType%26%26!function%20isInsideHighlight(node)%7Bfor(;node.parentNode;)%7Bif((node=node.parentNode).nodeType===1%26%26node.hasAttribute(%22data-highlight-term%22))return!0%7Dreturn!1%7D(node))%7Bvar%20regex=new%20RegExp(escapeRegExp(term),%22gi%22);if(regex.test(node.data))%7Bvar%20span=document.createElement(%22span%22);span.innerHTML=node.data.replace(regex,function(match)%7Breturn%27%3Cspan%20data-highlight-term=%22%27%2Bterm%2B%27%22%20style=%22background-color:%27%2Bcolor%2B%27;%22%3E%27%2Bmatch%2B%22%3C/span%3E%22%7D),node.parentNode.replaceChild(span,node)%7D%7Delse%20if(1===node.nodeType%26%26!/(script%7Cstyle%7Ctextarea%7Cnoscript)/i.test(node.tagName))for(var%20i=0;i%3Cnode.childNodes.length;i%2B%2B)highlightTerm(node.childNodes[i],term,color)%7D(document.body,term,newColor)%7D%7D)();">Original large palette</option></select></label></div>

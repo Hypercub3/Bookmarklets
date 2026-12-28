@@ -227,7 +227,63 @@ footer{color:#475569}
 <main class="container">
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
-<span class="badge">Reading &amp; navigation</span>
+<style data-favorite>
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools .badge { margin:0 }
+#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
+#favorite:hover { border-color:currentColor }
+#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
+#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+</style>
+<div class="installer-tools">
+  <span class="badge">Reading &amp; navigation</span>
+  <button type="button" hidden id="favorite" aria-label="My Favorites" data-key="hypercub3.bookmarklets.favorites.v1" data-path="Bookmarklets/auto-scroll.html" data-aliases=""></button>
+</div>
+<small id="favorite-note" role="status"></small>
+<script data-favorite>
+(() => {
+  const button = document.getElementById('favorite');
+  const note = document.getElementById('favorite-note');
+  const {key, path, aliases} = button.dataset;
+  const paths = [path, ...aliases.split(' ').filter(Boolean)];
+  function read() {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (!Array.isArray(saved)) throw Error('Invalid favorites');
+    return new Set(saved);
+  }
+  function refresh() {
+    try {
+      const saved = read();
+      const active = paths.some(p => saved.has(p));
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '★ In My Favorites' : '☆ Add to My Favorites';
+      button.title = active ? 'Remove from My Favorites in this browser' : 'Save privately in this browser';
+      note.textContent = '';
+      button.hidden = false;
+    } catch {
+      button.hidden = true;
+      note.textContent = 'My Favorites is unavailable in this browser.';
+    }
+  }
+  button.addEventListener('click', () => {
+    try {
+      const saved = read();
+      for (const p of paths) saved.delete(p);
+      if (button.getAttribute('aria-pressed') !== 'true') saved.add(path);
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      refresh();
+    } catch {
+      note.textContent = 'Could not save this change in your browser.';
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
+</script>
 <h1>Auto-Scroll</h1>
 <p class="lead">Scroll down 500 pixels at a time while a long page loads more results. Run again to stop.</p>
 <div class="config"><label>Version<select id="version"><option value="javascript:(function()%7Bconst%20config=%7BscrollStep:500,scrollDelay:1000,loadDelay:2000,maxScrolls:200,maxAttempts:20,bottomThreshold:100,checkDelay:500%7D;if(window._autoScrolling)%7Bwindow._stopAutoScroll(%22Toggle%20off%22);return%7Dwindow._autoScrolling=!0;window._lastHeight=document.documentElement.scrollHeight;window._attempts=0;window._totalScrolls=0;window._timeoutId=null;window._stopAutoScroll=function(t)%7Bwindow._autoScrolling=!1;window._timeoutId%26%26clearTimeout(window._timeoutId);console.log(%60Scrolling%20stopped:%20%24%7Bt%7D%5CnTotal%20scrolls:%20%24%7Bwindow._totalScrolls%7D%60)%7D;function%20t()%7Bif(!window._autoScrolling)return;const%20e=document.documentElement.scrollHeight;window.scrollBy(0,config.scrollStep);window._totalScrolls%2B%2B;if(window._totalScrolls%3E=config.maxScrolls)%7Bwindow._stopAutoScroll(%22Maximum%20scroll%20limit%20reached%22);return%7Dwindow._timeoutId=setTimeout(()=%3E%7Bif(!window._autoScrolling)return;const%20n=document.documentElement.scrollHeight;if(n%3Ee%7C%7Cn%3Ewindow._lastHeight)%7Bwindow._lastHeight=n;window._attempts=0;window._timeoutId=setTimeout(t,config.scrollDelay)%7Delse%7Bwindow._attempts%2B%2B;if(window._attempts%3Cconfig.maxAttempts)%7Bwindow._timeoutId=setTimeout(t,config.loadDelay)%7Delse%20if(window.innerHeight%2Bwindow.pageYOffset%3E=document.documentElement.scrollHeight-config.bottomThreshold)%7Bwindow._stopAutoScroll(%22Reached%20end%20of%20page%22)%7Delse%7Bwindow._attempts=0;window._timeoutId=setTimeout(t,config.scrollDelay)%7D%7D%7D,config.checkDelay)%7Dt()%7D)();">Standard</option><option value="javascript:(function()%7Blet%20lastElementCount=0;let%20attempts=0;let%20totalScrolls=0;let%20isScrolling=true;let%20timeoutId=null;const%20maxAttempts=20;const%20maxScrolls=200;const%20scrollStep=500;const%20scrollDelay=1000;const%20loadDelay=2000;function%20getElementCount()%7Breturn%20document.getElementsByTagName(%27*%27).length;%7Dfunction%20scrollDown()%7Bwindow.scrollBy(0,scrollStep);totalScrolls%2B%2B;%7Dfunction%20stopScrolling(reason)%7BisScrolling=false;if(timeoutId)%7BclearTimeout(timeoutId);%7Dconsole.log(%60Scrolling%20stopped:%20%24%7Breason%7D%5CnTotal%20scrolls:%20%24%7BtotalScrolls%7D%60);stopButton.remove();%7Dfunction%20checkAndScroll()%7Bif(!isScrolling)return;if(totalScrolls%3E=maxScrolls)%7BstopScrolling(%22Maximum%20scroll%20limit%20reached.%22);return;%7Dconst%20currentElementCount=getElementCount();if(currentElementCount%3ElastElementCount)%7BlastElementCount=currentElementCount;attempts=0;scrollDown();timeoutId=setTimeout(checkAndScroll,scrollDelay);%7Delse%7Battempts%2B%2B;if(window.innerHeight%2Bwindow.pageYOffset%3E=document.body.offsetHeight-50)%7Bif(attempts%3CmaxAttempts)%7BtimeoutId=setTimeout(checkAndScroll,loadDelay);%7Delse%7BstopScrolling(%22No%20more%20results%20loaded%20after%20multiple%20attempts.%22);%7D%7Delse%7BscrollDown();timeoutId=setTimeout(checkAndScroll,scrollDelay);%7D%7D%7Dconst%20stopButton=document.createElement(%27button%27);stopButton.textContent=%27Stop%20Auto-Scroll%27;stopButton.style.cssText=%27position:fixed;top:10px;right:10px;z-index:10000;padding:10px;%27;stopButton.onclick=function()%7BstopScrolling(%22Manually%20stopped%20by%20user.%22);%7D;document.body.appendChild(stopButton);scrollDown();timeoutId=setTimeout(checkAndScroll,loadDelay);%7D)();">Stop button · quiet</option><option value="javascript:(function()%7Blet%20t=0,e=0,n=0,o=!0,l=null;const%20i=20,s=200,c=500,r=1e3,a=2e3;function%20d()%7Breturn%20document.getElementsByTagName(%22*%22).length%7Dfunction%20u()%7Bwindow.scrollBy(0,c),n%2B%2B%7Dfunction%20f(t)%7Bo=!1,l%26%26clearTimeout(l);const%20i=%60Scrolling%20stopped:%20%24%7Bt%7D%5CnTotal%20scrolls:%20%24%7Bn%7D%60;alert(i),m.remove()%7Dfunction%20p()%7Bif(!o)return;if(n%3E=s)%7Bf(%22Maximum%20scroll%20limit%20reached.%22);return%7Dconst%20c=d();c%3Et?(t=c,e=0,u(),l=setTimeout(p,r)):(e%2B%2B,window.innerHeight%2Bwindow.pageYOffset%3E=document.body.offsetHeight-50?e%3Ci?l=setTimeout(p,a):f(%22No%20more%20results%20loaded%20after%20multiple%20attempts.%22):(u(),l=setTimeout(p,r)))%7Dconst%20m=document.createElement(%22button%22);m.textContent=%22Stop%20Auto-Scroll%22,m.style.cssText=%22position:fixed;top:10px;right:10px;z-index:10000;padding:10px;%22,m.onclick=function()%7Bf(%22Manually%20stopped%20by%20user.%22)%7D,document.body.appendChild(m),u(),l=setTimeout(p,a)%7D)();">Stop button · show summary</option><option value="javascript:(function()%7Blet%20lastElementCount=0;let%20attempts=0;let%20totalScrolls=0;let%20isScrolling=true;let%20timeoutId=null;const%20maxAttempts=20;const%20maxScrolls=400;const%20scrollStep=200;const%20scrollDelay=500;const%20loadDelay=2000;function%20getElementCount()%7Breturn%20document.getElementsByTagName(%27*%27).length;%7Dfunction%20scrollDown()%7Bwindow.scrollBy(0,scrollStep);totalScrolls%2B%2B;%7Dfunction%20stopScrolling(reason)%7BisScrolling=false;if(timeoutId)%7BclearTimeout(timeoutId);%7Dconsole.log(%60Scrolling%20stopped:%20%24%7Breason%7D%5CnTotal%20scrolls:%20%24%7BtotalScrolls%7D%60);stopButton.remove();%7Dfunction%20checkAndScroll()%7Bif(!isScrolling)return;if(totalScrolls%3E=maxScrolls)%7BstopScrolling(%22Maximum%20scroll%20limit%20reached.%22);return;%7Dconst%20currentElementCount=getElementCount();if(currentElementCount%3ElastElementCount)%7BlastElementCount=currentElementCount;attempts=0;scrollDown();timeoutId=setTimeout(checkAndScroll,scrollDelay);%7Delse%7Battempts%2B%2B;if(window.innerHeight%2Bwindow.pageYOffset%3E=document.body.offsetHeight-50)%7Bif(attempts%3CmaxAttempts)%7BtimeoutId=setTimeout(checkAndScroll,loadDelay);%7Delse%7BstopScrolling(%22No%20more%20results%20loaded%20after%20multiple%20attempts.%22);%7D%7Delse%7BscrollDown();timeoutId=setTimeout(checkAndScroll,scrollDelay);%7D%7D%7Dconst%20stopButton=document.createElement(%27button%27);stopButton.textContent=%27Stop%20Auto-Scroll%27;stopButton.style.cssText=%27position:fixed;top:10px;right:10px;z-index:10000;padding:10px;%27;stopButton.onclick=function()%7BstopScrolling(%22Manually%20stopped%20by%20user.%22);%7D;document.body.appendChild(stopButton);scrollDown();timeoutId=setTimeout(checkAndScroll,loadDelay);%7D)();">Stop button · 200 px</option></select></label></div>
