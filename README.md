@@ -75,6 +75,13 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Export Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/export-highlights.html) — Download marked passages in page order as Markdown, HTML, JSON or plain text.
 
 ### Display & editing
+- [Remove Sticky Elements](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-sticky-elements.html) — Temporarily hide fixed and sticky headers, footers and floating widgets.
+- [Restore Scrolling](https://hypercub3.github.io/Bookmarklets/Bookmarklets/restore-scrolling.html) — Re-enable page scrolling when the document remains locked.
+- [Stop Animations](https://hypercub3.github.io/Bookmarklets/Bookmarklets/stop-animations.html) — Pause CSS animations and playing videos and disable transitions while you read.
+- [Wide Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/wide-mode.html) — Widen a narrow reading column with an adjustable maximum width.
+- [Narrow Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/narrow-mode.html) — Center the reading column and adjust its maximum width in character units.
+- [Custom Color Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/custom-color-mode.html) — Choose text, background, link and visited-link colors with a text contrast estimate.
+- [Freeze Page](https://hypercub3.github.io/Bookmarklets/Bookmarklets/freeze-page.html) — Pause supported media and animations and hold the page in place for inspection.
 - [Desktop View](https://hypercub3.github.io/Bookmarklets/Bookmarklets/desktop-view.html) — Try the desktop address of a mobile page. If the address stays the same, request a 1280-pixel layout.
 - [Mobile View](https://hypercub3.github.io/Bookmarklets/Bookmarklets/mobile-view.html) — Try the site’s mobile link or mobile view setting. Otherwise open a narrow window on desktop or reset the viewport on a phone.
 - [Zoom In](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zoom-in.html) — Enlarge the page by 20% each time you use the bookmark.
@@ -108,6 +115,8 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Remove extra blank lines, redundant spaces, soft hyphens and stray invisible characters from selected text.
 - [Copy Article](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-article.html) — Copy the main article as plain text while filtering out navigation, sidebars and other clutter.
 - [Copy Image URLs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-image-urls.html) — Copy unique web addresses for page images, one per line in page order.
+- [Print Links as Footnotes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-links-as-footnotes.html) — Number web links in the print layout and append a list of unique destinations.
+- [Print Without Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-without-images.html) — Hide images, background images and embedded media in the print layout.
 - [Print Selected Sections](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-selected-sections.html) — Combine separate text selections and page blocks in one preview to print or save as a PDF.
 - [PrintWhatYouLike](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-what-you-like.html) — Open the PrintWhatYouLike controls to edit a page before printing.
 - [PrintFriendly](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-friendly.html) — Open PrintFriendly to prepare a simplified copy for printing.
