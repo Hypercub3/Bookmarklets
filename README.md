@@ -30,6 +30,9 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 ### Reading & navigation
 - [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings using a floating, collapsible outline. · Versions: Current / Original v1
 - [Save Reading Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/save-reading-position.html) — Save your place on a page and run again to resume, update or forget it.
+- [Page Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-bookmarks.html) — Save several named places on one page and jump between them.
+- [Collapse by Heading](https://hypercub3.github.io/Bookmarklets/Bookmarklets/collapse-by-heading.html) — Fold and reopen sections under headings, individually or all at once.
+- [Text to Speech](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-to-speech.html) — Listen to selected text or the main article with adjustable voice and speed.
 - [Page Change Detector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-change-detector.html) — Save a text snapshot and compare it on your next visit. See added and removed lines in color.
 - [Sticky Notes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/sticky-notes.html) — Write, color and resize sticky notes. Run again to reopen them on your next visit.
 - [+ Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/auto-scroll.html) — Scroll down 500 pixels at a time while a long page loads more results. Run again to stop. · Versions: Standard / Stop button · quiet / Stop button · show summary / Stop button · 200 px
