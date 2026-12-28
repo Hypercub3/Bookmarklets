@@ -1,4 +1,7 @@
 {
+  "text-anchor": [
+    "Copy a link to selected text using a browser text fragment."
+  ],
   "auto-scroll": [
     "Scroll 500 pixels at a time and stop with a floating button. The final count goes to the console.",
     "Scroll in 500-pixel steps and show an alert with the stop reason and total steps.",

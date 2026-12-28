@@ -112,9 +112,19 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Reuse Link Window](https://hypercub3.github.io/Bookmarklets/Bookmarklets/shared-window.html) — Route all existing links to a single reusable tab or window.
 - [Remove Redirects](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-redirects.html) — Look for embedded destination URLs and replace redirect links with those destinations.
 - [Clean URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clean-url.html) — Copy the current address without common tracking parameters. Optionally update the address bar.
+- [Clean All Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clean-all-links.html) — Remove common tracking parameters from links on the page.
+- [URL Editor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/url-editor.html) — Edit the protocol, host, path, query parameters and fragment of the current URL.
+- [Canonical URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/canonical-url.html) — View, copy or visit the canonical address declared by the page.
+- [External Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/external-links.html) — List unique web links to other hostnames, including subdomains.
+- [Link Collector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-collector.html) — Filter, select and export unique web links from the page.
+- [Highlight External Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-external-links.html) — Color-code external, internal, email and download links.
+- [Reveal Link Destinations](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reveal-link-destinations.html) — Show full web, email and phone addresses beside links.
+- [RSS Feed Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/rss-feed-finder.html) — Find and copy declared RSS, Atom and JSON Feed addresses.
+- [QR Code Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/qr-code-generator.html) — Generate a QR code locally for the current URL and save it as a PNG.
+- [URL Incrementer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/url-incrementer.html) — Increase or decrease a number in the URL and preview the next address.
 - [Shorten with is.gd](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isgd.html) — Send the current URL to is.gd to create a short link.
 - [Heading Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-audit.html) — Inspect the heading outline, flag skipped levels and highlight headings that are hidden or visually hidden.
-- [Text Anchor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-anchor.html) — Enter a short passage to add a text fragment to the current address.
+- [Text Anchor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-anchor.html) — Enter a short passage to add a text fragment to the current address. · Versions: Enter text / Copy Link to Selection
 - [BuiltWith Lookup](https://hypercub3.github.io/Bookmarklets/Bookmarklets/builtwith.html) — Send a public page address to BuiltWith to look up its technology stack.
 - [GitHub HTML Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/html-preview.html) — Preview a public GitHub HTML file through htmlpreview.github.io.
 
