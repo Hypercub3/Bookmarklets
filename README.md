@@ -28,6 +28,14 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 <!-- catalog:start -->
 
 ### Reading & navigation
+- [Reading Progress](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-progress.html) — Show a slim progress bar and percentage as you scroll down the page.
+- [Reading Time](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-time.html) — Estimate total and remaining reading time at your preferred words per minute.
+- [Reading Ruler](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-ruler.html) — Follow a line of text with a movable clear strip that dims the page above and below.
+- [Focus Paragraph](https://hypercub3.github.io/Bookmarklets/Bookmarklets/focus-paragraph.html) — Dim surrounding paragraphs and follow the paragraph you point to or tap.
+- [Paced Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paced-auto-scroll.html) — Scroll continuously at an adjustable reading speed with pause and resume.
+- [Back to Previous Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/back-to-previous-position.html) — Jump between the last two places you stopped scrolling on a page.
+- [Footnote Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/footnote-preview.html) — Read linked footnotes in a floating preview without leaving your place.
+- [Typography Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/typography-controls.html) — Adjust the font, size, line height, paragraph spacing and column width while reading.
 - [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings using a floating, collapsible outline. · Versions: Current / Original v1
 - [Save Reading Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/save-reading-position.html) — Save your place on a page and run again to resume, update or forget it.
 - [Page Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-bookmarks.html) — Save several named places on one page and jump between them.
