@@ -1,4 +1,7 @@
 {
+  "persistent-highlighter": [
+    "Select text and tap one of six floating colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages."
+  ],
   "text-anchor": [
     "Copy a link to selected text using a browser text fragment."
   ],

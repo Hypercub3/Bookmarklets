@@ -55,7 +55,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Highlight Navigator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-navigator.html) — Browse a list that updates as you highlight. Jump between matches, hide, recolor or remove them.
 - [Clear Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clear-highlights.html) — Remove labeled highlights without reloading the page or deleting saved passages.
 - [Highlight Selection Only](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-selection-only.html) — Highlight only the passage you select, even when it occurs elsewhere.
-- [Persistent Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/persistent-highlighter.html) — Save selected passages with individual colors and notes in this site’s browser storage. Run again to restore them.
+- [Persistent Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/persistent-highlighter.html) — Save selected passages with colors and notes on this site. Click a highlight to view its note or delete that passage. · Versions: Standard / Floating palette
 - [Highlight Heatmap](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-heatmap.html) — Show clickable colored markers along the right edge at highlighted passages.
 - [Highlight Paragraphs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-paragraphs.html) — Highlight entire paragraphs containing selected or entered text.
 - [Highlight Sentences](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-sentences.html) — Highlight complete sentences containing selected or entered text.
