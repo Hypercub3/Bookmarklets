@@ -1,6 +1,6 @@
 {
   "persistent-highlighter": [
-    "Select text and tap one of six floating colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages."
+    "Drag the palette by its title. It remembers its position on this site. Select text and tap one of six colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages."
   ],
   "text-anchor": [
     "Copy a link to selected text using a browser text fragment."

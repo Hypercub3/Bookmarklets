@@ -23,7 +23,32 @@ function add(page,selection,tint){
   return true;
 }
 if(range&&!add(doc,range))return;
+// Kept on the mark so previews still work with the panel closed.
+let dismiss=()=>{};
+function preview(el,s,e){
+  dismiss();
+  if(e.pointerType==='touch'||e.buttons||typeof s.note!=='string'||!s.note.trim())return;
+  const tip=node(document.documentElement,'div');
+  tip.style.cssText='all:initial!important;position:fixed!important;z-index:2147483647!important;pointer-events:none!important';
+  const card=node(tip.attachShadow({mode:'open'}),'div',s.note);
+  card.setAttribute('role','tooltip');
+  card.style.cssText='box-sizing:border-box;width:max-content;max-width:min(320px,100vw - 20px);max-height:40vh;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;background:#172439;color:white;border-radius:9px;font:14px/1.45 system-ui;box-shadow:0 4px 18px #0003';
+  card.style.borderLeft='5px solid '+colorOf(s);
+  const {width,height}=card.getBoundingClientRect();
+  const x=Math.max(10,Math.min(innerWidth-width-10,e.clientX-16));
+  const y=e.clientY+height+26<=innerHeight?e.clientY+16:e.clientY-height-12;
+  tip.style.setProperty('left',x+'px','important');
+  tip.style.setProperty('top',Math.max(8,y)+'px','important');
+  const events=new AbortController(),options={signal:events.signal,capture:true};
+  const watcher=new MutationObserver(()=>{if(!el.isConnected)dismiss()});
+  watcher.observe(document.body,{subtree:true,childList:true});
+  dismiss=()=>{events.abort();watcher.disconnect();tip.remove();dismiss=()=>{}};
+  for(const type of ['scroll','resize','pointerdown','blur'])window.addEventListener(type,dismiss,options);
+  window.addEventListener('keydown',ev=>{if(ev.key==='Escape')dismiss()},options);
+  el.addEventListener('pointerleave',dismiss,{signal:events.signal});
+}
 function clear(){
+  dismiss();
   removeMarks(marks().filter(m=>m.first.dataset.hcSaved));
 }
 function restore(){
@@ -50,7 +75,7 @@ function restore(){
     for(const el of document.querySelectorAll('span[data-hc-saved="1"]')){
       el.dataset.hcSaved='passage';
       el.style.cursor='pointer';
-      el.title='Open saved note';
+      el.onpointerenter=e=>preview(el,s,e);
       el.onclick=e=>{
         if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!getSelection().isCollapsed)return;
         e.preventDefault();e.stopPropagation();
@@ -82,6 +107,64 @@ function expand(open){
   }
 }
 if(palette){
+  const handle=ui.box.querySelector('header strong');
+  handle.tabIndex=0;
+  handle.title='Drag to move or use the arrow keys';
+  handle.style.cssText='cursor:grab;touch-action:none;user-select:none;flex:1';
+  node(ui.root,'style','header strong::before{content:"\\283F";padding-right:6px;color:#526585}header strong:active{cursor:grabbing}');
+  // Store the last deliberate move separately from page-specific notes.
+  const positionKey=ui.host.id+':palette-position:v1';
+  let drag,position;
+  try{
+    const point=JSON.parse(localStorage.getItem(positionKey));
+    if(Number.isFinite(point?.x)&&Number.isFinite(point?.y))position=point;
+  }catch{}
+  function remember(){
+    const {left:x,top:y}=ui.box.getBoundingClientRect();
+    position={x,y};
+    try{localStorage.setItem(positionKey,JSON.stringify(position))}
+    catch{ui.status.textContent='Could not save the palette position on this site.'}
+  }
+  function place(x,y){
+    const r=ui.box.getBoundingClientRect(),style=ui.host.style;
+    style.setProperty('right','auto','important');
+    style.setProperty('left',Math.max(6,Math.min(x,document.documentElement.clientWidth-r.width-6))+'px','important');
+    style.setProperty('top',Math.max(6,Math.min(y,innerHeight-r.height-6))+'px','important');
+
+  }
+  handle.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    e.preventDefault();
+    const r=ui.box.getBoundingClientRect();
+    drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};
+    handle.setPointerCapture(e.pointerId);
+  };
+  handle.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    drag.moved=true;
+    place(e.clientX-drag.x,e.clientY-drag.y);
+  };
+  handle.onlostpointercapture=e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(drag.moved)remember();
+    drag=null;
+  };
+  handle.onkeydown=e=>{
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!d)return;
+    e.preventDefault();
+    const r=ui.box.getBoundingClientRect();
+    place(r.left+16*d[0],r.top+16*d[1]);
+    remember();
+  };
+  function constrain(){
+    if(position&&!drag)place(position.x,position.y);
+  }
+  const size=new ResizeObserver(constrain);
+  size.observe(ui.box);
+  constrain();
+  window.addEventListener('resize',constrain,{signal:ui.signal});
+  ui.signal.addEventListener('abort',()=>size.disconnect());
   const bar=node(ui.box,'div');bar.className='colors';ui.body.before(bar);
   for(const [name,tint] of Object.entries({Yellow:'#ffed92',Mint:'#bbf7d0',Sky:'#bce4ff',Lavender:'#ddd0ff',Rose:'#ffc8d9',Peach:'#ffce9f'})){
     const chip=button(bar,'',()=>{
@@ -91,6 +174,12 @@ if(palette){
     });
     chip.className='chip';chip.title=name;chip.style.background=tint;
     chip.setAttribute('aria-label','Highlight in '+name);
+    // Preserve the selection even when a touch drag suppresses the next synthetic click.
+    chip.addEventListener('touchend',e=>{
+      if(e.touches.length||!e.cancelable)return;
+      e.preventDefault();
+      chip.click();
+    },{passive:false});
     chip.onmousedown=e=>e.preventDefault();
   }
   toggle=button(bar,'Notes',()=>expand(ui.body.hidden));
