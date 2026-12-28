@@ -88,6 +88,11 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
 
 ### Images
+- [Image Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-inspector.html) — Browse page images with intrinsic and displayed dimensions, estimated format and source URL.
+- [Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-gallery.html) — Browse unique page images in a lightbox with captions.
+- [Largest Image](https://hypercub3.github.io/Bookmarklets/Bookmarklets/largest-image.html) — Open the loaded image with the largest intrinsic pixel area in a new tab.
+- [Background Image Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/background-image-finder.html) — Browse CSS background image URLs and locate the elements that use them.
+- [Image Filter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-filter.html) — Temporarily hide loaded images below a minimum width or height.
 - [Resize Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/images-larger.html) — Double or halve the dimensions of images on the page. · Versions: Double images / Halve images
 - [Blank Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/hide-images.html) — Blank out images while keeping the image elements.
 - [Zap Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zap-images.html) — Replace each image with its alternative text.
@@ -96,6 +101,15 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Google Image Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-search.html) — Search for images or choose a Creative Commons, transparent image or video search. · Versions: Standard / Creative Commons images / Transparent images / Videos
 - [Download Page Images](https://hypercub3.github.io/Bookmarklets/Bookmarklets/download-images.html) — Request a download for each image element on the page.
 - [Find Free Icons](https://hypercub3.github.io/Bookmarklets/Bookmarklets/icons.html) — Search Iconfinder with its free price filter applied.
+
+### Media
+- [Video Speed Controller](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-speed-controller.html) — Set the selected video speed with presets or steps of 0.05×.
+- [Video Loop A-B](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-loop-a-b.html) — Repeat a section of a video between two times you choose.
+- [Video Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-controls.html) — Show the browser’s native controls on videos in the current document.
+- [Picture-in-Picture](https://hypercub3.github.io/Bookmarklets/Bookmarklets/picture-in-picture.html) — Move a supported video into a floating window.
+- [Copy Video Timestamp](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-video-timestamp.html) — Copy a link to the current second on YouTube, Vimeo or a direct video page.
+- [Pause All Media](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pause-all-media.html) — Pause playing audio and video in the current document.
+- [Video Frame Capture](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-frame-capture.html) — Save the current frame of a permitted video as a PNG at its original dimensions.
 
 ### Links & page details
 - [Internal Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/internal-links.html) — Show a floating list of links whose hostname matches the current page.
