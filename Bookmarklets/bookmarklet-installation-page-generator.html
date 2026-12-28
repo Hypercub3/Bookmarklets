@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmarklet Installation Page Generator · Bookmarklets</title>
+<meta name="description" content="Download a standalone HTML installer for a named script using the catalog design.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Bookmarklets for bookmarklets</span>
+<h1>Bookmarklet Installation Page Generator</h1>
+<p class="lead">Download a standalone HTML installer for a named script using the catalog design.</p>
+<div class="config"></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" data-helpers="panel workbench" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20workbench(id%2Ctitle)%7B%0A%20%20const%20selection%3DgetSelection()%3F.toString().trim()%3B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20ui.box.style.width%3D'min(540px%2C100vw%20-%2024px)'%3B%0A%20%20node(ui.root%2C'style'%2C'textarea%7Bdisplay%3Ablock%3Bmargin%3A5px%200%2012px%3Bfont%3A13px%2F1.5%20monospace%7Dlabel%7Bdisplay%3Ablock%3Bmargin-top%3A8px%3Bfont-weight%3A600%7Dpre%7Bwhite-space%3Apre-wrap%3Boverflow-wrap%3Aanywhere%7Dinput%5Btype%3Dtext%5D%7Bwidth%3A100%25%3Bpadding%3A8px%7D')%3B%0A%20%20function%20field(name%2Cvalue%3D''%2Crows%3D4)%7B%0A%20%20%20%20const%20el%3Dnode(node(ui.body%2C'label'%2Cname)%2C'textarea')%3B%0A%20%20%20%20el.rows%3Drows%3Bel.value%3Dvalue%3Bel.spellcheck%3Dfalse%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20action(name%2Cfn)%7B%0A%20%20%20%20button(ui.actions%2Cname%2Casync()%3D%3E%7B%0A%20%20%20%20%20%20ui.status.textContent%3D''%3B%0A%20%20%20%20%20%20try%7Bawait%20fn()%7Dcatch(e)%7Bui.status.textContent%3De.message%7C%7C'Unable%20to%20process%20that%20input.'%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20return%20%7B...ui%2Cfield%2Caction%2Cselection%7D%3B%0A%7D%0Afunction%20decode(value)%7B%0A%20%20const%20s%3Dvalue.trim()%3B%0A%20%20if(!s)throw%20Error('Enter%20code%20first.')%3B%0A%20%20if(!%2F%5Ejavascript%3A%2Fi.test(s))return%20s%3B%0A%20%20const%20raw%3Ds.slice(11).trim()%3B%0A%20%20if(!raw)throw%20Error('Empty%20bookmarklet.')%3B%0A%20%20try%7Breturn%20decodeURIComponent(raw.replace(%2F%25(%3F!%5B0-9a-f%5D%7B2%7D)%2Fgi%2C'%2525'))%7D%0A%20%20catch%7Bthrow%20Error('Invalid%20URL%20encoding.%20Check%20your%20pasted%20code.')%7D%0A%7D%0Afunction%20encode(code)%7B%0A%20%20return%20'javascript%3A'%2BencodeURIComponent(code).replace(%2F%5B!'()*%5D%2Fg%2Cc%3D%3E'%25'%2Bc.charCodeAt(0).toString(16))%3B%0A%7D%0Afunction%20bookmark(value)%7B%0A%20%20return%20%2F%5Ejavascript%3A%2Fi.test(value.trim())%3Fencode(decode(value))%3Aencode('void%20(async%20()%20%3D%3E%20%7B%5Cn'%2Bdecode(value)%2B'%5Cn%7D)()%3B')%3B%0A%7D%0Afunction%20linksOnPage()%7B%0A%20%20return%20%5B...document.querySelectorAll('a%5Bhref%5D')%5D.filter(a%3D%3E%2F%5Ejavascript%3A%2Fi.test(a.getAttribute('href').trim()))%0A%20%20%20%20.map(a%3D%3E%5Ba.textContent.trim()%7C%7Ca.title%7C%7C'Unnamed%20bookmarklet'%2Ca.getAttribute('href').trim()%5D)%3B%0A%7D%0Afunction%20result(ui%2Clabel)%7B%0A%20%20const%20field%3Dui.field(label%2C''%2C5)%3Bfield.readOnly%3Dtrue%3B%0A%20%20ui.action('Copy%20result'%2Casync()%3D%3E%7B%0A%20%20%20%20if(!field.value)throw%20Error('Generate%20a%20result%20first.')%3B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(field.value)%3Bui.status.textContent%3D'Copied.'%7D%0A%20%20%20%20catch%7Bfield.select()%3Bui.status.textContent%3D'Copy%20the%20selected%20result%20manually.'%7D%0A%20%20%7D)%3B%0A%20%20return%20field%3B%0A%7D%0Aconst%20installerCSS%3D%22%5Cn%20%20%20%20%3Aroot%20%7B%5Cn%20%20%20%20%20%20--bg%3A%20%23f8fafc%3B%5Cn%20%20%20%20%20%20--card%3A%20%23ffffff%3B%5Cn%20%20%20%20%20%20--slate-900%3A%20%230f172a%3B%5Cn%20%20%20%20%20%20--slate-800%3A%20%231e293b%3B%5Cn%20%20%20%20%20%20--slate-600%3A%20%23475569%3B%5Cn%20%20%20%20%20%20--slate-400%3A%20%2394a3b8%3B%5Cn%20%20%20%20%20%20--border%3A%20%23e2e8f0%3B%5Cn%20%20%20%20%20%20--blue-600%3A%20%232563eb%3B%5Cn%20%20%20%20%20%20--blue-700%3A%20%231d4ed8%3B%5Cn%20%20%20%20%20%20--blue-50%3A%20%23eff6ff%3B%5Cn%20%20%20%20%20%20--blue-100%3A%20%23dbeafe%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20*%20%7B%5Cn%20%20%20%20%20%20box-sizing%3A%20border-box%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20body%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%3B%5Cn%20%20%20%20%20%20padding%3A%2040px%2020px%2080px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--bg)%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20font-family%3A%20-apple-system%2C%20BlinkMacSystemFont%2C%20%5C%22Segoe%20UI%5C%22%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%3B%5Cn%20%20%20%20%20%20line-height%3A%201.6%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.container%20%7B%5Cn%20%20%20%20%20%20max-width%3A%20760px%3B%5Cn%20%20%20%20%20%20margin%3A%200%20auto%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.hero%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20var(--border)%3B%5Cn%20%20%20%20%20%20border-radius%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2036px%2032px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%204px%2020px%20rgba(15%2C%2023%2C%2042%2C%200.05)%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2028px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.badge%20%7B%5Cn%20%20%20%20%20%20display%3A%20inline-block%3B%5Cn%20%20%20%20%20%20font-size%3A%2012px%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20letter-spacing%3A%200.04em%3B%5Cn%20%20%20%20%20%20text-transform%3A%20uppercase%3B%5Cn%20%20%20%20%20%20color%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-100)%3B%5Cn%20%20%20%20%20%20padding%3A%204px%2010px%3B%5Cn%20%20%20%20%20%20border-radius%3A%20999px%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2014px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h1%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2012px%3B%5Cn%20%20%20%20%20%20font-size%3A%202rem%3B%5Cn%20%20%20%20%20%20line-height%3A%201.2%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.lead%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2028px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.05rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-600)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.install-box%20%7B%5Cn%20%20%20%20%20%20display%3A%20flex%3B%5Cn%20%20%20%20%20%20flex-wrap%3A%20wrap%3B%5Cn%20%20%20%20%20%20align-items%3A%20center%3B%5Cn%20%20%20%20%20%20gap%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2020px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-50)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20dashed%20%2393c5fd%3B%5Cn%20%20%20%20%20%20border-radius%3A%2010px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%20%7B%5Cn%20%20%20%20%20%20display%3A%20inline-flex%3B%5Cn%20%20%20%20%20%20align-items%3A%20center%3B%5Cn%20%20%20%20%20%20gap%3A%208px%3B%5Cn%20%20%20%20%20%20padding%3A%2012px%2022px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20color%3A%20%23ffffff%3B%5Cn%20%20%20%20%20%20text-decoration%3A%20none%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20font-size%3A%2015px%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%204px%2012px%20rgba(15%2C%2023%2C%2042%2C%200.18)%3B%5Cn%20%20%20%20%20%20cursor%3A%20grab%3B%5Cn%20%20%20%20%20%20transition%3A%20transform%200.12s%20ease%2C%20background%200.15s%20ease%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%3Ahover%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20transform%3A%20translateY(-1px)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%3Aactive%20%7B%5Cn%20%20%20%20%20%20cursor%3A%20grabbing%3B%5Cn%20%20%20%20%20%20transform%3A%20translateY(0)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.copy-btn%20%7B%5Cn%20%20%20%20%20%20padding%3A%2011px%2016px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20%23cbd5e1%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20font-size%3A%2014px%3B%5Cn%20%20%20%20%20%20font-weight%3A%20500%3B%5Cn%20%20%20%20%20%20cursor%3A%20pointer%3B%5Cn%20%20%20%20%20%20transition%3A%20background%200.15s%20ease%2C%20border-color%200.15s%20ease%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.copy-btn%3Ahover%20%7B%5Cn%20%20%20%20%20%20background%3A%20%23f1f5f9%3B%5Cn%20%20%20%20%20%20border-color%3A%20%2394a3b8%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.drag-hint%20%7B%5Cn%20%20%20%20%20%20width%3A%20100%25%3B%5Cn%20%20%20%20%20%20margin%3A%202px%200%200%3B%5Cn%20%20%20%20%20%20font-size%3A%2013px%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-600)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20section%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20var(--border)%3B%5Cn%20%20%20%20%20%20border-radius%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2028px%2032px%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2024px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%202px%2010px%20rgba(15%2C%2023%2C%2042%2C%200.03)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h2%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2014px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.35rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h3%20%7B%5Cn%20%20%20%20%20%20margin%3A%2020px%200%208px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.05rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20ul%2C%20ol%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%3B%5Cn%20%20%20%20%20%20padding-left%3A%2020px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20li%20%7B%5Cn%20%20%20%20%20%20margin-bottom%3A%208px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20code%20%7B%5Cn%20%20%20%20%20%20font-family%3A%20ui-monospace%2C%20SFMono-Regular%2C%20Menlo%2C%20Monaco%2C%20Consolas%2C%20monospace%3B%5Cn%20%20%20%20%20%20font-size%3A%200.9em%3B%5Cn%20%20%20%20%20%20background%3A%20%23f1f5f9%3B%5Cn%20%20%20%20%20%20padding%3A%202px%206px%3B%5Cn%20%20%20%20%20%20border-radius%3A%204px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20details%20%7B%5Cn%20%20%20%20%20%20margin-top%3A%2016px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20summary%20%7B%5Cn%20%20%20%20%20%20cursor%3A%20pointer%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20color%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20user-select%3A%20none%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20pre%20%7B%5Cn%20%20%20%20%20%20margin%3A%2012px%200%200%3B%5Cn%20%20%20%20%20%20padding%3A%2014px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%20%20color%3A%20%23e2e8f0%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20overflow-x%3A%20auto%3B%5Cn%20%20%20%20%20%20font-size%3A%2012px%3B%5Cn%20%20%20%20%20%20line-height%3A%201.5%3B%5Cn%20%20%20%20%20%20white-space%3A%20pre-wrap%3B%5Cn%20%20%20%20%20%20word-break%3A%20break-all%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20footer%20%7B%5Cn%20%20%20%20%20%20text-align%3A%20center%3B%5Cn%20%20%20%20%20%20font-size%3A%2013px%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-400)%3B%5Cn%20%20%20%20%20%20margin-top%3A%2032px%3B%5Cn%20%20%20%20%7D%5Cn%20%20%5Cna%7Bcolor%3Avar(--blue-700)%7D%5Cn.back%7Bdisplay%3Ainline-flex%3Bmargin-bottom%3A18px%3Bfont-weight%3A600%3Btext-decoration%3Anone%7D%5Cn.back%3Ahover%7Btext-decoration%3Aunderline%7D%5Cn.pick%7Bcolor%3A%23854d0e%3Bbackground%3A%23fef3c7%7D%5Cn.config%7Bmargin-bottom%3A18px%3Bdisplay%3Agrid%3Bgap%3A12px%7D%5Cnlabel%7Bfont-weight%3A600%3Bdisplay%3Agrid%3Bgap%3A4px%3Bmin-width%3A0%7D%5Cnselect%2Cinput%2Ctextarea%7Bfont%3Ainherit%3Bmax-width%3A100%25%3Bmin-width%3A0%3Bpadding%3A10px%3Bborder%3A1px%20solid%20%2394a3b8%3Bborder-radius%3A8px%3Bcolor%3Ainherit%3Bbackground%3Awhite%7D%5Cntextarea%7Bwidth%3A100%25%3Bfont%3A14px%20monospace%7D%5Cn%23status%3Aempty%2C.config%3Aempty%7Bdisplay%3Anone%7D%5Cn%23status%7Bfont-size%3A14px%3Bcolor%3A%231d4ed8%3Bmargin%3A0%3Bwidth%3A100%25%7D%5Cn%5Baria-disabled%3Dtrue%5D%2C%3Adisabled%7Bopacity%3A.6%3Bcursor%3Adefault%7D%5Cn.bookmarklet-btn%3Abefore%7Bcontent%3A''%3Bwidth%3A12px%3Bheight%3A16px%3Bbackground%3AcurrentColor%3Bclip-path%3Apolygon(0%200%2C100%25%200%2C100%25%20100%25%2C50%25%2072%25%2C0%20100%25)%3Bflex-shrink%3A0%7D%5Cn.bookmarklet-btn%7Boverflow-wrap%3Aanywhere%7D%5Cn.sample%7Bborder-left%3A3px%20solid%20%2360a5fa%3Bpadding%3A0%2015px%7D%5Cnp%3Alast-child%7Bmargin-bottom%3A0%7D%5Cnfooter%7Bcolor%3A%23475569%7D%5Cn%40media(max-width%3A540px)%7Bbody%7Bpadding%3A16px%2012px%2048px%7D.hero%2Csection%7Bpadding%3A20px%2016px%7D.install-box%7Bpadding%3A14px%7D.bookmarklet-btn%2C.copy-btn%7Bwidth%3A100%25%3Bjustify-content%3Acenter%7Dh1%7Bfont-size%3A1.65rem%7Dselect%7Bwidth%3A100%25%7D%7D%5Cn%22%3B%0Aconst%20ui%3Dworkbench('bookmarklet-installation-page-generator'%2C'Bookmarklet%20Installation%20Page%20Generator')%3B%0Aconst%20title%3Dui.field('Name'%2C''%2C1)%2Cdesc%3Dui.field('Description'%2C''%2C2)%2Ccode%3Dui.field('Bookmarklet%20URL%20or%20JavaScript'%2Cui.selection)%3B%0Aconst%20escape%3Ds%3D%3Es.replaceAll('%26'%2C'%26amp%3B').replaceAll('%3C'%2C'%26lt%3B').replaceAll('%3E'%2C'%26gt%3B').replaceAll('%22'%2C'%26quot%3B')%3B%0Aui.action('Download%20HTML'%2C()%3D%3E%7B%0A%20%20const%20name%3Descape(title.value.trim())%3B%0A%20%20if(!name)throw%20Error('Enter%20a%20name%20first.')%3B%0A%20%20const%20url%3Descape(bookmark(code.value))%3B%0A%20%20const%20page%3D'%3C!doctype%20html%3E%3Chtml%20lang%3D%22en%22%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2C%20initial-scale%3D1%22%3E%3Ctitle%3E'%2Bname%2B'%20%C2%B7%20Installation%3C%2Ftitle%3E%3Cstyle%3E'%2BinstallerCSS%2B'%3C%2Fstyle%3E%3Cbody%3E%3Cmain%20class%3D%22container%22%3E%3Cdiv%20class%3D%22hero%22%3E%3Cspan%20class%3D%22badge%22%3EBookmarklet%3C%2Fspan%3E%3Ch1%3E'%2Bname%2B'%3C%2Fh1%3E%3Cp%20class%3D%22lead%22%3E'%2Bescape(desc.value)%2B'%3C%2Fp%3E%3Cdiv%20class%3D%22install-box%22%3E%3Ca%20class%3D%22bookmarklet-btn%22%20id%3D%22tool%22%20href%3D%22'%2Burl%2B'%22%3E'%2Bname%2B'%3C%2Fa%3E%3Cbutton%20class%3D%22copy-btn%22%20id%3D%22copy%22%3ECopy%20Bookmarklet%20Code%3C%2Fbutton%3E%3Cp%20role%3D%22status%22%20id%3D%22status%22%3E%3C%2Fp%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3Csection%3E%3Ch2%3EHow%20to%20install%3C%2Fh2%3E%3Cp%3EDrag%20the%20dark%20button%20to%20your%20bookmarks%20bar%20or%20paste%20the%20copied%20code%20into%20a%20bookmark%E2%80%99s%20URL%20field.%20Review%20the%20code%20before%20use.%20Run%20the%20bookmark%20on%20the%20target%20page.%3C%2Fp%3E%3Cdetails%20id%3D%22details%22%3E%3Csummary%3EView%20bookmarklet%20URL%3C%2Fsummary%3E%3Ctextarea%20style%3D%22width%3A100%25%22%20rows%3D%226%22%20readonly%20aria-label%3D%22Bookmarklet%20URL%22%3E'%2Burl%2B'%3C%2Ftextarea%3E%3C%2Fdetails%3E%3C%2Fsection%3E%3C%2Fmain%3E%3Cscript%3Edocument.querySelector(%22%23copy%22).onclick%3Dasync()%3D%3E%7Bconst%20field%3Ddocument.querySelector(%22textarea%22)%2Cmsg%3Ddocument.querySelector(%22%23status%22)%3Btry%7Bawait%20navigator.clipboard.writeText(field.value)%3Bmsg.textContent%3D%22Copied.%22%7Dcatch%7Bdocument.querySelector(%22%23details%22).open%3Dtrue%3Bfield.select()%3Bmsg.textContent%3D%22Copy%20the%20selected%20code.%22%7D%7D%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E'%3B%0A%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20a.download%3D(title.value.toLowerCase().replace(%2F%5B%5Ea-z0-9%5D%2B%2Fg%2C'-').slice(0%2C80)%7C%7C'installer')%2B'.html'%3B%0A%20%20a.href%3DURL.createObjectURL(new%20Blob(%5Bpage%5D%2C%7Btype%3A'text%2Fhtml'%7D))%3Ba.click()%3B%0A%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20ui.status.textContent%3D'Standalone%20installer%20created.%20Review%20it%20before%20sharing.'%3B%0A%7D)%3B%0A%7D)()">Bookmarklet Installation Page Generator</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Enter a name, description and trusted script or bookmarklet URL. Choose Download HTML. Open the local file to check the drag link and copy button before sharing.</p>
+</section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Bookmarklet Installation Page Generator</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20workbench(id%2Ctitle)%7B%0A%20%20const%20selection%3DgetSelection()%3F.toString().trim()%3B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20ui.box.style.width%3D'min(540px%2C100vw%20-%2024px)'%3B%0A%20%20node(ui.root%2C'style'%2C'textarea%7Bdisplay%3Ablock%3Bmargin%3A5px%200%2012px%3Bfont%3A13px%2F1.5%20monospace%7Dlabel%7Bdisplay%3Ablock%3Bmargin-top%3A8px%3Bfont-weight%3A600%7Dpre%7Bwhite-space%3Apre-wrap%3Boverflow-wrap%3Aanywhere%7Dinput%5Btype%3Dtext%5D%7Bwidth%3A100%25%3Bpadding%3A8px%7D')%3B%0A%20%20function%20field(name%2Cvalue%3D''%2Crows%3D4)%7B%0A%20%20%20%20const%20el%3Dnode(node(ui.body%2C'label'%2Cname)%2C'textarea')%3B%0A%20%20%20%20el.rows%3Drows%3Bel.value%3Dvalue%3Bel.spellcheck%3Dfalse%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20action(name%2Cfn)%7B%0A%20%20%20%20button(ui.actions%2Cname%2Casync()%3D%3E%7B%0A%20%20%20%20%20%20ui.status.textContent%3D''%3B%0A%20%20%20%20%20%20try%7Bawait%20fn()%7Dcatch(e)%7Bui.status.textContent%3De.message%7C%7C'Unable%20to%20process%20that%20input.'%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20return%20%7B...ui%2Cfield%2Caction%2Cselection%7D%3B%0A%7D%0Afunction%20decode(value)%7B%0A%20%20const%20s%3Dvalue.trim()%3B%0A%20%20if(!s)throw%20Error('Enter%20code%20first.')%3B%0A%20%20if(!%2F%5Ejavascript%3A%2Fi.test(s))return%20s%3B%0A%20%20const%20raw%3Ds.slice(11).trim()%3B%0A%20%20if(!raw)throw%20Error('Empty%20bookmarklet.')%3B%0A%20%20try%7Breturn%20decodeURIComponent(raw.replace(%2F%25(%3F!%5B0-9a-f%5D%7B2%7D)%2Fgi%2C'%2525'))%7D%0A%20%20catch%7Bthrow%20Error('Invalid%20URL%20encoding.%20Check%20your%20pasted%20code.')%7D%0A%7D%0Afunction%20encode(code)%7B%0A%20%20return%20'javascript%3A'%2BencodeURIComponent(code).replace(%2F%5B!'()*%5D%2Fg%2Cc%3D%3E'%25'%2Bc.charCodeAt(0).toString(16))%3B%0A%7D%0Afunction%20bookmark(value)%7B%0A%20%20return%20%2F%5Ejavascript%3A%2Fi.test(value.trim())%3Fencode(decode(value))%3Aencode('void%20(async%20()%20%3D%3E%20%7B%5Cn'%2Bdecode(value)%2B'%5Cn%7D)()%3B')%3B%0A%7D%0Afunction%20linksOnPage()%7B%0A%20%20return%20%5B...document.querySelectorAll('a%5Bhref%5D')%5D.filter(a%3D%3E%2F%5Ejavascript%3A%2Fi.test(a.getAttribute('href').trim()))%0A%20%20%20%20.map(a%3D%3E%5Ba.textContent.trim()%7C%7Ca.title%7C%7C'Unnamed%20bookmarklet'%2Ca.getAttribute('href').trim()%5D)%3B%0A%7D%0Afunction%20result(ui%2Clabel)%7B%0A%20%20const%20field%3Dui.field(label%2C''%2C5)%3Bfield.readOnly%3Dtrue%3B%0A%20%20ui.action('Copy%20result'%2Casync()%3D%3E%7B%0A%20%20%20%20if(!field.value)throw%20Error('Generate%20a%20result%20first.')%3B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(field.value)%3Bui.status.textContent%3D'Copied.'%7D%0A%20%20%20%20catch%7Bfield.select()%3Bui.status.textContent%3D'Copy%20the%20selected%20result%20manually.'%7D%0A%20%20%7D)%3B%0A%20%20return%20field%3B%0A%7D%0Aconst%20installerCSS%3D%22%5Cn%20%20%20%20%3Aroot%20%7B%5Cn%20%20%20%20%20%20--bg%3A%20%23f8fafc%3B%5Cn%20%20%20%20%20%20--card%3A%20%23ffffff%3B%5Cn%20%20%20%20%20%20--slate-900%3A%20%230f172a%3B%5Cn%20%20%20%20%20%20--slate-800%3A%20%231e293b%3B%5Cn%20%20%20%20%20%20--slate-600%3A%20%23475569%3B%5Cn%20%20%20%20%20%20--slate-400%3A%20%2394a3b8%3B%5Cn%20%20%20%20%20%20--border%3A%20%23e2e8f0%3B%5Cn%20%20%20%20%20%20--blue-600%3A%20%232563eb%3B%5Cn%20%20%20%20%20%20--blue-700%3A%20%231d4ed8%3B%5Cn%20%20%20%20%20%20--blue-50%3A%20%23eff6ff%3B%5Cn%20%20%20%20%20%20--blue-100%3A%20%23dbeafe%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20*%20%7B%5Cn%20%20%20%20%20%20box-sizing%3A%20border-box%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20body%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%3B%5Cn%20%20%20%20%20%20padding%3A%2040px%2020px%2080px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--bg)%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20font-family%3A%20-apple-system%2C%20BlinkMacSystemFont%2C%20%5C%22Segoe%20UI%5C%22%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%3B%5Cn%20%20%20%20%20%20line-height%3A%201.6%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.container%20%7B%5Cn%20%20%20%20%20%20max-width%3A%20760px%3B%5Cn%20%20%20%20%20%20margin%3A%200%20auto%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.hero%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20var(--border)%3B%5Cn%20%20%20%20%20%20border-radius%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2036px%2032px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%204px%2020px%20rgba(15%2C%2023%2C%2042%2C%200.05)%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2028px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.badge%20%7B%5Cn%20%20%20%20%20%20display%3A%20inline-block%3B%5Cn%20%20%20%20%20%20font-size%3A%2012px%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20letter-spacing%3A%200.04em%3B%5Cn%20%20%20%20%20%20text-transform%3A%20uppercase%3B%5Cn%20%20%20%20%20%20color%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-100)%3B%5Cn%20%20%20%20%20%20padding%3A%204px%2010px%3B%5Cn%20%20%20%20%20%20border-radius%3A%20999px%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2014px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h1%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2012px%3B%5Cn%20%20%20%20%20%20font-size%3A%202rem%3B%5Cn%20%20%20%20%20%20line-height%3A%201.2%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.lead%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2028px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.05rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-600)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.install-box%20%7B%5Cn%20%20%20%20%20%20display%3A%20flex%3B%5Cn%20%20%20%20%20%20flex-wrap%3A%20wrap%3B%5Cn%20%20%20%20%20%20align-items%3A%20center%3B%5Cn%20%20%20%20%20%20gap%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2020px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-50)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20dashed%20%2393c5fd%3B%5Cn%20%20%20%20%20%20border-radius%3A%2010px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%20%7B%5Cn%20%20%20%20%20%20display%3A%20inline-flex%3B%5Cn%20%20%20%20%20%20align-items%3A%20center%3B%5Cn%20%20%20%20%20%20gap%3A%208px%3B%5Cn%20%20%20%20%20%20padding%3A%2012px%2022px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20color%3A%20%23ffffff%3B%5Cn%20%20%20%20%20%20text-decoration%3A%20none%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20font-size%3A%2015px%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%204px%2012px%20rgba(15%2C%2023%2C%2042%2C%200.18)%3B%5Cn%20%20%20%20%20%20cursor%3A%20grab%3B%5Cn%20%20%20%20%20%20transition%3A%20transform%200.12s%20ease%2C%20background%200.15s%20ease%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%3Ahover%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20transform%3A%20translateY(-1px)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.bookmarklet-btn%3Aactive%20%7B%5Cn%20%20%20%20%20%20cursor%3A%20grabbing%3B%5Cn%20%20%20%20%20%20transform%3A%20translateY(0)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.copy-btn%20%7B%5Cn%20%20%20%20%20%20padding%3A%2011px%2016px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20%23cbd5e1%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20font-size%3A%2014px%3B%5Cn%20%20%20%20%20%20font-weight%3A%20500%3B%5Cn%20%20%20%20%20%20cursor%3A%20pointer%3B%5Cn%20%20%20%20%20%20transition%3A%20background%200.15s%20ease%2C%20border-color%200.15s%20ease%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.copy-btn%3Ahover%20%7B%5Cn%20%20%20%20%20%20background%3A%20%23f1f5f9%3B%5Cn%20%20%20%20%20%20border-color%3A%20%2394a3b8%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20.drag-hint%20%7B%5Cn%20%20%20%20%20%20width%3A%20100%25%3B%5Cn%20%20%20%20%20%20margin%3A%202px%200%200%3B%5Cn%20%20%20%20%20%20font-size%3A%2013px%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-600)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20section%20%7B%5Cn%20%20%20%20%20%20background%3A%20var(--card)%3B%5Cn%20%20%20%20%20%20border%3A%201px%20solid%20var(--border)%3B%5Cn%20%20%20%20%20%20border-radius%3A%2014px%3B%5Cn%20%20%20%20%20%20padding%3A%2028px%2032px%3B%5Cn%20%20%20%20%20%20margin-bottom%3A%2024px%3B%5Cn%20%20%20%20%20%20box-shadow%3A%200%202px%2010px%20rgba(15%2C%2023%2C%2042%2C%200.03)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h2%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%200%2014px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.35rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20h3%20%7B%5Cn%20%20%20%20%20%20margin%3A%2020px%200%208px%3B%5Cn%20%20%20%20%20%20font-size%3A%201.05rem%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-800)%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20ul%2C%20ol%20%7B%5Cn%20%20%20%20%20%20margin%3A%200%3B%5Cn%20%20%20%20%20%20padding-left%3A%2020px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20li%20%7B%5Cn%20%20%20%20%20%20margin-bottom%3A%208px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20code%20%7B%5Cn%20%20%20%20%20%20font-family%3A%20ui-monospace%2C%20SFMono-Regular%2C%20Menlo%2C%20Monaco%2C%20Consolas%2C%20monospace%3B%5Cn%20%20%20%20%20%20font-size%3A%200.9em%3B%5Cn%20%20%20%20%20%20background%3A%20%23f1f5f9%3B%5Cn%20%20%20%20%20%20padding%3A%202px%206px%3B%5Cn%20%20%20%20%20%20border-radius%3A%204px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20details%20%7B%5Cn%20%20%20%20%20%20margin-top%3A%2016px%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20summary%20%7B%5Cn%20%20%20%20%20%20cursor%3A%20pointer%3B%5Cn%20%20%20%20%20%20font-weight%3A%20600%3B%5Cn%20%20%20%20%20%20color%3A%20var(--blue-700)%3B%5Cn%20%20%20%20%20%20user-select%3A%20none%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20pre%20%7B%5Cn%20%20%20%20%20%20margin%3A%2012px%200%200%3B%5Cn%20%20%20%20%20%20padding%3A%2014px%3B%5Cn%20%20%20%20%20%20background%3A%20var(--slate-900)%3B%5Cn%20%20%20%20%20%20color%3A%20%23e2e8f0%3B%5Cn%20%20%20%20%20%20border-radius%3A%208px%3B%5Cn%20%20%20%20%20%20overflow-x%3A%20auto%3B%5Cn%20%20%20%20%20%20font-size%3A%2012px%3B%5Cn%20%20%20%20%20%20line-height%3A%201.5%3B%5Cn%20%20%20%20%20%20white-space%3A%20pre-wrap%3B%5Cn%20%20%20%20%20%20word-break%3A%20break-all%3B%5Cn%20%20%20%20%7D%5Cn%5Cn%20%20%20%20footer%20%7B%5Cn%20%20%20%20%20%20text-align%3A%20center%3B%5Cn%20%20%20%20%20%20font-size%3A%2013px%3B%5Cn%20%20%20%20%20%20color%3A%20var(--slate-400)%3B%5Cn%20%20%20%20%20%20margin-top%3A%2032px%3B%5Cn%20%20%20%20%7D%5Cn%20%20%5Cna%7Bcolor%3Avar(--blue-700)%7D%5Cn.back%7Bdisplay%3Ainline-flex%3Bmargin-bottom%3A18px%3Bfont-weight%3A600%3Btext-decoration%3Anone%7D%5Cn.back%3Ahover%7Btext-decoration%3Aunderline%7D%5Cn.pick%7Bcolor%3A%23854d0e%3Bbackground%3A%23fef3c7%7D%5Cn.config%7Bmargin-bottom%3A18px%3Bdisplay%3Agrid%3Bgap%3A12px%7D%5Cnlabel%7Bfont-weight%3A600%3Bdisplay%3Agrid%3Bgap%3A4px%3Bmin-width%3A0%7D%5Cnselect%2Cinput%2Ctextarea%7Bfont%3Ainherit%3Bmax-width%3A100%25%3Bmin-width%3A0%3Bpadding%3A10px%3Bborder%3A1px%20solid%20%2394a3b8%3Bborder-radius%3A8px%3Bcolor%3Ainherit%3Bbackground%3Awhite%7D%5Cntextarea%7Bwidth%3A100%25%3Bfont%3A14px%20monospace%7D%5Cn%23status%3Aempty%2C.config%3Aempty%7Bdisplay%3Anone%7D%5Cn%23status%7Bfont-size%3A14px%3Bcolor%3A%231d4ed8%3Bmargin%3A0%3Bwidth%3A100%25%7D%5Cn%5Baria-disabled%3Dtrue%5D%2C%3Adisabled%7Bopacity%3A.6%3Bcursor%3Adefault%7D%5Cn.bookmarklet-btn%3Abefore%7Bcontent%3A''%3Bwidth%3A12px%3Bheight%3A16px%3Bbackground%3AcurrentColor%3Bclip-path%3Apolygon(0%200%2C100%25%200%2C100%25%20100%25%2C50%25%2072%25%2C0%20100%25)%3Bflex-shrink%3A0%7D%5Cn.bookmarklet-btn%7Boverflow-wrap%3Aanywhere%7D%5Cn.sample%7Bborder-left%3A3px%20solid%20%2360a5fa%3Bpadding%3A0%2015px%7D%5Cnp%3Alast-child%7Bmargin-bottom%3A0%7D%5Cnfooter%7Bcolor%3A%23475569%7D%5Cn%40media(max-width%3A540px)%7Bbody%7Bpadding%3A16px%2012px%2048px%7D.hero%2Csection%7Bpadding%3A20px%2016px%7D.install-box%7Bpadding%3A14px%7D.bookmarklet-btn%2C.copy-btn%7Bwidth%3A100%25%3Bjustify-content%3Acenter%7Dh1%7Bfont-size%3A1.65rem%7Dselect%7Bwidth%3A100%25%7D%7D%5Cn%22%3B%0Aconst%20ui%3Dworkbench('bookmarklet-installation-page-generator'%2C'Bookmarklet%20Installation%20Page%20Generator')%3B%0Aconst%20title%3Dui.field('Name'%2C''%2C1)%2Cdesc%3Dui.field('Description'%2C''%2C2)%2Ccode%3Dui.field('Bookmarklet%20URL%20or%20JavaScript'%2Cui.selection)%3B%0Aconst%20escape%3Ds%3D%3Es.replaceAll('%26'%2C'%26amp%3B').replaceAll('%3C'%2C'%26lt%3B').replaceAll('%3E'%2C'%26gt%3B').replaceAll('%22'%2C'%26quot%3B')%3B%0Aui.action('Download%20HTML'%2C()%3D%3E%7B%0A%20%20const%20name%3Descape(title.value.trim())%3B%0A%20%20if(!name)throw%20Error('Enter%20a%20name%20first.')%3B%0A%20%20const%20url%3Descape(bookmark(code.value))%3B%0A%20%20const%20page%3D'%3C!doctype%20html%3E%3Chtml%20lang%3D%22en%22%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2C%20initial-scale%3D1%22%3E%3Ctitle%3E'%2Bname%2B'%20%C2%B7%20Installation%3C%2Ftitle%3E%3Cstyle%3E'%2BinstallerCSS%2B'%3C%2Fstyle%3E%3Cbody%3E%3Cmain%20class%3D%22container%22%3E%3Cdiv%20class%3D%22hero%22%3E%3Cspan%20class%3D%22badge%22%3EBookmarklet%3C%2Fspan%3E%3Ch1%3E'%2Bname%2B'%3C%2Fh1%3E%3Cp%20class%3D%22lead%22%3E'%2Bescape(desc.value)%2B'%3C%2Fp%3E%3Cdiv%20class%3D%22install-box%22%3E%3Ca%20class%3D%22bookmarklet-btn%22%20id%3D%22tool%22%20href%3D%22'%2Burl%2B'%22%3E'%2Bname%2B'%3C%2Fa%3E%3Cbutton%20class%3D%22copy-btn%22%20id%3D%22copy%22%3ECopy%20Bookmarklet%20Code%3C%2Fbutton%3E%3Cp%20role%3D%22status%22%20id%3D%22status%22%3E%3C%2Fp%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3Csection%3E%3Ch2%3EHow%20to%20install%3C%2Fh2%3E%3Cp%3EDrag%20the%20dark%20button%20to%20your%20bookmarks%20bar%20or%20paste%20the%20copied%20code%20into%20a%20bookmark%E2%80%99s%20URL%20field.%20Review%20the%20code%20before%20use.%20Run%20the%20bookmark%20on%20the%20target%20page.%3C%2Fp%3E%3Cdetails%20id%3D%22details%22%3E%3Csummary%3EView%20bookmarklet%20URL%3C%2Fsummary%3E%3Ctextarea%20style%3D%22width%3A100%25%22%20rows%3D%226%22%20readonly%20aria-label%3D%22Bookmarklet%20URL%22%3E'%2Burl%2B'%3C%2Ftextarea%3E%3C%2Fdetails%3E%3C%2Fsection%3E%3C%2Fmain%3E%3Cscript%3Edocument.querySelector(%22%23copy%22).onclick%3Dasync()%3D%3E%7Bconst%20field%3Ddocument.querySelector(%22textarea%22)%2Cmsg%3Ddocument.querySelector(%22%23status%22)%3Btry%7Bawait%20navigator.clipboard.writeText(field.value)%3Bmsg.textContent%3D%22Copied.%22%7Dcatch%7Bdocument.querySelector(%22%23details%22).open%3Dtrue%3Bfield.select()%3Bmsg.textContent%3D%22Copy%20the%20selected%20code.%22%7D%7D%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E'%3B%0A%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20a.download%3D(title.value.toLowerCase().replace(%2F%5B%5Ea-z0-9%5D%2B%2Fg%2C'-').slice(0%2C80)%7C%7C'installer')%2B'.html'%3B%0A%20%20a.href%3DURL.createObjectURL(new%20Blob(%5Bpage%5D%2C%7Btype%3A'text%2Fhtml'%7D))%3Ba.click()%3B%0A%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20ui.status.textContent%3D'Standalone%20installer%20created.%20Review%20it%20before%20sharing.'%3B%0A%7D)%3B%0A%7D)()</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/bookmarklet-installation-page-generator.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  // A menu can retain its published version numbers after options are removed.
+  const ids = versions?.getAttribute('data-version-ids')?.split(',').map(Number);
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') {
+      const id = ids?.[versions.selectedIndex] ?? versions.selectedIndex + 1;
+      history.replaceState(null, '', id === 1 ? location.href.split('#')[0] : '#v' + id);
+    }
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    const index = ids ? ids.indexOf(n) : n - 1;
+    if (index >= 0 && index < versions.length) versions.selectedIndex = index;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -196,6 +196,16 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Archive.ph History](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-ph.html) — Look for archived copies of a page or go straight to its most recent snapshot. · Versions: Standard / Newest snapshot
 - [Save to Archive.ph](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-ph-save.html) — Pass the current address to the Archive.ph submission page.
 
+### Bookmarklets for bookmarklets
+- [Bookmarklet Launcher](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-launcher.html) — Run one of eight built-in tools from a searchable floating menu.
+- [Bookmarklet Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-finder.html) — List JavaScript links on the page and copy their URLs without running them.
+- [Bookmarklet Decoder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-decoder.html) — Turn a percent-encoded bookmarklet URL into JavaScript without executing it.
+- [Bookmarklet Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-maker.html) — Convert JavaScript into an encoded bookmarklet URL for copying.
+- [Bookmarklet Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-inspector.html) — Scan bookmarklet source for code length, URL literals, dependencies, network calls and storage references.
+- [Bookmarklet Comparator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-comparator.html) — Compare two decoded bookmarklets with spacing normalized and differences marked.
+- [Bookmarklet Installation Page Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-installation-page-generator.html) — Download a standalone HTML installer for a named script using the catalog design.
+- [Bookmarklet Bundle Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-bundle-maker.html) — Combine selected bookmarklets into a self-contained searchable launcher.
+
 ### Utilities
 - [Corner Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/corner-timer.html) — Start a floating stopwatch or switch to a countdown with a chime. Drag the timer anywhere.
 - [Filled Form Bookmarklet Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/filled_form_bookmarklet_maker.html) — Create a second bookmark that restores form values without submitting them. Avoid sensitive information.
