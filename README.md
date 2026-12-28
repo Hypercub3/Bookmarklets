@@ -127,6 +127,17 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
 
 ### Images
+- [Image Viewer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-viewer.html) — Magnify a page image or change the background behind transparent pixels. · Versions: Image Magnifier / Image Background Switcher
+- [Image Comparison](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-comparison.html) — Compare two images side by side, with a divider, by blending or by difference.
+- [Image Contact Sheet](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-contact-sheet.html) — Print a thumbnail grid with filenames and intrinsic dimensions.
+- [Image Colors](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-colors.html) — Copy a pixel color or build a palette of dominant colors. · Versions: Image Color Picker / Image Color Palette
+- [Image Appearance](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-appearance.html) — Adjust colors and sharpness or rotate and flip an image temporarily. · Versions: Image Adjustments / Image Rotation
+- [Image Export](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-export.html) — Convert, resize or crop an image and save the result. · Versions: Image Converter / Image Resizer / Image Cropper
+- [Image Details](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-details.html) — Inspect image files or overlay dimensions and alternative text. · Versions: Image Information / Image Resolution Overlay / Image Alt Text Viewer
+- [Image Diagnostics](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-diagnostics.html) — Find duplicate images or locate failed loads. · Versions: Duplicate Image Finder / Broken Image Finder
+- [Image Sources](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-sources.html) — Explore responsive image sources or click images to collect their URLs. · Versions: Show Full Resolution Images / Image URL Copier
+- [SVG Extractor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/svg-extractor.html) — Preview and save a sanitized copy of an inline SVG graphic.
+- [Advanced Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/advanced-image-gallery.html) — Filter and sort page images by resolution, shape, format and available byte size.
 - [Image Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-inspector.html) — Browse page images with intrinsic and displayed dimensions, estimated format and source URL.
 - [Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-gallery.html) — Browse unique page images in a lightbox with captions.
 - [Largest Image](https://hypercub3.github.io/Bookmarklets/Bookmarklets/largest-image.html) — Open the loaded image with the largest intrinsic pixel area in a new tab.
@@ -142,6 +153,15 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Find Free Icons](https://hypercub3.github.io/Bookmarklets/Bookmarklets/icons.html) — Search Iconfinder with its free price filter applied.
 
 ### Media
+- [Video Navigation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-navigation.html) — Step through a video by estimated frames or jump by seconds. · Versions: Video Frame Stepper / Video Seek Controls
+- [Video Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-bookmarks.html) — Save named timestamps or repeating sections for a video. · Versions: Video Bookmarks / Video Loop Manager
+- [Video Contact Sheet](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-contact-sheet.html) — Create a printable grid of evenly spaced video frames with timestamps.
+- [Video Appearance](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-appearance.html) — Adjust zoom, position, colors, rotation or aspect ratio. · Versions: Video Zoom & Pan / Video Adjustments / Video Rotation / Video Aspect Ratio
+- [Video Viewing Modes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-viewing-modes.html) — Enlarge the player, dim the page or hide the picture. · Versions: Video Theater Mode / Lights Out / Audio Only
+- [Video Information](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-information.html) — View live playback statistics or estimate remaining time at the current speed. · Versions: Video Information / Video Remaining Time
+- [Video Sleep Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-sleep-timer.html) — Pause the chosen video after a specified number of minutes.
+- [Subtitles](https://hypercub3.github.io/Bookmarklets/Bookmarklets/subtitles.html) — Restyle readable captions or export them as text, SRT or WebVTT. · Versions: Subtitle Controls / Subtitle Extractor
+- [Media Control Panel](https://hypercub3.github.io/Bookmarklets/Bookmarklets/media-control-panel.html) — Control several players, mute them together or locate their sources. · Versions: Media Control Panel / Mute All Media / Media Finder
 - [Video Speed Controller](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-speed-controller.html) — Set the selected video speed with presets or steps of 0.05×.
 - [Video Loop A-B](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-loop-a-b.html) — Repeat a section of a video between two times you choose.
 - [Video Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-controls.html) — Show the browser’s native controls on videos in the current document.

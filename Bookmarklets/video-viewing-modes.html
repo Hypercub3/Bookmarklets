@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Viewing Modes · Bookmarklets</title>
+<meta name="description" content="Enlarge the player, dim the page or hide the picture.">
+<style data-installer>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 80px;
+      background: var(--bg);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--blue-50);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--slate-800);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      cursor: grab;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .bookmarklet-btn:active {
+      cursor: grabbing;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      padding: 11px 16px;
+      background: var(--card);
+      color: var(--slate-800);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .drag-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--slate-800);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue-700);
+      user-select: none;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      background: var(--slate-900);
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-400);
+      margin-top: 32px;
+    }
+  
+a{color:var(--blue-700)}
+.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pick{color:#854d0e;background:#fef3c7}
+.config{margin-bottom:18px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px;min-width:0}
+select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
+textarea{width:100%;font:14px monospace}
+#status:empty,.config:empty{display:none}
+#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
+[aria-disabled=true],:disabled{opacity:.6;cursor:default}
+.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
+.bookmarklet-btn{overflow-wrap:anywhere}
+.sample{border-left:3px solid #60a5fa;padding:0 15px}
+p:last-child{margin-bottom:0}
+footer{color:#475569}
+@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../index.html">← All bookmarklets</a>
+<div class="hero">
+<span class="badge">Media</span>
+<h1>Video Viewing Modes</h1>
+<p class="lead">Enlarge the player, dim the page or hide the picture.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Enlarge a video against a dark backdrop."><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20studio(ui)%7B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%7D%3Dui%3B%0A%20%20const%20say%3Dtext%3D%3Eui.status.textContent%3Dtext%3B%0A%20%20if(!ui.root.querySelector('style%20%2B%20section%20~%20style'))node(ui.root%2C'style'%2C'section%7Bwidth%3Amin(430px%2C100vw%20-%2024px)%7Dlabel%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bjustify-content%3Aspace-between%3Bmargin%3A9px%200%7Dinput%2Cselect%7Bfont%3Ainherit%3Bmin-width%3A0%3Bmax-width%3A65%25%3Bpadding%3A6px%3Bborder%3A1px%20solid%20%23bed0e2%3Bborder-radius%3A6px%7Dinput%5Btype%3Dnumber%5D%7Bwidth%3A95px%7Dinput%5Btype%3Drange%5D%7Bwidth%3A55%25%7Dcanvas%2Cimg%7Bmax-width%3A100%25%7Darticle%7Bborder-top%3A1px%20solid%20%23d8e2ee%3Bpadding%3A9px%200%3Boverflow-wrap%3Aanywhere%7Dfooter%7Bmargin-top%3A8px%7Dsmall%7Bdisplay%3Ablock%3Bcolor%3A%2350617a%7Dbutton%7Boverflow-wrap%3Aanywhere%3Bmax-width%3A100%25%7D')%3B%0A%20%20function%20field(name%2Cvalue%2Cmin%2Cmax%2Cstep%3D1%2Ctype%3D'number')%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'input')%3B%0A%20%20%20%20el.type%3Dtype%3Bel.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20if(min!%3Dnull)Object.assign(el%2C%7Bmin%2Cmax%2Cstep%7D)%3B%0A%20%20%20%20if(type%3D%3D%3D'checkbox')el.checked%3Dvalue%3Belse%20el.value%3Dvalue%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20range(name%2Cvalue%2Cmin%2Cmax%2Cchange%2Cstep%3D1)%7B%0A%20%20%20%20const%20el%3Dfield(name%2Cvalue%2Cmin%2Cmax%2Cstep%2C'range')%3B%0A%20%20%20%20const%20out%3Dnode(el.parentNode%2C'small'%2Cvalue)%3B%0A%20%20%20%20el.oninput%3D()%3D%3E%7Bout.textContent%3Del.value%3Bchange(%2Bel.value)%7D%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20choose(name%2Clabels%2Cchange)%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'select')%3B%0A%20%20%20%20el.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20labels.forEach(label%3D%3Enode(el%2C'option'%2Clabel))%3B%0A%20%20%20%20el.onchange%3D()%3D%3Echange%3F.(el.selectedIndex)%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20act(name%2Cfn%2Cparent%3Dactions)%7B%0A%20%20%20%20return%20button(parent%2Cname%2Casync%20e%3D%3E%7B%0A%20%20%20%20%20%20try%7Bawait%20fn(e)%7Dcatch(err)%7Bsay(err.name%3D%3D%3D'SecurityError'%3F'This%20site%20prevents%20pixel%20access.'%3Aerr.message%7C%7C'Unavailable%20on%20this%20page.')%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20function%20listen(target%2Ctype%2Cfn)%7Btarget.addEventListener(type%2Cfn%2C%7Bsignal%7D)%7D%0A%20%20function%20clean(fn)%7Bsignal.addEventListener('abort'%2Cfn%2C%7Bonce%3Atrue%7D)%7D%0A%20%20function%20interval(fn%2Cms%3D400)%7Bconst%20id%3DsetInterval(fn%2Cms)%3Bclean(()%3D%3EclearInterval(id))%3Bfn()%7D%0A%20%20function%20temporary(el)%7B%0A%20%20%20%20const%20old%3Dnew%20Map()%3B%0A%20%20%20%20function%20restore()%7B%0A%20%20%20%20%20%20for(const%20%5Bkey%2C%5Bvalue%2Cpriority%5D%5D%20of%20old)el.style.setProperty(key%2Cvalue%2Cpriority)%3B%0A%20%20%20%20%20%20old.clear()%3B%0A%20%20%20%20%7D%0A%20%20%20%20clean(restore)%3B%0A%20%20%20%20return%20(styles%3D%7B%7D)%3D%3E%7B%0A%20%20%20%20%20%20restore()%3B%0A%20%20%20%20%20%20for(const%20%5Bkey%2Cvalue%5D%20of%20Object.entries(styles))%7B%0A%20%20%20%20%20%20%20%20old.set(key%2C%5Bel.style.getPropertyValue(key)%2Cel.style.getPropertyPriority(key)%5D)%3B%0A%20%20%20%20%20%20%20%20el.style.setProperty(key%2Cvalue%2C'important')%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%3B%0A%20%20%7D%0A%20%20async%20function%20copy(value)%7B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(value)%3Bsay('Copied.')%7D%0A%20%20%20%20catch%7Bconst%20t%3Dnode(body%2C'textarea')%3Bt.value%3Dvalue%3Bt.select()%3Bsay('Copy%20the%20selected%20text%20manually.')%7D%0A%20%20%7D%0A%20%20function%20save(blob%2Cname)%7B%0A%20%20%20%20if(!blob)throw%20Error('Could%20not%20encode%20this%20file.')%3B%0A%20%20%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20%20%20a.href%3DURL.createObjectURL(blob)%3Ba.download%3Dname%3Ba.click()%3B%0A%20%20%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20%7D%0A%20%20function%20clock(t)%7B%0A%20%20%20%20if(!Number.isFinite(t))return%20'Live%20or%20unknown'%3B%0A%20%20%20%20const%20s%3DMath.floor(Math.max(0%2Ct))%3B%0A%20%20%20%20return%20%5BMath.floor(s%2F3600)%2CMath.floor(s%2F60)%2560%2Cs%2560%5D.map(x%3D%3EString(x).padStart(2%2C'0')).join('%3A')%3B%0A%20%20%7D%0A%20%20return%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3B%0A%7D%0Afunction%20videoPanel(id%2Ctitle%2Csetup)%7B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20const%20videos%3D%5B...document.querySelectorAll('video')%5D%3B%0A%20%20if(!videos.length)%7Bui.status.textContent%3D'No%20video%20found%20in%20this%20document.%20Open%20the%20video%20page%20directly.'%3Breturn%7D%0A%20%20const%20picker%3Dnode(node(ui.body%2C'label'%2C'Video%20')%2C'select')%3B%0A%20%20picker.style.maxWidth%3D'100%25'%3B%0A%20%20videos.forEach((v%2Ci)%3D%3Enode(picker%2C'option'%2C(i%2B1)%2B'%20%C2%B7%20'%2B(v.title%7C%7Cv.getAttribute('aria-label')%7C%7Cv.videoWidth%2B'%20%C3%97%20'%2Bv.videoHeight)%2B(v.paused%3F''%3A'%20%C2%B7%20playing')))%3B%0A%20%20picker.selectedIndex%3DMath.max(0%2Cvideos.findIndex(v%3D%3E!v.paused))%3B%0A%20%20const%20area%3Dnode(ui.body%2C'div')%3B%0A%20%20let%20session%3B%0A%20%20function%20change()%7B%0A%20%20%20%20session%3F.abort()%3B%0A%20%20%20%20session%3Dnew%20AbortController()%3B%0A%20%20%20%20area.replaceChildren()%3Bui.actions.replaceChildren()%3Bui.status.textContent%3D''%3B%0A%20%20%20%20setup(%7B...ui%2Cbody%3Aarea%2Csignal%3Asession.signal%7D%2Cvideos%5Bpicker.selectedIndex%5D)%3B%0A%20%20%7D%0A%20%20picker.onchange%3Dchange%3B%0A%20%20ui.signal.onabort%3D()%3D%3Esession%3F.abort()%3B%0A%20%20change()%3B%0A%7D%0Afunction%20toolvideoviewingmodes(ui%2Cmode%2Cv)%7B%0A%20%20Object.assign(ui%2Cstudio(ui))%3B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3Dui%3B%0A%20%20if(!mode)temporary(v)(%7Bposition%3A'fixed'%2Cinset%3A'0'%2Cmargin%3A'auto'%2Cwidth%3A'96vw'%2Cheight%3A'92vh'%2C'max-width'%3A'none'%2C'max-height'%3A'none'%2C'object-fit'%3A'contain'%2Cbackground%3A'black'%2C'box-shadow'%3A'0%200%200%20110vmax%20%23000e'%2C'z-index'%3A'2147483646'%7D)%3B%0A%20%20else%20if(mode%3D%3D%3D2)temporary(v)(%7Bopacity%3A'0'%7D)%3B%0A%20%20else%7B%0A%20%20%20const%20shade%3Dnode(ui.root%2C'div')%3Bclean(()%3D%3Eshade.remove())%3B%0A%20%20%20const%20level%3Drange('Darkness'%2C85%2C0%2C100%2Cdraw)%3B%0A%20%20%20function%20draw()%7Bconst%20r%3Dv.getBoundingClientRect()%3Bshade.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Bz-index%3A-1%3Bleft%3A'%2Br.left%2B'px%3Btop%3A'%2Br.top%2B'px%3Bwidth%3A'%2Br.width%2B'px%3Bheight%3A'%2Br.height%2B'px%3Bbox-shadow%3A0%200%200%20110vmax%20rgba(0%2C0%2C0%2C'%2Blevel.value%2F100%2B')'%7D%0A%20%20%20interval(draw%2C100)%0A%20%20%7D%0A%7D%0AvideoPanel(%22video-viewing-modes%22%2C%22Video%20Theater%20Mode%22%2C(ui%2Cv)%3D%3Etoolvideoviewingmodes(ui%2C0%2Cv))%3B%0A%7D)()">Video Theater Mode</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20studio(ui)%7B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%7D%3Dui%3B%0A%20%20const%20say%3Dtext%3D%3Eui.status.textContent%3Dtext%3B%0A%20%20if(!ui.root.querySelector('style%20%2B%20section%20~%20style'))node(ui.root%2C'style'%2C'section%7Bwidth%3Amin(430px%2C100vw%20-%2024px)%7Dlabel%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bjustify-content%3Aspace-between%3Bmargin%3A9px%200%7Dinput%2Cselect%7Bfont%3Ainherit%3Bmin-width%3A0%3Bmax-width%3A65%25%3Bpadding%3A6px%3Bborder%3A1px%20solid%20%23bed0e2%3Bborder-radius%3A6px%7Dinput%5Btype%3Dnumber%5D%7Bwidth%3A95px%7Dinput%5Btype%3Drange%5D%7Bwidth%3A55%25%7Dcanvas%2Cimg%7Bmax-width%3A100%25%7Darticle%7Bborder-top%3A1px%20solid%20%23d8e2ee%3Bpadding%3A9px%200%3Boverflow-wrap%3Aanywhere%7Dfooter%7Bmargin-top%3A8px%7Dsmall%7Bdisplay%3Ablock%3Bcolor%3A%2350617a%7Dbutton%7Boverflow-wrap%3Aanywhere%3Bmax-width%3A100%25%7D')%3B%0A%20%20function%20field(name%2Cvalue%2Cmin%2Cmax%2Cstep%3D1%2Ctype%3D'number')%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'input')%3B%0A%20%20%20%20el.type%3Dtype%3Bel.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20if(min!%3Dnull)Object.assign(el%2C%7Bmin%2Cmax%2Cstep%7D)%3B%0A%20%20%20%20if(type%3D%3D%3D'checkbox')el.checked%3Dvalue%3Belse%20el.value%3Dvalue%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20range(name%2Cvalue%2Cmin%2Cmax%2Cchange%2Cstep%3D1)%7B%0A%20%20%20%20const%20el%3Dfield(name%2Cvalue%2Cmin%2Cmax%2Cstep%2C'range')%3B%0A%20%20%20%20const%20out%3Dnode(el.parentNode%2C'small'%2Cvalue)%3B%0A%20%20%20%20el.oninput%3D()%3D%3E%7Bout.textContent%3Del.value%3Bchange(%2Bel.value)%7D%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20choose(name%2Clabels%2Cchange)%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'select')%3B%0A%20%20%20%20el.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20labels.forEach(label%3D%3Enode(el%2C'option'%2Clabel))%3B%0A%20%20%20%20el.onchange%3D()%3D%3Echange%3F.(el.selectedIndex)%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20act(name%2Cfn%2Cparent%3Dactions)%7B%0A%20%20%20%20return%20button(parent%2Cname%2Casync%20e%3D%3E%7B%0A%20%20%20%20%20%20try%7Bawait%20fn(e)%7Dcatch(err)%7Bsay(err.name%3D%3D%3D'SecurityError'%3F'This%20site%20prevents%20pixel%20access.'%3Aerr.message%7C%7C'Unavailable%20on%20this%20page.')%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20function%20listen(target%2Ctype%2Cfn)%7Btarget.addEventListener(type%2Cfn%2C%7Bsignal%7D)%7D%0A%20%20function%20clean(fn)%7Bsignal.addEventListener('abort'%2Cfn%2C%7Bonce%3Atrue%7D)%7D%0A%20%20function%20interval(fn%2Cms%3D400)%7Bconst%20id%3DsetInterval(fn%2Cms)%3Bclean(()%3D%3EclearInterval(id))%3Bfn()%7D%0A%20%20function%20temporary(el)%7B%0A%20%20%20%20const%20old%3Dnew%20Map()%3B%0A%20%20%20%20function%20restore()%7B%0A%20%20%20%20%20%20for(const%20%5Bkey%2C%5Bvalue%2Cpriority%5D%5D%20of%20old)el.style.setProperty(key%2Cvalue%2Cpriority)%3B%0A%20%20%20%20%20%20old.clear()%3B%0A%20%20%20%20%7D%0A%20%20%20%20clean(restore)%3B%0A%20%20%20%20return%20(styles%3D%7B%7D)%3D%3E%7B%0A%20%20%20%20%20%20restore()%3B%0A%20%20%20%20%20%20for(const%20%5Bkey%2Cvalue%5D%20of%20Object.entries(styles))%7B%0A%20%20%20%20%20%20%20%20old.set(key%2C%5Bel.style.getPropertyValue(key)%2Cel.style.getPropertyPriority(key)%5D)%3B%0A%20%20%20%20%20%20%20%20el.style.setProperty(key%2Cvalue%2C'important')%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%3B%0A%20%20%7D%0A%20%20async%20function%20copy(value)%7B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(value)%3Bsay('Copied.')%7D%0A%20%20%20%20catch%7Bconst%20t%3Dnode(body%2C'textarea')%3Bt.value%3Dvalue%3Bt.select()%3Bsay('Copy%20the%20selected%20text%20manually.')%7D%0A%20%20%7D%0A%20%20function%20save(blob%2Cname)%7B%0A%20%20%20%20if(!blob)throw%20Error('Could%20not%20encode%20this%20file.')%3B%0A%20%20%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20%20%20a.href%3DURL.createObjectURL(blob)%3Ba.download%3Dname%3Ba.click()%3B%0A%20%20%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20%7D%0A%20%20function%20clock(t)%7B%0A%20%20%20%20if(!Number.isFinite(t))return%20'Live%20or%20unknown'%3B%0A%20%20%20%20const%20s%3DMath.floor(Math.max(0%2Ct))%3B%0A%20%20%20%20return%20%5BMath.floor(s%2F3600)%2CMath.floor(s%2F60)%2560%2Cs%2560%5D.map(x%3D%3EString(x).padStart(2%2C'0')).join('%3A')%3B%0A%20%20%7D%0A%20%20return%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3B%0A%7D%0Afunction%20videoPanel(id%2Ctitle%2Csetup)%7B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20const%20videos%3D%5B...document.querySelectorAll('video')%5D%3B%0A%20%20if(!videos.length)%7Bui.status.textContent%3D'No%20video%20found%20in%20this%20document.%20Open%20the%20video%20page%20directly.'%3Breturn%7D%0A%20%20const%20picker%3Dnode(node(ui.body%2C'label'%2C'Video%20')%2C'select')%3B%0A%20%20picker.style.maxWidth%3D'100%25'%3B%0A%20%20videos.forEach((v%2Ci)%3D%3Enode(picker%2C'option'%2C(i%2B1)%2B'%20%C2%B7%20'%2B(v.title%7C%7Cv.getAttribute('aria-label')%7C%7Cv.videoWidth%2B'%20%C3%97%20'%2Bv.videoHeight)%2B(v.paused%3F''%3A'%20%C2%B7%20playing')))%3B%0A%20%20picker.selectedIndex%3DMath.max(0%2Cvideos.findIndex(v%3D%3E!v.paused))%3B%0A%20%20const%20area%3Dnode(ui.body%2C'div')%3B%0A%20%20let%20session%3B%0A%20%20function%20change()%7B%0A%20%20%20%20session%3F.abort()%3B%0A%20%20%20%20session%3Dnew%20AbortController()%3B%0A%20%20%20%20area.replaceChildren()%3Bui.actions.replaceChildren()%3Bui.status.textContent%3D''%3B%0A%20%20%20%20setup(%7B...ui%2Cbody%3Aarea%2Csignal%3Asession.signal%7D%2Cvideos%5Bpicker.selectedIndex%5D)%3B%0A%20%20%7D%0A%20%20picker.onchange%3Dchange%3B%0A%20%20ui.signal.onabort%3D()%3D%3Esession%3F.abort()%3B%0A%20%20change()%3B%0A%7D%0Afunction%20toolvideoviewingmodes(ui%2Cmode%2Cv)%7B%0A%20%20Object.assign(ui%2Cstudio(ui))%3B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3Dui%3B%0A%20%20if(!mode)temporary(v)(%7Bposition%3A'fixed'%2Cinset%3A'0'%2Cmargin%3A'auto'%2Cwidth%3A'96vw'%2Cheight%3A'92vh'%2C'max-width'%3A'none'%2C'max-height'%3A'none'%2C'object-fit'%3A'contain'%2Cbackground%3A'black'%2C'box-shadow'%3A'0%200%200%20110vmax%20%23000e'%2C'z-index'%3A'2147483646'%7D)%3B%0A%20%20else%20if(mode%3D%3D%3D2)temporary(v)(%7Bopacity%3A'0'%7D)%3B%0A%20%20else%7B%0A%20%20%20const%20shade%3Dnode(ui.root%2C'div')%3Bclean(()%3D%3Eshade.remove())%3B%0A%20%20%20const%20level%3Drange('Darkness'%2C85%2C0%2C100%2Cdraw)%3B%0A%20%20%20function%20draw()%7Bconst%20r%3Dv.getBoundingClientRect()%3Bshade.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Bz-index%3A-1%3Bleft%3A'%2Br.left%2B'px%3Btop%3A'%2Br.top%2B'px%3Bwidth%3A'%2Br.width%2B'px%3Bheight%3A'%2Br.height%2B'px%3Bbox-shadow%3A0%200%200%20110vmax%20rgba(0%2C0%2C0%2C'%2Blevel.value%2F100%2B')'%7D%0A%20%20%20interval(draw%2C100)%0A%20%20%7D%0A%7D%0AvideoPanel(%22video-viewing-modes%22%2C%22Lights%20Out%22%2C(ui%2Cv)%3D%3Etoolvideoviewingmodes(ui%2C1%2Cv))%3B%0A%7D)()">Lights Out</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20studio(ui)%7B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%7D%3Dui%3B%0A%20%20const%20say%3Dtext%3D%3Eui.status.textContent%3Dtext%3B%0A%20%20if(!ui.root.querySelector('style%20%2B%20section%20~%20style'))node(ui.root%2C'style'%2C'section%7Bwidth%3Amin(430px%2C100vw%20-%2024px)%7Dlabel%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bjustify-content%3Aspace-between%3Bmargin%3A9px%200%7Dinput%2Cselect%7Bfont%3Ainherit%3Bmin-width%3A0%3Bmax-width%3A65%25%3Bpadding%3A6px%3Bborder%3A1px%20solid%20%23bed0e2%3Bborder-radius%3A6px%7Dinput%5Btype%3Dnumber%5D%7Bwidth%3A95px%7Dinput%5Btype%3Drange%5D%7Bwidth%3A55%25%7Dcanvas%2Cimg%7Bmax-width%3A100%25%7Darticle%7Bborder-top%3A1px%20solid%20%23d8e2ee%3Bpadding%3A9px%200%3Boverflow-wrap%3Aanywhere%7Dfooter%7Bmargin-top%3A8px%7Dsmall%7Bdisplay%3Ablock%3Bcolor%3A%2350617a%7Dbutton%7Boverflow-wrap%3Aanywhere%3Bmax-width%3A100%25%7D')%3B%0A%20%20function%20field(name%2Cvalue%2Cmin%2Cmax%2Cstep%3D1%2Ctype%3D'number')%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'input')%3B%0A%20%20%20%20el.type%3Dtype%3Bel.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20if(min!%3Dnull)Object.assign(el%2C%7Bmin%2Cmax%2Cstep%7D)%3B%0A%20%20%20%20if(type%3D%3D%3D'checkbox')el.checked%3Dvalue%3Belse%20el.value%3Dvalue%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20range(name%2Cvalue%2Cmin%2Cmax%2Cchange%2Cstep%3D1)%7B%0A%20%20%20%20const%20el%3Dfield(name%2Cvalue%2Cmin%2Cmax%2Cstep%2C'range')%3B%0A%20%20%20%20const%20out%3Dnode(el.parentNode%2C'small'%2Cvalue)%3B%0A%20%20%20%20el.oninput%3D()%3D%3E%7Bout.textContent%3Del.value%3Bchange(%2Bel.value)%7D%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20choose(name%2Clabels%2Cchange)%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'select')%3B%0A%20%20%20%20el.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20labels.forEach(label%3D%3Enode(el%2C'option'%2Clabel))%3B%0A%20%20%20%20el.onchange%3D()%3D%3Echange%3F.(el.selectedIndex)%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20act(name%2Cfn%2Cparent%3Dactions)%7B%0A%20%20%20%20return%20button(parent%2Cname%2Casync%20e%3D%3E%7B%0A%20%20%20%20%20%20try%7Bawait%20fn(e)%7Dcatch(err)%7Bsay(err.name%3D%3D%3D'SecurityError'%3F'This%20site%20prevents%20pixel%20access.'%3Aerr.message%7C%7C'Unavailable%20on%20this%20page.')%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20function%20listen(target%2Ctype%2Cfn)%7Btarget.addEventListener(type%2Cfn%2C%7Bsignal%7D)%7D%0A%20%20function%20clean(fn)%7Bsignal.addEventListener('abort'%2Cfn%2C%7Bonce%3Atrue%7D)%7D%0A%20%20function%20interval(fn%2Cms%3D400)%7Bconst%20id%3DsetInterval(fn%2Cms)%3Bclean(()%3D%3EclearInterval(id))%3Bfn()%7D%0A%20%20function%20temporary(el)%7B%0A%20%20%20%20const%20old%3Dnew%20Map()%3B%0A%20%20%20%20function%20restore()%7B%0A%20%20%20%20%20%20for(const%20%5Bkey%2C%5Bvalue%2Cpriority%5D%5D%20of%20old)el.style.setProperty(key%2Cvalue%2Cpriority)%3B%0A%20%20%20%20%20%20old.clear()%3B%0A%20%20%20%20%7D%0A%20%20%20%20clean(restore)%3B%0A%20%20%20%20return%20(styles%3D%7B%7D)%3D%3E%7B%0A%20%20%20%20%20%20restore()%3B%0A%20%20%20%20%20%20for(const%20%5Bkey%2Cvalue%5D%20of%20Object.entries(styles))%7B%0A%20%20%20%20%20%20%20%20old.set(key%2C%5Bel.style.getPropertyValue(key)%2Cel.style.getPropertyPriority(key)%5D)%3B%0A%20%20%20%20%20%20%20%20el.style.setProperty(key%2Cvalue%2C'important')%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%3B%0A%20%20%7D%0A%20%20async%20function%20copy(value)%7B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(value)%3Bsay('Copied.')%7D%0A%20%20%20%20catch%7Bconst%20t%3Dnode(body%2C'textarea')%3Bt.value%3Dvalue%3Bt.select()%3Bsay('Copy%20the%20selected%20text%20manually.')%7D%0A%20%20%7D%0A%20%20function%20save(blob%2Cname)%7B%0A%20%20%20%20if(!blob)throw%20Error('Could%20not%20encode%20this%20file.')%3B%0A%20%20%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20%20%20a.href%3DURL.createObjectURL(blob)%3Ba.download%3Dname%3Ba.click()%3B%0A%20%20%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20%7D%0A%20%20function%20clock(t)%7B%0A%20%20%20%20if(!Number.isFinite(t))return%20'Live%20or%20unknown'%3B%0A%20%20%20%20const%20s%3DMath.floor(Math.max(0%2Ct))%3B%0A%20%20%20%20return%20%5BMath.floor(s%2F3600)%2CMath.floor(s%2F60)%2560%2Cs%2560%5D.map(x%3D%3EString(x).padStart(2%2C'0')).join('%3A')%3B%0A%20%20%7D%0A%20%20return%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3B%0A%7D%0Afunction%20videoPanel(id%2Ctitle%2Csetup)%7B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20const%20videos%3D%5B...document.querySelectorAll('video')%5D%3B%0A%20%20if(!videos.length)%7Bui.status.textContent%3D'No%20video%20found%20in%20this%20document.%20Open%20the%20video%20page%20directly.'%3Breturn%7D%0A%20%20const%20picker%3Dnode(node(ui.body%2C'label'%2C'Video%20')%2C'select')%3B%0A%20%20picker.style.maxWidth%3D'100%25'%3B%0A%20%20videos.forEach((v%2Ci)%3D%3Enode(picker%2C'option'%2C(i%2B1)%2B'%20%C2%B7%20'%2B(v.title%7C%7Cv.getAttribute('aria-label')%7C%7Cv.videoWidth%2B'%20%C3%97%20'%2Bv.videoHeight)%2B(v.paused%3F''%3A'%20%C2%B7%20playing')))%3B%0A%20%20picker.selectedIndex%3DMath.max(0%2Cvideos.findIndex(v%3D%3E!v.paused))%3B%0A%20%20const%20area%3Dnode(ui.body%2C'div')%3B%0A%20%20let%20session%3B%0A%20%20function%20change()%7B%0A%20%20%20%20session%3F.abort()%3B%0A%20%20%20%20session%3Dnew%20AbortController()%3B%0A%20%20%20%20area.replaceChildren()%3Bui.actions.replaceChildren()%3Bui.status.textContent%3D''%3B%0A%20%20%20%20setup(%7B...ui%2Cbody%3Aarea%2Csignal%3Asession.signal%7D%2Cvideos%5Bpicker.selectedIndex%5D)%3B%0A%20%20%7D%0A%20%20picker.onchange%3Dchange%3B%0A%20%20ui.signal.onabort%3D()%3D%3Esession%3F.abort()%3B%0A%20%20change()%3B%0A%7D%0Afunction%20toolvideoviewingmodes(ui%2Cmode%2Cv)%7B%0A%20%20Object.assign(ui%2Cstudio(ui))%3B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3Dui%3B%0A%20%20if(!mode)temporary(v)(%7Bposition%3A'fixed'%2Cinset%3A'0'%2Cmargin%3A'auto'%2Cwidth%3A'96vw'%2Cheight%3A'92vh'%2C'max-width'%3A'none'%2C'max-height'%3A'none'%2C'object-fit'%3A'contain'%2Cbackground%3A'black'%2C'box-shadow'%3A'0%200%200%20110vmax%20%23000e'%2C'z-index'%3A'2147483646'%7D)%3B%0A%20%20else%20if(mode%3D%3D%3D2)temporary(v)(%7Bopacity%3A'0'%7D)%3B%0A%20%20else%7B%0A%20%20%20const%20shade%3Dnode(ui.root%2C'div')%3Bclean(()%3D%3Eshade.remove())%3B%0A%20%20%20const%20level%3Drange('Darkness'%2C85%2C0%2C100%2Cdraw)%3B%0A%20%20%20function%20draw()%7Bconst%20r%3Dv.getBoundingClientRect()%3Bshade.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Bz-index%3A-1%3Bleft%3A'%2Br.left%2B'px%3Btop%3A'%2Br.top%2B'px%3Bwidth%3A'%2Br.width%2B'px%3Bheight%3A'%2Br.height%2B'px%3Bbox-shadow%3A0%200%200%20110vmax%20rgba(0%2C0%2C0%2C'%2Blevel.value%2F100%2B')'%7D%0A%20%20%20interval(draw%2C100)%0A%20%20%7D%0A%7D%0AvideoPanel(%22video-viewing-modes%22%2C%22Audio%20Only%22%2C(ui%2Cv)%3D%3Etoolvideoviewingmodes(ui%2C2%2Cv))%3B%0A%7D)()">Audio Only</option></select></label></div>
+<div class="install-box">
+<a class="bookmarklet-btn" id="bm-link" data-helpers="panel studio video toolvideoviewingmodes" data-sources="video-theater-mode lights-out audio-only" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20studio(ui)%7B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%7D%3Dui%3B%0A%20%20const%20say%3Dtext%3D%3Eui.status.textContent%3Dtext%3B%0A%20%20if(!ui.root.querySelector('style%20%2B%20section%20~%20style'))node(ui.root%2C'style'%2C'section%7Bwidth%3Amin(430px%2C100vw%20-%2024px)%7Dlabel%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bjustify-content%3Aspace-between%3Bmargin%3A9px%200%7Dinput%2Cselect%7Bfont%3Ainherit%3Bmin-width%3A0%3Bmax-width%3A65%25%3Bpadding%3A6px%3Bborder%3A1px%20solid%20%23bed0e2%3Bborder-radius%3A6px%7Dinput%5Btype%3Dnumber%5D%7Bwidth%3A95px%7Dinput%5Btype%3Drange%5D%7Bwidth%3A55%25%7Dcanvas%2Cimg%7Bmax-width%3A100%25%7Darticle%7Bborder-top%3A1px%20solid%20%23d8e2ee%3Bpadding%3A9px%200%3Boverflow-wrap%3Aanywhere%7Dfooter%7Bmargin-top%3A8px%7Dsmall%7Bdisplay%3Ablock%3Bcolor%3A%2350617a%7Dbutton%7Boverflow-wrap%3Aanywhere%3Bmax-width%3A100%25%7D')%3B%0A%20%20function%20field(name%2Cvalue%2Cmin%2Cmax%2Cstep%3D1%2Ctype%3D'number')%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'input')%3B%0A%20%20%20%20el.type%3Dtype%3Bel.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20if(min!%3Dnull)Object.assign(el%2C%7Bmin%2Cmax%2Cstep%7D)%3B%0A%20%20%20%20if(type%3D%3D%3D'checkbox')el.checked%3Dvalue%3Belse%20el.value%3Dvalue%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20range(name%2Cvalue%2Cmin%2Cmax%2Cchange%2Cstep%3D1)%7B%0A%20%20%20%20const%20el%3Dfield(name%2Cvalue%2Cmin%2Cmax%2Cstep%2C'range')%3B%0A%20%20%20%20const%20out%3Dnode(el.parentNode%2C'small'%2Cvalue)%3B%0A%20%20%20%20el.oninput%3D()%3D%3E%7Bout.textContent%3Del.value%3Bchange(%2Bel.value)%7D%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20choose(name%2Clabels%2Cchange)%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'select')%3B%0A%20%20%20%20el.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20labels.forEach(label%3D%3Enode(el%2C'option'%2Clabel))%3B%0A%20%20%20%20el.onchange%3D()%3D%3Echange%3F.(el.selectedIndex)%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20act(name%2Cfn%2Cparent%3Dactions)%7B%0A%20%20%20%20return%20button(parent%2Cname%2Casync%20e%3D%3E%7B%0A%20%20%20%20%20%20try%7Bawait%20fn(e)%7Dcatch(err)%7Bsay(err.name%3D%3D%3D'SecurityError'%3F'This%20site%20prevents%20pixel%20access.'%3Aerr.message%7C%7C'Unavailable%20on%20this%20page.')%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20function%20listen(target%2Ctype%2Cfn)%7Btarget.addEventListener(type%2Cfn%2C%7Bsignal%7D)%7D%0A%20%20function%20clean(fn)%7Bsignal.addEventListener('abort'%2Cfn%2C%7Bonce%3Atrue%7D)%7D%0A%20%20function%20interval(fn%2Cms%3D400)%7Bconst%20id%3DsetInterval(fn%2Cms)%3Bclean(()%3D%3EclearInterval(id))%3Bfn()%7D%0A%20%20function%20temporary(el)%7B%0A%20%20%20%20const%20old%3Dnew%20Map()%3B%0A%20%20%20%20function%20restore()%7B%0A%20%20%20%20%20%20for(const%20%5Bkey%2C%5Bvalue%2Cpriority%5D%5D%20of%20old)el.style.setProperty(key%2Cvalue%2Cpriority)%3B%0A%20%20%20%20%20%20old.clear()%3B%0A%20%20%20%20%7D%0A%20%20%20%20clean(restore)%3B%0A%20%20%20%20return%20(styles%3D%7B%7D)%3D%3E%7B%0A%20%20%20%20%20%20restore()%3B%0A%20%20%20%20%20%20for(const%20%5Bkey%2Cvalue%5D%20of%20Object.entries(styles))%7B%0A%20%20%20%20%20%20%20%20old.set(key%2C%5Bel.style.getPropertyValue(key)%2Cel.style.getPropertyPriority(key)%5D)%3B%0A%20%20%20%20%20%20%20%20el.style.setProperty(key%2Cvalue%2C'important')%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%3B%0A%20%20%7D%0A%20%20async%20function%20copy(value)%7B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(value)%3Bsay('Copied.')%7D%0A%20%20%20%20catch%7Bconst%20t%3Dnode(body%2C'textarea')%3Bt.value%3Dvalue%3Bt.select()%3Bsay('Copy%20the%20selected%20text%20manually.')%7D%0A%20%20%7D%0A%20%20function%20save(blob%2Cname)%7B%0A%20%20%20%20if(!blob)throw%20Error('Could%20not%20encode%20this%20file.')%3B%0A%20%20%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20%20%20a.href%3DURL.createObjectURL(blob)%3Ba.download%3Dname%3Ba.click()%3B%0A%20%20%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20%7D%0A%20%20function%20clock(t)%7B%0A%20%20%20%20if(!Number.isFinite(t))return%20'Live%20or%20unknown'%3B%0A%20%20%20%20const%20s%3DMath.floor(Math.max(0%2Ct))%3B%0A%20%20%20%20return%20%5BMath.floor(s%2F3600)%2CMath.floor(s%2F60)%2560%2Cs%2560%5D.map(x%3D%3EString(x).padStart(2%2C'0')).join('%3A')%3B%0A%20%20%7D%0A%20%20return%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3B%0A%7D%0Afunction%20videoPanel(id%2Ctitle%2Csetup)%7B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20const%20videos%3D%5B...document.querySelectorAll('video')%5D%3B%0A%20%20if(!videos.length)%7Bui.status.textContent%3D'No%20video%20found%20in%20this%20document.%20Open%20the%20video%20page%20directly.'%3Breturn%7D%0A%20%20const%20picker%3Dnode(node(ui.body%2C'label'%2C'Video%20')%2C'select')%3B%0A%20%20picker.style.maxWidth%3D'100%25'%3B%0A%20%20videos.forEach((v%2Ci)%3D%3Enode(picker%2C'option'%2C(i%2B1)%2B'%20%C2%B7%20'%2B(v.title%7C%7Cv.getAttribute('aria-label')%7C%7Cv.videoWidth%2B'%20%C3%97%20'%2Bv.videoHeight)%2B(v.paused%3F''%3A'%20%C2%B7%20playing')))%3B%0A%20%20picker.selectedIndex%3DMath.max(0%2Cvideos.findIndex(v%3D%3E!v.paused))%3B%0A%20%20const%20area%3Dnode(ui.body%2C'div')%3B%0A%20%20let%20session%3B%0A%20%20function%20change()%7B%0A%20%20%20%20session%3F.abort()%3B%0A%20%20%20%20session%3Dnew%20AbortController()%3B%0A%20%20%20%20area.replaceChildren()%3Bui.actions.replaceChildren()%3Bui.status.textContent%3D''%3B%0A%20%20%20%20setup(%7B...ui%2Cbody%3Aarea%2Csignal%3Asession.signal%7D%2Cvideos%5Bpicker.selectedIndex%5D)%3B%0A%20%20%7D%0A%20%20picker.onchange%3Dchange%3B%0A%20%20ui.signal.onabort%3D()%3D%3Esession%3F.abort()%3B%0A%20%20change()%3B%0A%7D%0Afunction%20toolvideoviewingmodes(ui%2Cmode%2Cv)%7B%0A%20%20Object.assign(ui%2Cstudio(ui))%3B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3Dui%3B%0A%20%20if(!mode)temporary(v)(%7Bposition%3A'fixed'%2Cinset%3A'0'%2Cmargin%3A'auto'%2Cwidth%3A'96vw'%2Cheight%3A'92vh'%2C'max-width'%3A'none'%2C'max-height'%3A'none'%2C'object-fit'%3A'contain'%2Cbackground%3A'black'%2C'box-shadow'%3A'0%200%200%20110vmax%20%23000e'%2C'z-index'%3A'2147483646'%7D)%3B%0A%20%20else%20if(mode%3D%3D%3D2)temporary(v)(%7Bopacity%3A'0'%7D)%3B%0A%20%20else%7B%0A%20%20%20const%20shade%3Dnode(ui.root%2C'div')%3Bclean(()%3D%3Eshade.remove())%3B%0A%20%20%20const%20level%3Drange('Darkness'%2C85%2C0%2C100%2Cdraw)%3B%0A%20%20%20function%20draw()%7Bconst%20r%3Dv.getBoundingClientRect()%3Bshade.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Bz-index%3A-1%3Bleft%3A'%2Br.left%2B'px%3Btop%3A'%2Br.top%2B'px%3Bwidth%3A'%2Br.width%2B'px%3Bheight%3A'%2Br.height%2B'px%3Bbox-shadow%3A0%200%200%20110vmax%20rgba(0%2C0%2C0%2C'%2Blevel.value%2F100%2B')'%7D%0A%20%20%20interval(draw%2C100)%0A%20%20%7D%0A%7D%0AvideoPanel(%22video-viewing-modes%22%2C%22Video%20Theater%20Mode%22%2C(ui%2Cv)%3D%3Etoolvideoviewingmodes(ui%2C0%2Cv))%3B%0A%7D)()">Video Viewing Modes</a>
+<button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
+<p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
+<p role="status" id="status"></p>
+<textarea hidden readonly aria-label="Bookmarklet URL" rows="4" id="manual"></textarea>
+</div>
+</div>
+<section>
+<h2>Key Features</h2>
+<h3>Using this tool</h3>
+<p>Choose a video. Close to restore its original appearance. Custom player containers may constrain the view.</p><h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Video Theater Mode — <span class="version-note">Enlarge a video against a dark backdrop.</span></li>
+<li><a href="../Versions/video-viewing-modes-v2.html">Lights Out</a> — <span class="version-note">Dim the page around a video in its current position.</span></li>
+<li><a href="../Versions/video-viewing-modes-v3.html">Audio Only</a> — <span class="version-note">Hide the video picture while leaving playback running.</span></li></ul></section>
+<section>
+<h2>How to install</h2>
+<h3>Drag and drop on desktop</h3>
+<ol><li>Show the bookmarks bar with <code>Ctrl+Shift+B</code> or <code>⌘+Shift+B</code> in most browsers.</li>
+<li>Drag the dark button above onto the bar. Open the page you want to use it on and click the saved bookmark.</li></ol>
+<h3>Save manually on iPad or mobile</h3>
+<ol><li>Tap <strong>Copy Bookmarklet Code</strong>. Bookmark any page. In Safari, use Share → Add Bookmark.</li>
+<li>Edit the bookmark, name it <strong>Video Viewing Modes</strong> and replace its entire address with the copied code. Save it.</li>
+<li>Visit the target page and open the saved bookmark. Some sites and browser pages block scripts.</li></ol>
+<details><summary>View raw bookmarklet code</summary><pre id="raw-code">javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20studio(ui)%7B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%7D%3Dui%3B%0A%20%20const%20say%3Dtext%3D%3Eui.status.textContent%3Dtext%3B%0A%20%20if(!ui.root.querySelector('style%20%2B%20section%20~%20style'))node(ui.root%2C'style'%2C'section%7Bwidth%3Amin(430px%2C100vw%20-%2024px)%7Dlabel%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bjustify-content%3Aspace-between%3Bmargin%3A9px%200%7Dinput%2Cselect%7Bfont%3Ainherit%3Bmin-width%3A0%3Bmax-width%3A65%25%3Bpadding%3A6px%3Bborder%3A1px%20solid%20%23bed0e2%3Bborder-radius%3A6px%7Dinput%5Btype%3Dnumber%5D%7Bwidth%3A95px%7Dinput%5Btype%3Drange%5D%7Bwidth%3A55%25%7Dcanvas%2Cimg%7Bmax-width%3A100%25%7Darticle%7Bborder-top%3A1px%20solid%20%23d8e2ee%3Bpadding%3A9px%200%3Boverflow-wrap%3Aanywhere%7Dfooter%7Bmargin-top%3A8px%7Dsmall%7Bdisplay%3Ablock%3Bcolor%3A%2350617a%7Dbutton%7Boverflow-wrap%3Aanywhere%3Bmax-width%3A100%25%7D')%3B%0A%20%20function%20field(name%2Cvalue%2Cmin%2Cmax%2Cstep%3D1%2Ctype%3D'number')%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'input')%3B%0A%20%20%20%20el.type%3Dtype%3Bel.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20if(min!%3Dnull)Object.assign(el%2C%7Bmin%2Cmax%2Cstep%7D)%3B%0A%20%20%20%20if(type%3D%3D%3D'checkbox')el.checked%3Dvalue%3Belse%20el.value%3Dvalue%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20range(name%2Cvalue%2Cmin%2Cmax%2Cchange%2Cstep%3D1)%7B%0A%20%20%20%20const%20el%3Dfield(name%2Cvalue%2Cmin%2Cmax%2Cstep%2C'range')%3B%0A%20%20%20%20const%20out%3Dnode(el.parentNode%2C'small'%2Cvalue)%3B%0A%20%20%20%20el.oninput%3D()%3D%3E%7Bout.textContent%3Del.value%3Bchange(%2Bel.value)%7D%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20choose(name%2Clabels%2Cchange)%7B%0A%20%20%20%20const%20el%3Dnode(node(body%2C'label'%2Cname)%2C'select')%3B%0A%20%20%20%20el.setAttribute('aria-label'%2Cname)%3B%0A%20%20%20%20labels.forEach(label%3D%3Enode(el%2C'option'%2Clabel))%3B%0A%20%20%20%20el.onchange%3D()%3D%3Echange%3F.(el.selectedIndex)%3B%0A%20%20%20%20return%20el%3B%0A%20%20%7D%0A%20%20function%20act(name%2Cfn%2Cparent%3Dactions)%7B%0A%20%20%20%20return%20button(parent%2Cname%2Casync%20e%3D%3E%7B%0A%20%20%20%20%20%20try%7Bawait%20fn(e)%7Dcatch(err)%7Bsay(err.name%3D%3D%3D'SecurityError'%3F'This%20site%20prevents%20pixel%20access.'%3Aerr.message%7C%7C'Unavailable%20on%20this%20page.')%7D%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20function%20listen(target%2Ctype%2Cfn)%7Btarget.addEventListener(type%2Cfn%2C%7Bsignal%7D)%7D%0A%20%20function%20clean(fn)%7Bsignal.addEventListener('abort'%2Cfn%2C%7Bonce%3Atrue%7D)%7D%0A%20%20function%20interval(fn%2Cms%3D400)%7Bconst%20id%3DsetInterval(fn%2Cms)%3Bclean(()%3D%3EclearInterval(id))%3Bfn()%7D%0A%20%20function%20temporary(el)%7B%0A%20%20%20%20const%20old%3Dnew%20Map()%3B%0A%20%20%20%20function%20restore()%7B%0A%20%20%20%20%20%20for(const%20%5Bkey%2C%5Bvalue%2Cpriority%5D%5D%20of%20old)el.style.setProperty(key%2Cvalue%2Cpriority)%3B%0A%20%20%20%20%20%20old.clear()%3B%0A%20%20%20%20%7D%0A%20%20%20%20clean(restore)%3B%0A%20%20%20%20return%20(styles%3D%7B%7D)%3D%3E%7B%0A%20%20%20%20%20%20restore()%3B%0A%20%20%20%20%20%20for(const%20%5Bkey%2Cvalue%5D%20of%20Object.entries(styles))%7B%0A%20%20%20%20%20%20%20%20old.set(key%2C%5Bel.style.getPropertyValue(key)%2Cel.style.getPropertyPriority(key)%5D)%3B%0A%20%20%20%20%20%20%20%20el.style.setProperty(key%2Cvalue%2C'important')%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%3B%0A%20%20%7D%0A%20%20async%20function%20copy(value)%7B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(value)%3Bsay('Copied.')%7D%0A%20%20%20%20catch%7Bconst%20t%3Dnode(body%2C'textarea')%3Bt.value%3Dvalue%3Bt.select()%3Bsay('Copy%20the%20selected%20text%20manually.')%7D%0A%20%20%7D%0A%20%20function%20save(blob%2Cname)%7B%0A%20%20%20%20if(!blob)throw%20Error('Could%20not%20encode%20this%20file.')%3B%0A%20%20%20%20const%20a%3Ddocument.createElement('a')%3B%0A%20%20%20%20a.href%3DURL.createObjectURL(blob)%3Ba.download%3Dname%3Ba.click()%3B%0A%20%20%20%20setTimeout(()%3D%3EURL.revokeObjectURL(a.href)%2C30000)%3B%0A%20%20%7D%0A%20%20function%20clock(t)%7B%0A%20%20%20%20if(!Number.isFinite(t))return%20'Live%20or%20unknown'%3B%0A%20%20%20%20const%20s%3DMath.floor(Math.max(0%2Ct))%3B%0A%20%20%20%20return%20%5BMath.floor(s%2F3600)%2CMath.floor(s%2F60)%2560%2Cs%2560%5D.map(x%3D%3EString(x).padStart(2%2C'0')).join('%3A')%3B%0A%20%20%7D%0A%20%20return%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3B%0A%7D%0Afunction%20videoPanel(id%2Ctitle%2Csetup)%7B%0A%20%20const%20ui%3Dpanel(id%2Ctitle)%3B%0A%20%20const%20videos%3D%5B...document.querySelectorAll('video')%5D%3B%0A%20%20if(!videos.length)%7Bui.status.textContent%3D'No%20video%20found%20in%20this%20document.%20Open%20the%20video%20page%20directly.'%3Breturn%7D%0A%20%20const%20picker%3Dnode(node(ui.body%2C'label'%2C'Video%20')%2C'select')%3B%0A%20%20picker.style.maxWidth%3D'100%25'%3B%0A%20%20videos.forEach((v%2Ci)%3D%3Enode(picker%2C'option'%2C(i%2B1)%2B'%20%C2%B7%20'%2B(v.title%7C%7Cv.getAttribute('aria-label')%7C%7Cv.videoWidth%2B'%20%C3%97%20'%2Bv.videoHeight)%2B(v.paused%3F''%3A'%20%C2%B7%20playing')))%3B%0A%20%20picker.selectedIndex%3DMath.max(0%2Cvideos.findIndex(v%3D%3E!v.paused))%3B%0A%20%20const%20area%3Dnode(ui.body%2C'div')%3B%0A%20%20let%20session%3B%0A%20%20function%20change()%7B%0A%20%20%20%20session%3F.abort()%3B%0A%20%20%20%20session%3Dnew%20AbortController()%3B%0A%20%20%20%20area.replaceChildren()%3Bui.actions.replaceChildren()%3Bui.status.textContent%3D''%3B%0A%20%20%20%20setup(%7B...ui%2Cbody%3Aarea%2Csignal%3Asession.signal%7D%2Cvideos%5Bpicker.selectedIndex%5D)%3B%0A%20%20%7D%0A%20%20picker.onchange%3Dchange%3B%0A%20%20ui.signal.onabort%3D()%3D%3Esession%3F.abort()%3B%0A%20%20change()%3B%0A%7D%0Afunction%20toolvideoviewingmodes(ui%2Cmode%2Cv)%7B%0A%20%20Object.assign(ui%2Cstudio(ui))%3B%0A%20%20const%20%7Bbody%2Cactions%2Csignal%2Csay%2Cfield%2Crange%2Cchoose%2Cact%2Clisten%2Cclean%2Cinterval%2Ctemporary%2Ccopy%2Csave%2Cclock%7D%3Dui%3B%0A%20%20if(!mode)temporary(v)(%7Bposition%3A'fixed'%2Cinset%3A'0'%2Cmargin%3A'auto'%2Cwidth%3A'96vw'%2Cheight%3A'92vh'%2C'max-width'%3A'none'%2C'max-height'%3A'none'%2C'object-fit'%3A'contain'%2Cbackground%3A'black'%2C'box-shadow'%3A'0%200%200%20110vmax%20%23000e'%2C'z-index'%3A'2147483646'%7D)%3B%0A%20%20else%20if(mode%3D%3D%3D2)temporary(v)(%7Bopacity%3A'0'%7D)%3B%0A%20%20else%7B%0A%20%20%20const%20shade%3Dnode(ui.root%2C'div')%3Bclean(()%3D%3Eshade.remove())%3B%0A%20%20%20const%20level%3Drange('Darkness'%2C85%2C0%2C100%2Cdraw)%3B%0A%20%20%20function%20draw()%7Bconst%20r%3Dv.getBoundingClientRect()%3Bshade.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Bz-index%3A-1%3Bleft%3A'%2Br.left%2B'px%3Btop%3A'%2Br.top%2B'px%3Bwidth%3A'%2Br.width%2B'px%3Bheight%3A'%2Br.height%2B'px%3Bbox-shadow%3A0%200%200%20110vmax%20rgba(0%2C0%2C0%2C'%2Blevel.value%2F100%2B')'%7D%0A%20%20%20interval(draw%2C100)%0A%20%20%7D%0A%7D%0AvideoPanel(%22video-viewing-modes%22%2C%22Video%20Theater%20Mode%22%2C(ui%2Cv)%3D%3Etoolvideoviewingmodes(ui%2C0%2Cv))%3B%0A%7D)()</pre></details>
+<details><summary>Read decoded JavaScript</summary><pre id="source"></pre></details>
+</section>
+<footer><a href="../index.html">All bookmarklets</a> · <a href="https://github.com/Hypercub3/Bookmarklets/blob/main/Bookmarklets/video-viewing-modes.html">View on GitHub</a></footer>
+</main>
+<script data-installer>
+(() => {
+  const link = document.querySelector('#bm-link');
+  const copy = document.querySelector('#copy-btn');
+  const raw = document.querySelector('#raw-code');
+  const versions = document.querySelector('#version');
+  // A menu can retain its published version numbers after options are removed.
+  const ids = versions?.getAttribute('data-version-ids')?.split(',').map(Number);
+  const scheme = document.querySelector('#scheme');
+  const message = document.querySelector('#status');
+  const original = link.getAttribute('href') || link.getAttribute('data-template');
+  const title = link.textContent.trim();
+  const manual = document.querySelector('#manual');
+  function update() {
+    manual.hidden = true;
+    manual.value = '';
+    let code = versions ? versions.value : original;
+    const option = versions?.selectedOptions[0];
+    const label = option && versions.selectedIndex ? option.textContent : title;
+    link.textContent = label === title ? title : title + ' · ' + label;
+    const valid = !scheme || (scheme.validity.valid && !/^(javascript|data|vbscript|blob|file|https?)$/i.test(scheme.value));
+    if (scheme && valid) code = code.replaceAll('yourprotocol', scheme.value);
+    if (valid) link.setAttribute('href', code);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled', String(!valid));
+    link.draggable = valid;
+    copy.disabled = !valid;
+    message.textContent = valid ? '' : 'Enter a custom scheme such as obsidian to enable installation.';
+    raw.textContent = valid ? code : '';
+    document.querySelector('#source').textContent = valid ? decodeURIComponent(code.slice(11)) : '';
+    if (versions && location.protocol !== 'file:') {
+      const id = ids?.[versions.selectedIndex] ?? versions.selectedIndex + 1;
+      history.replaceState(null, '', id === 1 ? location.href.split('#')[0] : '#v' + id);
+    }
+  }
+  if (versions) {
+    const n = Number(location.hash.match(/^#v(\d+)$/)?.[1]);
+    const index = ids ? ids.indexOf(n) : n - 1;
+    if (index >= 0 && index < versions.length) versions.selectedIndex = index;
+    versions.addEventListener('change', update);
+  }
+  scheme?.addEventListener('input', update);
+  update();
+  link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
+    if (!link.hasAttribute('data-preview')) {
+      event.preventDefault();
+      message.textContent = 'Drag this button to your bookmarks bar, then use it on the target page.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const url = link.getAttribute('href');
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+    } catch {
+      manual.hidden = false;
+      manual.value = url;
+      manual.focus();
+      manual.select();
+      try {
+        if (document.execCommand('copy')) {
+          manual.hidden = true;
+          copy.focus();
+          message.textContent = 'Copied. Paste the code into a bookmark’s URL field.';
+          return;
+        }
+      } catch { /* Leave the selected URL visible for manual copying. */ }
+      message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

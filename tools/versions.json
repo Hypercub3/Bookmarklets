@@ -1,4 +1,52 @@
 {
+  "image-viewer": [
+    "Switch the preview between checkerboard, white and black."
+  ],
+  "image-colors": [
+    "Group similar pixels into a palette of dominant colors."
+  ],
+  "image-appearance": [
+    "Rotate and flip an individual image on the page."
+  ],
+  "image-export": [
+    "Export an image at new dimensions with an optional aspect lock.",
+    "Preview and export a rectangular portion of an image."
+  ],
+  "image-details": [
+    "Label visible images with their intrinsic pixel dimensions.",
+    "Show alternative text and distinguish missing and empty labels."
+  ],
+  "image-diagnostics": [
+    "Locate image elements whose sources failed to load."
+  ],
+  "image-sources": [
+    "Click individual images to collect and copy unique URLs."
+  ],
+  "video-navigation": [
+    "Jump backward or forward by a configurable number of seconds."
+  ],
+  "video-bookmarks": [
+    "Save and replay multiple named A–B loops on a video."
+  ],
+  "video-appearance": [
+    "Adjust video brightness, contrast, saturation and hue.",
+    "Rotate or mirror a playing video.",
+    "Switch between original, fit, fill, 4:3 and 16:9 layouts."
+  ],
+  "video-viewing-modes": [
+    "Dim the page around a video in its current position.",
+    "Hide the video picture while leaving playback running."
+  ],
+  "video-information": [
+    "Estimate time left at the current playback speed."
+  ],
+  "subtitles": [
+    "Download accessible text tracks as plain text, SRT or WebVTT."
+  ],
+  "media-control-panel": [
+    "Mute all players and restore their previous mute settings on demand.",
+    "List audio and video elements, locate them and copy available source addresses."
+  ],
   "persistent-highlighter": [
     "Drag the palette by its title. It remembers its position on this site. Select text and tap one of six colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages."
   ],
