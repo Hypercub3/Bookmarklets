@@ -175,7 +175,6 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [List Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/list-links.html) — Open a numbered list of the page’s links in a separate window. Hover to see the original link text. · Versions: Standard / Compact · 400 × 600
 - [Linked Page Previews](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-frames.html) — Open a window with a frame for each selected link, or for all links if none are selected. · Versions: Standard / All links
 - [Page Info](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-info.html) — Show the site favicon, page title, URL, referrer, last modified date and metadata. · Versions: New tab or window / Pop-up · 800 px wide / Pop-up · 800 × 600
-- [Safari Bookmarklet Helper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/safari-bookmarklets.html) — Highlight bookmarklet links and prefix their addresses with #removeme_ for manual installation in Safari.
 - [Copy Title & URL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-title-url.html) — Copy the page title and address as plain text and a formatted link.
 - [Search Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-links.html) — Find links whose text or address contains a phrase and list them in a pop-up.
 - [Link Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-audit.html) — Compare link text with accessible names, flag possible issues and highlight links on the page.
@@ -264,6 +263,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Bookmarklet Comparator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-comparator.html) — Compare two decoded bookmarklets with spacing normalized and differences marked.
 - [Bookmarklet Installation Page Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-installation-page-generator.html) — Download a standalone HTML installer for a named script using the catalog design.
 - [Bookmarklet Bundle Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-bundle-maker.html) — Combine selected bookmarklets into a self-contained searchable launcher.
+- [Safari Bookmarklet Helper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/safari-bookmarklets.html) — Highlight bookmarklet links and prefix their addresses with #removeme_ for manual installation in Safari.
 
 ### Utilities
 - [Corner Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/corner-timer.html) — Start a floating stopwatch or switch to a countdown with a chime. Drag the timer anywhere.
