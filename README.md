@@ -78,6 +78,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Remove extra blank lines, redundant spaces, soft hyphens and stray invisible characters from selected text.
 - [Copy Article](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-article.html) — Copy the main article as plain text while filtering out navigation, sidebars and other clutter.
 - [Copy Image URLs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-image-urls.html) — Copy unique web addresses for page images, one per line in page order.
+- [Print Selected Sections](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-selected-sections.html) — Combine separate text selections and page blocks in one preview to print or save as a PDF.
 - [PrintWhatYouLike](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-what-you-like.html) — Open the PrintWhatYouLike controls to edit a page before printing.
 - [PrintFriendly](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-friendly.html) — Open PrintFriendly to prepare a simplified copy for printing.
 - [Printliminator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/printliminator.html) — Load the Printliminator tool to remove unwanted elements before printing.
