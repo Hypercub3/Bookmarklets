@@ -51,6 +51,8 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Black Text Palettes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/black-palettes.html) — Shuffle a palette of background colors while keeping the highlighted text black. · Versions: Palette 2 · no grays / Original large palette
 
 ### Display & editing
+- [Desktop View](https://hypercub3.github.io/Bookmarklets/Bookmarklets/desktop-view.html) — Try the desktop address of a mobile page. If the address stays the same, request a 1280-pixel layout.
+- [Mobile View](https://hypercub3.github.io/Bookmarklets/Bookmarklets/mobile-view.html) — Try the site’s mobile link or mobile view setting. Otherwise open a narrow window on desktop or reset the viewport on a phone.
 - [Zoom In](https://hypercub3.github.io/Bookmarklets/Bookmarklets/zoom-in.html) — Enlarge the page by 20% each time you use the bookmark.
 - [Text Size](https://hypercub3.github.io/Bookmarklets/Bookmarklets/larger-type.html) — Increase or decrease text size in two-pixel steps. · Versions: Larger text / Smaller text
 - [+ Dark Mode Toggle](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dark-mode.html) — Invert the page and rotate hues while compensating for images, videos and other media.
