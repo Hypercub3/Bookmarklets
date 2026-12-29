@@ -54,11 +54,24 @@ for (const view of ['all','recommended','mine']) {
 const restored = parse(toggleSample.replace('visible: no','visible: yes'));
 assert.equal(parse.visibleGroups(restored,'mine','demo',demoStars)[0].rows[0].title,'Demo');
 
+const individual = toggleSample.replace('visible: no','visible: yes')
+  .replace(/^- .*Demo.*$/m, '<!-- hidden: $& · Versions: Default / Alternate -->')
+  .replace('### Permanent', '- [Sibling](Bookmarklets/sibling.html) — Example\n### Permanent');
+const mixed = parse(individual);
+assert.deepEqual(mixed[0].rows[0].labels, ['Default','Alternate']);
+for (const view of ['all','recommended','mine']) {
+  assert.deepEqual(parse.visibleGroups(mixed,view,'demo',demoStars)[0].rows, []);
+}
+assert.deepEqual(parse.visibleGroups(mixed,'all','',demoStars)[0].rows.map(r => r.title), ['Sibling']);
+assert.equal(parse.visibleGroups(parse(individual.replace(/^- .*Sibling.*$/m,'')),'all','',demoStars).length,1);
+
 const sections = parse(md);
+assert.deepEqual([...read('index.html').matchAll(/class="row" href="([^"]+)" data-item=/g)].map(m => m[1]),
+  sections.filter(g => !g.hidden).flatMap(g => g.rows.filter(r => !r.hidden).map(r => r.path)));
 const rows = sections.flatMap(section => section.rows);
 
 const bounds = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
-assert.equal(bounds.match(/^- /gm).length, rows.length, 'A README entry could not be parsed');
+assert.equal([...bounds.matchAll(/^(?:<!-- hidden: )?[-*] /gm)].length, rows.length, 'A README entry could not be parsed');
 assert.equal(new Set(rows.map(item=>item.path)).size, rows.length);
 // The previous yellow installer remains a redirect for saved links.
 const oldYellow = read('Bookmarklets/highlight-yellow.html');

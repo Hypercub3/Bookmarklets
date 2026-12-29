@@ -9,7 +9,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const md = read('README.md');
 const groups = parse(md);
 const body = md.split('<!-- catalog:start -->')[1].split('<!-- catalog:end -->')[0];
-if (body.match(/^\s*[-*] /gm)?.length !== groups.flatMap(g=>g.rows).length)
+if (body.match(/^\s*(?:<!-- hidden: )?[-*] /gm)?.length !== groups.flatMap(g=>g.rows).length)
   throw Error('Check the Markdown format of the catalog entries.');
 
 const style = read('assets/install.css').trimEnd();
@@ -158,6 +158,7 @@ for (const {category, rows, hidden} of groups) {
       html = publishVariants(item, embedBookmarklet(item, embedded));
     }
     if (html !== original) write(path, html);
+    if (item.hidden) continue;
     const label = escape((mark ? mark+' ' : '')+title);
     section.push('<a class="row" href="'+path+'" data-item="'+escape(JSON.stringify(item))+'"><div><strong>'+label+'</strong><p>'+escape(desc)+'</p></div></a>');
   }

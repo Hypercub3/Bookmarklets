@@ -30,11 +30,13 @@
         groups.at(-1).hidden = true;
         continue;
       }
-      const match = line.match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
+      const wrapped = line.match(/^<!-- hidden: ([-*] .+) -->$/);
+      const match = (wrapped ? wrapped[1] : line).match(/^[-*] \[([★+⭐]?)\s*([^\]]+)\]\((?:https:\/\/hypercub3\.github\.io\/Bookmarklets\/|\.\/)?(Bookmarklets\/[\w.-]+\.html)\)\s+—\s+(.+)$/i);
       if (!match || !groups.length) continue;
       const [,mark,title,path,info] = match;
       const [desc,variants] = info.split(' · Versions: ');
       const item = {mark,title,path,desc,labels: variants?.split(' / ') || []};
+      if (wrapped) item.hidden = true;
       groups.at(-1).rows.push(item);
     }
     if (!groups.some(group => group.rows.length)) throw Error('Empty catalog');
@@ -43,6 +45,7 @@
   function visibleGroups(groups, view, search, favorites) {
     const terms = search.toLowerCase().trim().split(/\s+/);
     function matches(item) {
+      if (item.hidden) return false;
       if (view === 'mine' && !favorites.has(item.path)) return false;
       if (view === 'recommended' && !item.mark) return false;
       const text = [item.title,item.desc,...item.labels].join(' ').toLowerCase();
@@ -54,7 +57,7 @@
       return item.mark === '+' ? 2 : 1;
     }
     // Sort a filtered copy so ties always follow the original README order.
-    return groups.filter(g => !g.hidden).map(g => ({
+    return groups.filter(g => !g.hidden && g.rows.some(item => !item.hidden)).map(g => ({
       category: g.category, rows: g.rows.filter(matches).sort((a,b) => rank(a) - rank(b))
     }));
   }
