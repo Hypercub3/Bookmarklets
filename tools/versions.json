@@ -175,5 +175,8 @@
   "copy-as-markdown": [
     "Copy selected text without formatting. Normalize spaces and keep line breaks.",
     "Copy the HTML source of a selection, including its links and inline formatting."
+  ],
+  "save-reading-position": [
+    "Click once per visit. Silent saves your place as you scroll and jumps back to it on your next visit when you click again. No menus or messages."
   ]
 }
