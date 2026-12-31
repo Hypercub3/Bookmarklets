@@ -36,7 +36,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Back to Previous Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/back-to-previous-position.html) — Jump between the last two places you stopped scrolling on a page.
 - [Footnote Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/footnote-preview.html) — Read linked footnotes in a floating preview without leaving your place.
 - [Typography Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/typography-controls.html) — Adjust the font, size, line height, paragraph spacing and column width while reading.
-- [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings using a floating, collapsible outline. · Versions: Current / Original v1
+- [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings using a floating, collapsible outline. · Versions: Collapsible outline / Heading Inspector
 - [Save Reading Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/save-reading-position.html) — Save your place manually or let Silent remember where you stop reading. · Versions: Standard / Silent
 - [Page Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-bookmarks.html) — Save several named places on one page and jump between them.
 - [Collapse by Heading](https://hypercub3.github.io/Bookmarklets/Bookmarklets/collapse-by-heading.html) — Fold and reopen sections under headings, individually or all at once.
@@ -195,7 +195,6 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [QR Code Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/qr-code-generator.html) — Generate a QR code locally for the current URL and save it as a PNG.
 - [URL Incrementer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/url-incrementer.html) — Increase or decrease a number in the URL and preview the next address.
 - [Shorten with is.gd](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isgd.html) — Send the current URL to is.gd to create a short link.
-- [Heading Accessibility Audit](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-audit.html) — Inspect the heading outline, flag skipped levels and highlight headings that are hidden or visually hidden.
 - [Text Anchor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-anchor.html) — Enter a short passage to add a text fragment to the current address. · Versions: Enter text / Copy Link to Selection
 - [BuiltWith Lookup](https://hypercub3.github.io/Bookmarklets/Bookmarklets/builtwith.html) — Send a public page address to BuiltWith to look up its technology stack.
 - [GitHub HTML Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/html-preview.html) — Preview a public GitHub HTML file through htmlpreview.github.io.

@@ -1,6 +1,7 @@
 (() => {
   // Former slug -> [collection, first version number, number of choices].
   const merged = {
+    "heading-audit": ["heading-map-bookmarklet-install", 2, 1],
     "heading-map-v1": ["heading-map-bookmarklet-install", 2, 1],
     "page-info-icon": ["page-info", 4, 3],
     "smaller-type": ["larger-type", 2, 1],

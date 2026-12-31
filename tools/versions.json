@@ -158,7 +158,7 @@
     "Enable editing for the entire document with designMode. This version stays on until you reload. Print or copy your edits before leaving the page."
   ],
   "heading-map-bookmarklet-install": [
-    "Use the earlier version of the floating outline to navigate a long article."
+    "Check for skipped heading levels and hidden headings. Hover over an entry to highlight it on the page."
   ],
   "larger-type": [
     "Decrease inline font sizes by two pixels across the page."
