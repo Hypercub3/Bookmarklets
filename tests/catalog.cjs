@@ -10,6 +10,23 @@ new Script(index);
 new Script(read('assets/install.js'));
 const parse = require('../assets/catalog.js');
 const md = read('README.md');
+const embeddedIcon = '<link rel="icon" type="image/x-icon" href="../favicon.ico">\n' +
+  '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' +
+  Buffer.from(read('favicon.svg'), 'utf8').toString('base64') + '">';
+const ico = readFileSync('favicon.ico');
+assert.equal(ico.readUInt16LE(0),0);
+assert.equal(ico.readUInt16LE(2),1);
+assert.equal(ico.readUInt16LE(4),3);
+assert.deepEqual([ico[6],ico[22],ico[38]],[16,32,48]);
+for (const file of ['index.html','links.html']) {
+  assert(read(file).includes('<link rel="icon" type="image/x-icon" href="favicon.ico">\n' +
+    '<link rel="icon" type="image/svg+xml" href="favicon.svg">'),file);
+}
+for (const folder of ['Bookmarklets','Versions']) {
+  for (const file of readdirSync(folder).filter(f=>f.endsWith('.html'))) {
+    assert.equal(read(folder+'/'+file).split(embeddedIcon).length,2,folder+'/'+file);
+  }
+}
 // Ratings are independent of the README and sort within each category only.
 const sample = parse(`<!-- catalog:start -->
 ### One
@@ -156,7 +173,7 @@ for (const item of rows) {
   const href = html.match(/(?:href|data-template)="(javascript:[^"]+)"/)?.[1];
   assert(href, item.path);
   if (html.includes('<style data-installer>')) {
-    assert(!/<(?:link|script) [^>]*(?:src|href)=/i.test(html),item.path);
+    assert(!/<(?:link|script) [^>]*(?:src|href)=/i.test(html.replace(embeddedIcon,'')),item.path);
     assert(html.includes('<style data-installer>\n'+read('assets/install.css').trimEnd()+'\n</style>'),item.path);
     assert(html.includes('<script data-installer>\n'+read('assets/install.js').trimEnd()+'\n</script>'),item.path);
     const raw = html.match(/<pre id="raw-code">(.*?)<\/pre>/)[1];

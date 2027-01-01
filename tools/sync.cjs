@@ -16,6 +16,15 @@ const style = read('assets/install.css').trimEnd();
 const script = read('assets/install.js').trimEnd();
 const favoriteStyle = read('assets/favorite.css').trimEnd();
 const favoriteScript = read('assets/favorite.js').trimEnd();
+// Keep the SVG self-contained and provide a traditional ICO for older browsers.
+const favicon = '<link rel="icon" type="image/x-icon" href="../favicon.ico">\n' +
+  '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' +
+  Buffer.from(read('favicon.svg'), 'utf8').toString('base64') + '">';
+function addFavicon(html) {
+  const icons = /(?:<link rel="icon"[^>]*>\n?)+/;
+  return icons.test(html) ? html.replace(icons, () => favicon + '\n') :
+    html.replace(/<title>/, () => favicon + '\n<title>');
+}
 // Include custom installers and pass the primary path on to all variants.
 function addFavorite(html, path) {
   const aliases = [...parse.aliases].filter(([,target]) => target === path).map(([old]) => old);
@@ -137,10 +146,15 @@ for (const [old, [target, first, count]] of Object.entries(parse.merged)) {
       ? '<script>const n = Number(location.hash.match(/^#v(\\d+)$/)?.[1]);\n'+
         'location.replace("'+base+'"+('+first+' + (n >= 1 && n <= '+count+' ? n-1 : 0)));</script>\n'
       : '';
-    write(file, '<!doctype html>\n<meta charset="utf-8">\n<title>'+escape(item.title)+'</title>\n'+script+
+    write(file, '<!doctype html>\n<meta charset="utf-8">\n'+favicon+'\n<title>'+escape(item.title)+'</title>\n'+script+
       '<meta http-equiv="refresh" content="0; url='+url+'">\n<a href="'+url+'">'+escape(item.title)+'</a>\n');
   }
 }
+
+const yellowRedirect = 'Bookmarklets/highlight-yellow.html';
+const yellow = read(yellowRedirect);
+const brandedYellow = addFavicon(yellow);
+if (brandedYellow !== yellow) write(yellowRedirect, brandedYellow);
 
 const sections = [];
 for (const {category, rows, hidden} of groups) {
@@ -150,7 +164,7 @@ for (const {category, rows, hidden} of groups) {
   for (const item of rows) {
     const {path, title, desc, mark} = item;
     const original = read(path);
-    let html = addFavorite(syncDetails(original, item, category), path);
+    let html = addFavicon(addFavorite(syncDetails(original, item, category), path));
     if (html.includes('<style data-installer>')) {
       const embedded = html
         .replace(/<style data-installer>[^]*?<\/style>/, () => '<style data-installer>\n'+style+'\n</style>')
