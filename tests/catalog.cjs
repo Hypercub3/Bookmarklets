@@ -197,6 +197,17 @@ for (const item of rows) {
 }
 console.log(sections.length+' categories, '+rows.length+' pages, '+count+' bookmark URLs and '+rows.filter(r=>r.mark).length+' recommendations verified.');
 
+// The Bundle Maker opens a separate editor so all launches share one origin.
+const bundleInstaller=read('Bookmarklets/bookmarklet-bundle-maker.html');
+const bundleOpener=decodeURIComponent(bundleInstaller.match(/id="bm-link"[^>]*href="javascript:([^"]+)"/)[1]);
+const editorPath='assets/bundle-maker.html';
+assert(bundleOpener.includes(read('tools/bookmarklets/bundle-opener.js').trim()));
+assert(bundleOpener.includes('/Bookmarklets/'+editorPath));
+assert(bundleInstaller.includes('href="../'+editorPath+'"'));
+const editorScripts=[...read(editorPath).matchAll(/<script src="\.\.\/(.+?)"><\/script>/g)].map(m=>m[1]);
+assert.deepEqual(editorScripts,['panel','workbench','palette','bookmarklet-bundle-maker'].map(name=>'tools/bookmarklets/'+name+'.js'));
+new Script(editorScripts.map(read).join('\n'),{filename:editorPath});
+
 // Exercise the installer UI without running page-changing bookmarklets.
 async function checkInstaller(file, html, urls) {
   const nodes = {};

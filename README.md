@@ -28,6 +28,16 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 <!-- catalog:start -->
 
 ### Reading & navigation
+- [Reading Breadcrumbs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-breadcrumbs.html) — Follow the current heading path as you scroll and select a heading to return to its section.
+- [Paragraph Numbers](https://hypercub3.github.io/Bookmarklets/Bookmarklets/paragraph-numbers.html) — Temporarily number visible paragraphs and jump to a paragraph by number.
+- [Bionic Reading](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bionic-reading.html) — Emphasize the beginning of each word in the article and adjust the length and weight of the bold text.
+- [Speed Reader](https://hypercub3.github.io/Bookmarklets/Bookmarklets/speed-reader.html) — Read selected text or the main article one to six words at a time at an adjustable speed.
+- [Pin a Passage](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pin-a-passage.html) — Keep selected text in a movable panel while you read elsewhere on the page.
+- [Section Reading Time](https://hypercub3.github.io/Bookmarklets/Bookmarklets/section-reading-time.html) — See estimated reading times beside headings at your preferred words per minute, with or without subsections.
+- [Keyboard Navigation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/keyboard-navigation.html) — Jump between paragraphs, headings, images and tables using keyboard shortcuts or on-screen buttons.
+- [Page Minimap](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-minimap.html) — Jump through a long page using a miniature map of text, headings and images with a draggable viewport.
+- [Page Checklist](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-checklist.html) — Add checkboxes to a numbered or bulleted list, track progress and optionally remember it on this site.
+- [Side-by-Side Reader](https://hypercub3.github.io/Bookmarklets/Bookmarklets/side-by-side-reader.html) — Compare two sections or selected passages in independently scrolling reading panes.
 - [Reading Progress](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-progress.html) — Show a slim progress bar and percentage as you scroll down the page.
 - [Reading Time](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-time.html) — Estimate total and remaining reading time at your preferred words per minute.
 - [Reading Ruler](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reading-ruler.html) — Follow a line of text with a movable clear strip that dims the page above and below.
@@ -75,6 +85,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Export Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/export-highlights.html) — Download marked passages in page order as Markdown, HTML, JSON or plain text.
 
 ### Display & editing
+- [Selective Redaction](https://hypercub3.github.io/Bookmarklets/Bookmarklets/selective-redaction.html) — Temporarily cover selected text, images or page elements with black rectangles for screenshots or printing.
 - [Remove Sticky Elements](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-sticky-elements.html) — Temporarily hide fixed and sticky headers, footers and floating widgets.
 - [Restore Scrolling](https://hypercub3.github.io/Bookmarklets/Bookmarklets/restore-scrolling.html) — Re-enable page scrolling when the document remains locked.
 - [Stop Animations](https://hypercub3.github.io/Bookmarklets/Bookmarklets/stop-animations.html) — Pause CSS animations and playing videos and disable transitions while you read.
@@ -102,6 +113,8 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
 
 ### Copy, print & export
+- [Table Explorer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/table-explorer.html) — Sort and filter an HTML table under fixed headings and download the matching rows as CSV.
+- [Extract Repeating Items](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-repeating-items.html) — Click a repeated item, preview similar entries and export titles, links, images and text as CSV.
 - [Copy for AI](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-for-ai.html) — Prepare article text and source details as editable Markdown with an estimated token count, entirely in your browser.
 - [Copy Quote with Source](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-quote-with-source.html) — Copy a selected quotation with its page title, URL, author and publication date when available.
 - [Copy Markdown Link](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-markdown-link.html) — Copy a Markdown link using the current page title and address.
@@ -153,6 +166,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Find Free Icons](https://hypercub3.github.io/Bookmarklets/Bookmarklets/icons.html) — Search Iconfinder with its free price filter applied.
 
 ### Media
+- [Searchable Video Transcript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/searchable-video-transcript.html) — Search readable video captions, follow playback and choose a line to jump to its timestamp.
 - [Video Navigation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-navigation.html) — Step through a video by estimated frames or jump by seconds. · Versions: Video Frame Stepper / Video Seek Controls
 - [Video Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-bookmarks.html) — Save named timestamps or repeating sections for a video. · Versions: Video Bookmarks / Video Loop Manager
 - [Video Contact Sheet](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-contact-sheet.html) — Create a printable grid of evenly spaced video frames with timestamps.
@@ -200,6 +214,9 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [GitHub HTML Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/html-preview.html) — Preview a public GitHub HTML file through htmlpreview.github.io.
 
 ### Search & research
+- [Proximity Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/proximity-search.html) — Find passages containing two or more words in any order within a word limit you set.
+- [Acronym Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/acronym-finder.html) — Collect abbreviations and likely definitions from the article and jump to their first appearances.
+- [Article Timeline](https://hypercub3.github.io/Bookmarklets/Bookmarklets/article-timeline.html) — Arrange dates from an article in chronological order with their surrounding sentences.
 - [Research Clipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/research-clipper.html) — Save quotations, source URLs and personal notes for this page in your browser.
 - [Citation Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/citation-generator.html) — Draft an editable APA, MLA, Chicago or BibTeX citation from page metadata.
 - [Find Publication Date](https://hypercub3.github.io/Bookmarklets/Bookmarklets/find-publication-date.html) — Compare publication and revision dates from metadata, structured data, time elements and article text.
