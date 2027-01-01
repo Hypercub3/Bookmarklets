@@ -63,6 +63,20 @@
     }));
   }
 
+  const slugify = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const decodeHash = hash => {
+    const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+    try { return decodeURIComponent(raw); } catch { return raw; }
+  };
+  const findCategory = (list, value) => {
+    if (!value) return '';
+    const key = decodeHash(value);
+    const slug = slugify(key);
+    const match = list.find(g => !g.hidden && g.rows.some(item => !item.hidden) &&
+      (g.category === key || (slug && slugify(g.category) === slug)));
+    return match ? match.category : '';
+  };
+
   const storageKey = 'hypercub3.bookmarklets.favorites.v1';
   const aliases = new Map([['Bookmarklets/highlight-yellow.html','Bookmarklets/simple-highlighters.html']]);
   for (const [old, [target]] of Object.entries(merged))
@@ -74,6 +88,8 @@
     module.exports = parse;
     module.exports.merged = merged;
     module.exports.visibleGroups = visibleGroups;
+    module.exports.slugify = slugify;
+    module.exports.findCategory = findCategory;
     return;
   }
 
@@ -91,6 +107,24 @@
     rows: [...section.querySelectorAll('a')].map(a => JSON.parse(a.dataset.item))
   }));
   let category = '', view = 'all';
+  const validViews = new Set(['all', 'mine', 'recommended']);
+  function saveState(push) {
+    const state = {category, view, q: query.value};
+    const slug = category ? slugify(category) : '';
+    const url = slug ? '#' + slug : location.href.split('#')[0];
+    try {
+      if (push) history.pushState(state, '', url);
+      else history.replaceState(state, '', url);
+    } catch {
+      if (slug) location.hash = slug;
+    }
+  }
+  function restoreState(state) {
+    view = state && validViews.has(state.view) ? state.view : 'all';
+    query.value = state && typeof state.q === 'string' ? state.q : '';
+    const raw = state && typeof state.category === 'string' ? state.category : location.hash;
+    category = findCategory(groups, raw);
+  }
   function loadFavorites() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -118,6 +152,18 @@
     }
   });
 
+  window.addEventListener('popstate', event => {
+    restoreState(event.state);
+    draw();
+  });
+  window.addEventListener('hashchange', () => {
+    const fromHash = findCategory(groups, location.hash);
+    if (fromHash !== category) {
+      category = fromHash;
+      draw();
+    }
+  });
+
   function toggle(path, keyboard) {
     if (favorites.has(path)) favorites.delete(path);
     else favorites.add(path);
@@ -135,8 +181,10 @@
   }
 
   function choose(value) {
+    const changed = category !== value;
     category = value;
     draw();
+    if (changed) saveState(true);
     nav.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
     if (window.scrollY > $('query').getBoundingClientRect().bottom + window.scrollY)
       document.querySelector('.filters').scrollIntoView();
@@ -209,15 +257,27 @@
     for (const button of views.children)
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
   }
-  query.oninput = draw;
+  query.oninput = () => { draw(); saveState(false); };
   for (const button of views.children) {
-    button.onclick = () => { view = button.dataset.view; draw(); };
+    button.onclick = () => { view = button.dataset.view; draw(); saveState(false); };
   }
-  reset.onclick = () => {category=''; view='all'; query.value=''; draw(); query.focus();};
+  reset.onclick = () => {
+    const changed = category !== '';
+    category = ''; view = 'all'; query.value = '';
+    draw();
+    saveState(changed);
+    query.focus();
+  };
+  restoreState(history.state);
   draw();
   if (location.protocol !== 'file:') fetch('./README.md',{cache:'no-cache'})
     .then(response => { if (!response.ok) throw Error('Missing README'); return response.text(); })
-    .then(markdown => {groups = parse(markdown);draw();})
+    .then(markdown => {
+      groups = parse(markdown);
+      if (!category && !history.state?.category && location.hash)
+        category = findCategory(groups, location.hash);
+      draw();
+    })
     .catch(() => {
       $('count').title = 'Showing the bundled catalog because README.md could not be loaded.';
     });

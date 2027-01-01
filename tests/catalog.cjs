@@ -70,6 +70,10 @@ for (const view of ['all','recommended','mine']) {
 }
 const restored = parse(toggleSample.replace('visible: no','visible: yes'));
 assert.equal(parse.visibleGroups(restored,'mine','demo',demoStars)[0].rows[0].title,'Demo');
+assert.equal(parse.findCategory(groups, '#temporary'), '');
+assert.equal(parse.findCategory(groups, '#permanent'), 'Permanent');
+assert.equal(parse.findCategory(restored, '#temporary'), 'Temporary');
+assert.equal(parse.findCategory(restored, '#%E0%A4%A'), '');
 
 const individual = toggleSample.replace('visible: no','visible: yes')
   .replace(/^- .*Demo.*$/m, '<!-- hidden: $& · Versions: Default / Alternate -->')
@@ -83,6 +87,14 @@ assert.deepEqual(parse.visibleGroups(mixed,'all','',demoStars)[0].rows.map(r => 
 assert.equal(parse.visibleGroups(parse(individual.replace(/^- .*Sibling.*$/m,'')),'all','',demoStars).length,1);
 
 const sections = parse(md);
+const visibleSections = sections.filter(g => !g.hidden && g.rows.some(r => !r.hidden));
+const slugs = visibleSections.map(g => parse.slugify(g.category));
+assert(slugs.every(Boolean), 'Empty category slug');
+assert.equal(new Set(slugs).size, slugs.length, 'Duplicate category slug');
+for (const g of visibleSections) {
+  assert.equal(parse.findCategory(sections, '#' + parse.slugify(g.category)), g.category);
+}
+assert.equal(parse.findCategory(sections, '#selected-text'), '');
 assert.deepEqual([...read('index.html').matchAll(/class="row" href="([^"]+)" data-item=/g)].map(m => m[1]),
   sections.filter(g => !g.hidden).flatMap(g => g.rows.filter(r => !r.hidden).map(r => r.path)));
 const rows = sections.flatMap(section => section.rows);
