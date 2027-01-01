@@ -6,21 +6,18 @@
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0iIzIyNTVkZCIvPjxwYXRoIGQ9Ik0xMCA3aDEydjE4bC02LTQtNiA0WiIgZmlsbD0id2hpdGUiLz48L3N2Zz4K">
 <title>Page Change Detector · Bookmarklets</title>
-<meta name="description" content="Save a text snapshot and compare it on your next visit. See added and removed lines in color.">
+<meta name="description" content="Compare visible page text with a saved snapshot of the page or a section, with optional exclusions.">
 <style data-installer>
-
     :root {
-      --bg: #f8fafc;
+      --bg: #eef2f6;
       --card: #ffffff;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
-      --slate-400: #94a3b8;
-      --border: #e2e8f0;
-      --blue-600: #2563eb;
-      --blue-700: #1d4ed8;
-      --blue-50: #eff6ff;
-      --blue-100: #dbeafe;
+      --ink: #0b1220;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-bright: #2563eb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
@@ -29,108 +26,244 @@
 
     body {
       margin: 0;
-      padding: 40px 20px 80px;
-      background: var(--bg);
-      color: var(--slate-800);
+      padding: 28px 20px 72px;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-underline-offset: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font: 600 13px/1.3 var(--mono);
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .back:hover {
+      color: var(--ink);
+      border-color: #94a3b8;
+      background: #f8fafc;
+      text-decoration: none;
     }
 
     .hero {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      font: 600 11.5px/1.2 var(--mono);
       text-transform: uppercase;
-      color: var(--blue-700);
-      background: var(--blue-100);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
     }
 
     a.badge {
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     a.badge:hover {
-      background: #bfdbfe;
-      text-decoration: underline;
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .pick {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #d97706;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 2rem;
-      line-height: 1.2;
-      color: var(--slate-900);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.8vw, 2.05rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
     }
 
     .lead {
-      margin: 0 0 28px;
-      font-size: 1.05rem;
-      color: var(--slate-600);
+      margin: 0 0 22px;
+      font-size: 1rem;
+      line-height: 1.58;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .config {
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .config:empty {
+      display: none;
+    }
+
+    label {
+      font: 600 12px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    select,
+    input,
+    textarea {
+      font: 500 14.5px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    select {
+      padding-right: 34px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      cursor: pointer;
+    }
+
+    select:hover,
+    input:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      width: 100%;
+      font: 13px/1.5 var(--mono);
+    }
+
+    #choice-note,
+    #color-description {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      padding: 8px 11px;
+      border-radius: 6px;
     }
 
     .install-box {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      padding: 20px;
-      background: var(--blue-50);
-      border: 1px dashed #93c5fd;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
     }
 
     .bookmarklet-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      background: var(--slate-800);
-      color: #ffffff;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #f8fafc;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      font-weight: 650;
+      font-size: 14.5px;
+      border-radius: 7px;
+      border: 1px solid #020617;
+      box-shadow: 0 2px 0 #020617;
       cursor: grab;
-      transition: transform 0.12s ease, background 0.15s ease;
+      overflow-wrap: anywhere;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .bookmarklet-btn:before {
+      content: '';
+      width: 10px;
+      height: 14px;
+      background: #60a5fa;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+      flex-shrink: 0;
     }
 
     .bookmarklet-btn:hover {
-      background: var(--blue-700);
+      background: #1e293b;
       transform: translateY(-1px);
     }
 
     .bookmarklet-btn:active {
       cursor: grabbing;
-      transform: translateY(0);
+      transform: translateY(1px);
+      box-shadow: none;
     }
 
     .copy-btn {
-      padding: 11px 16px;
-      background: var(--card);
-      color: var(--slate-800);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 10px 16px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      box-shadow: 0 1px 0 var(--line);
+      font-family: inherit;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -142,97 +275,220 @@
 
     .drag-hint {
       width: 100%;
-      margin: 2px 0 0;
+      margin: 4px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
       font-size: 13px;
-      color: var(--slate-600);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .drag-hint strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    #status:empty {
+      display: none;
+    }
+
+    #status {
+      width: 100%;
+      margin: 4px 0 0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font: 600 13px/1.4 var(--mono);
+    }
+
+    [aria-disabled=true],
+    :disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
     }
 
     section {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 30px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      color: var(--slate-900);
+      margin: -22px -30px 18px;
+      padding: 12px 30px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      border-radius: 9px 9px 0 0;
+      font: 700 13px/1.4 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     h3 {
-      margin: 20px 0 8px;
-      font-size: 1.05rem;
-      color: var(--slate-800);
+      margin: 18px 0 7px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    ul, ol {
-      margin: 0;
+    h2 + h3 {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 11px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 12px;
       padding-left: 20px;
     }
 
+    ul:last-child,
+    ol:last-child {
+      margin-bottom: 0;
+    }
+
     li {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: var(--ink);
       background: #f1f5f9;
-      padding: 2px 6px;
+      border: 1px solid var(--line);
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
+    .sample {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent-bright);
+      padding: 11px 14px;
+      border-radius: 6px;
+    }
+
     details {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    details:first-of-type {
       margin-top: 16px;
     }
 
     summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1e293b;
+      color: #e2e8f0;
       cursor: pointer;
-      font-weight: 600;
-      color: var(--blue-700);
+      font: 600 12.5px/1.4 var(--mono);
       user-select: none;
+      list-style: none;
+      transition: background 0.15s ease;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: '$';
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    summary:hover {
+      background: #273549;
     }
 
     pre {
-      margin: 12px 0 0;
-      padding: 14px;
-      background: var(--slate-900);
-      color: #e2e8f0;
-      border-radius: 8px;
+      margin: 0;
+      padding: 14px 16px;
+      background: #0b1220;
+      color: #cbd5e1;
       overflow-x: auto;
-      font-size: 12px;
-      line-height: 1.5;
+      font: 12px/1.55 var(--mono);
       white-space: pre-wrap;
       word-break: break-all;
     }
 
     footer {
       text-align: center;
-      font-size: 13px;
-      color: var(--slate-400);
-      margin-top: 32px;
+      font: 500 12.5px/1.5 var(--mono);
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
     }
-  
-a{color:var(--blue-700)}
-.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
-.back:hover{text-decoration:underline}
-.pick{color:#854d0e;background:#fef3c7}
-.config{margin-bottom:18px;display:grid;gap:12px}
-label{font-weight:600;display:grid;gap:4px;min-width:0}
-select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
-textarea{width:100%;font:14px monospace}
-#status:empty,.config:empty{display:none}
-#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
-[aria-disabled=true],:disabled{opacity:.6;cursor:default}
-.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
-.bookmarklet-btn{overflow-wrap:anywhere}
-.sample{border-left:3px solid #60a5fa;padding:0 15px}
-p:last-child{margin-bottom:0}
-footer{color:#475569}
-@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 14px 12px 44px;
+      }
+
+      .hero,
+      section {
+        padding: 18px 16px;
+      }
+
+      h2 {
+        margin: -18px -16px 14px;
+        padding: 11px 16px;
+      }
+
+      .install-box {
+        padding: 14px;
+      }
+
+      .bookmarklet-btn,
+      .copy-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      select {
+        width: 100%;
+      }
+    }
 </style>
 </head>
 <body>
@@ -240,16 +496,15 @@ footer{color:#475569}
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
 <style data-favorite>
-.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px }
 .installer-tools .badge { margin:0 }
-.installer-tools a.badge { text-decoration:none; transition:background 0.15s ease }
-.installer-tools a.badge:hover { text-decoration:underline }
-.installer-tools a.badge:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
-#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
-#favorite:hover { border-color:currentColor }
-#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
-#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
-#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+.installer-tools a.badge { text-decoration:none; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease }
+.installer-tools a.badge:focus-visible { outline:2px solid #2563eb; outline-offset:2px }
+#favorite { font:600 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; padding:5px 11px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#475569; cursor:pointer; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease }
+#favorite:hover { background:#fffbeb; border-color:#d97706; color:#92400e }
+#favorite:focus-visible { outline:2px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#92400e; background:#fef3c7; border-color:#d97706 }
+#favorite-note:not(:empty) { display:block; font-size:13px; color:#b91c1c; margin-bottom:10px }
 </style>
 <div class="installer-tools">
   <a class="badge" href="../index.html#reading-navigation">Reading &amp; navigation</a>
@@ -300,10 +555,10 @@ footer{color:#475569}
 })();
 </script>
 <h1>Page Change Detector</h1>
-<p class="lead">Save a text snapshot and compare it on your next visit. See added and removed lines in color.</p>
-<div class="config"></div>
+<p class="lead">Compare visible page text with a saved snapshot of the page or a section, with optional exclusions.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Save a text snapshot and compare it on your next visit. See added and removed lines in color."><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20ui%20%3D%20panel('changes'%2C%20'Page%20Change%20Detector')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Aconst%20current%20%3D%20document.body.innerText.split(%2F%5Cn%2B%2F).map(s%20%3D%3E%20s.trim()).filter(Boolean)%3B%0Aif%20(!current.length)%20%7B%0A%20%20ui.status.textContent%20%3D%20'No%20visible%20text%20found.%20Try%20again%20after%20the%20page%20loads.'%3B%0A%20%20return%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(%7Btime%3ADate.now()%2C%20lines%3Acurrent%7D))%20%7B%0A%20%20%20%20ui.body.replaceChildren()%3B%0A%20%20%20%20ui.status.textContent%20%3D%20'Snapshot%20saved.%20Run%20again%20to%20compare%20this%20page.'%3B%0A%20%20%20%20ui.actions.replaceChildren()%3B%0A%20%20%20%20forget()%3B%0A%20%20%7D%0A%7D%0Afunction%20forget()%20%7B%0A%20%20button(ui.actions%2C%20'Delete%20snapshot'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(store.write(null))%20ui.close()%3B%0A%20%20%7D)%3B%0A%7D%0Aconst%20before%20%3D%20store.saved%3F.lines%3B%0Aif%20(!Array.isArray(before))%20%7B%0A%20%20ui.status.textContent%20%3D%20'Save%20visible%20page%20text%20in%20this%20site%E2%80%99s%20local%20storage%3F%20The%20site%20can%20read%20it.%20Avoid%20sensitive%20pages.'%3B%0A%20%20button(ui.actions%2C%20'Save%20snapshot'%2C%20save)%3B%0A%20%20return%3B%0A%7D%0A%2F%2F%20Match%20repeated%20lines%20in%20occurrence%20order%2C%20then%20find%20an%20increasing%20sequence%0A%2F%2F%20of%20old%20line%20numbers.%20This%20avoids%20a%20quadratic%20matrix%20on%20long%20articles.%0Aconst%20positions%20%3D%20new%20Map()%3B%0Abefore.forEach((line%2C%20i)%20%3D%3E%20%7B%0A%20%20if%20(!positions.has(line))%20positions.set(line%2C%20%5B%5D)%3B%0A%20%20positions.get(line).push(i)%3B%0A%7D)%3B%0Aconst%20tails%20%3D%20%5B%5D%3B%0Afor%20(let%20j%20%3D%20current.length%20-%201%3B%20j%20%3E%3D%200%3B%20j--)%20%7B%0A%20%20const%20i%20%3D%20positions.get(current%5Bj%5D)%3F.pop()%3B%0A%20%20if%20(i%20%3D%3D%3D%20undefined)%20continue%3B%0A%20%20let%20low%20%3D%200%2C%20high%20%3D%20tails.length%3B%0A%20%20while%20(low%20%3C%20high)%20%7B%0A%20%20%20%20const%20mid%20%3D%20(low%20%2B%20high)%20%3E%3E%201%3B%0A%20%20%20%20if%20(tails%5Bmid%5D.i%20%3E%20i)%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20else%20high%20%3D%20mid%3B%0A%20%20%7D%0A%20%20tails%5Blow%5D%20%3D%20%7Bi%2C%20j%2C%20next%3Atails%5Blow%20-%201%5D%7D%3B%0A%7D%0Aconst%20added%20%3D%20current.length%20-%20tails.length%3B%0Aconst%20deleted%20%3D%20before.length%20-%20tails.length%3B%0Anode(ui.body%2C%20'p'%2C%20'Compared%20with%20'%20%2B%20new%20Date(store.saved.time).toLocaleString())%3B%0Aui.status.textContent%20%3D%20added%20%7C%7C%20deleted%20%3F%20added%20%2B%20'%20added%20%C2%B7%20'%20%2B%20deleted%20%2B%20'%20removed'%20%3A%20'No%20text%20changes.'%3B%0Aconst%20changes%20%3D%20node(ui.body%2C%20'div')%3B%0Achanges.style.cssText%20%3D%20'max-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain'%3B%0Afunction%20line(text%2C%20add)%20%7B%0A%20%20const%20entry%20%3D%20node(changes%2C%20'p'%2C%20(add%20%3F%20'%2B%20'%20%3A%20'%E2%88%92%20')%20%2B%20text)%3B%0A%20%20entry.style.cssText%20%3D%20'margin%3A3px%200%3Bpadding%3A6px%3Bborder-radius%3A5px%3B'%20%2B%0A%20%20%20%20(add%20%3F%20'background%3A%23dcfce7%3Bcolor%3A%2314532d'%20%3A%20'background%3A%23fee2e2%3Bcolor%3A%23881337%3Btext-decoration%3Aline-through')%3B%0A%7D%0Alet%20i%20%3D%200%2C%20j%20%3D%200%3B%0Afor%20(let%20match%20%3D%20tails.at(-1)%3B%20%3B%20match%20%3D%20match.next)%20%7B%0A%20%20while%20(i%20%3C%20(match%3F.i%20%3F%3F%20before.length))%20line(before%5Bi%2B%2B%5D%2C%20false)%3B%0A%20%20while%20(j%20%3C%20(match%3F.j%20%3F%3F%20current.length))%20line(current%5Bj%2B%2B%5D%2C%20true)%3B%0A%20%20if%20(!match)%20break%3B%0A%20%20i%2B%2B%3B%20j%2B%2B%3B%0A%7D%0Abutton(ui.actions%2C%20'Update%20snapshot'%2C%20save)%3B%0Aforget()%3B%0A%7D)()">Whole page</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20browse(ui%2C%20width%20%3D%20430)%20%7B%0A%20%20node(ui.root%2C%20'style'%2C%20%5B%0A%20%20%20%20'section%7Bwidth%3Amin('%2Bwidth%2B'px%2C100vw%20-%2024px)%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'label%7Bdisplay%3Ablock%3Bmargin%3A8px%200%3Bfont-weight%3A600%7D'%2C%0A%20%20%20%20'input%2Cselect%7Bmax-width%3A100%25%3Bfont%3Ainherit%3Bcolor%3Ainherit%3Baccent-color%3A%231655ae%7D'%2C%0A%20%20%20%20'input%3Anot(%5Btype%3Dcheckbox%5D)%2Cselect%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bpadding%3A7px%3Bborder%3A1px%20solid%20%23a2b4cd%3Bbackground%3Awhite%3Bborder-radius%3A8px%7D'%2C%0A%20%20%20%20'input%5Btype%3Dcheckbox%5D%7Bwidth%3A17px%3Bheight%3A17px%3Bvertical-align%3Amiddle%3Bmargin%3A0%207px%200%200%7D'%2C%0A%20%20%20%20'.results%7Bmax-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3Bmargin%3A10px%200%7D'%2C%0A%20%20%20%20'.results%20button%7Bdisplay%3Ablock%3Btext-align%3Aleft%3Bwidth%3A100%25%3Bmargin%3A3px%200%3Bfont-weight%3A400%3Bline-height%3A1.5%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'.results%20button%5Baria-current%3Dtrue%5D%7Bbackground%3A%23174992%3Bcolor%3Awhite%7D'%2C%0A%20%20%20%20'.results%20b%7Bdisplay%3Ablock%7D.results%20%3Afocus-visible%7Boutline-offset%3A-3px%7D'%2C%0A%20%20%20%20'header%20strong%7Bflex%3A1%7Dfooter%7Bmargin-top%3A10px%7Dp%3Aempty%7Bdisplay%3Anone%7D'%0A%20%20%5D.join(''))%3B%0A%20%20%2F%2F%20Keep%20page%20targets%20reachable%20even%20when%20the%20panel%20fills%20a%20narrow%20screen.%0A%20%20const%20head%20%3D%20ui.box.querySelector('header')%3B%0A%20%20if%20(!head.querySelector('.fold'))%20%7B%0A%20%20%20%20node(ui.root%2C'style'%2C'section.folded%7Bwidth%3Amin(345px%2C100vw%20-%2024px)%7Dsection.folded%3E%3Anot(header)%7Bdisplay%3Anone%7Dheader%20button%7Bpadding%3A6px%208px%7D')%3B%0A%20%20%20%20const%20fold%20%3D%20button(head%2C'Minimize'%2C()%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20folded%20%3D%20ui.box.classList.toggle('folded')%3B%0A%20%20%20%20%20%20fold.textContent%20%3D%20folded%20%3F%20'Expand'%20%3A%20'Minimize'%3B%0A%20%20%20%20%20%20fold.setAttribute('aria-expanded'%2CString(!folded))%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20fold.className%20%3D%20'fold'%3B%0A%20%20%20%20fold.setAttribute('aria-expanded'%2C'true')%3B%0A%20%20%20%20fold.onmousedown%20%3D%20e%20%3D%3E%20e.preventDefault()%3B%0A%20%20%20%20head.insertBefore(fold%2Chead.querySelector('.close'))%3B%0A%20%20%7D%0A%20%20ui.box.addEventListener('keydown'%2C%20e%20%3D%3E%20%7B%0A%20%20%20%20e.stopPropagation()%3B%0A%20%20%20%20if%20(e.key%20%3D%3D%3D%20'Escape')%20ui.close()%3B%0A%20%20%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%20%20function%20field(title%2C%20type%20%3D%20'search'%2C%20parent%20%3D%20ui.body)%20%7B%0A%20%20%20%20const%20label%20%3D%20node(parent%2C%20'label'%2C%20title)%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'select')%20return%20node(label%2C%20'select')%3B%0A%20%20%20%20const%20input%20%3D%20node(label%2C%20'input')%3B%0A%20%20%20%20input.type%20%3D%20type%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'checkbox')%20label.prepend(input)%3B%0A%20%20%20%20return%20input%3B%0A%20%20%7D%0A%20%20function%20results()%20%7B%0A%20%20%20%20const%20list%20%3D%20node(ui.body%2C%20'div')%3B%0A%20%20%20%20list.className%20%3D%20'results'%3B%0A%20%20%20%20return%20list%3B%0A%20%20%7D%0A%20%20return%20%7Bfield%2C%20results%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Afunction%20elementPicker(ui%2ConPick)%7B%0A%20%20let%20active%3Dfalse%3B%0A%20%20const%20overlay%3Dnode(ui.root%2C'div')%3B%0A%20%20overlay.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Boutline%3A3px%20solid%20%23236dff%3Bbackground%3A%23236dff18%3Bdisplay%3Anone'%3B%0A%20%20function%20target(e)%7B%0A%20%20%20%20if(!active%7C%7Ce.composedPath().includes(ui.host))return%3B%0A%20%20%20%20const%20el%3De.target%3B%0A%20%20%20%20if(el%3F.style%26%26document.body.contains(el)%26%26el!%3D%3Ddocument.body)return%20el%3B%0A%20%20%7D%0A%20%20function%20set(on)%7B%0A%20%20%20%20active%3Don%3B%0A%20%20%20%20overlay.style.display%3D'none'%3B%0A%20%20%20%20toggle.textContent%3Don%3F'Cancel%20picking'%3A'Pick%20element'%3B%0A%20%20%20%20if(on)ui.status.textContent%3D'Click%20a%20page%20element.%20Minimize%20the%20panel%20to%20reach%20content%20behind%20it.'%3B%0A%20%20%20%20else%20ui.status.textContent%3D''%3B%0A%20%20%7D%0A%20%20const%20toggle%3Dbutton(ui.actions%2C'Pick%20element'%2C()%3D%3Eset(!active))%3B%0A%20%20const%20opts%3D%7Bsignal%3Aui.signal%2Ccapture%3Atrue%7D%3B%0A%20%20window.addEventListener('pointermove'%2Ce%3D%3E%7B%0A%20%20%20%20const%20el%3Dtarget(e)%3B%0A%20%20%20%20if(!el)%7Boverlay.style.display%3D'none'%3Breturn%7D%0A%20%20%20%20const%20r%3Del.getBoundingClientRect()%3B%0A%20%20%20%20Object.assign(overlay.style%2C%7Bdisplay%3A'block'%2Cleft%3Ar.left%2B'px'%2Ctop%3Ar.top%2B'px'%2Cwidth%3Ar.width%2B'px'%2Cheight%3Ar.height%2B'px'%7D)%3B%0A%20%20%7D%2Copts)%3B%0A%20%20window.addEventListener('click'%2Ce%3D%3E%7B%0A%20%20%20%20const%20el%3Dtarget(e)%3B%0A%20%20%20%20if(!el)return%3B%0A%20%20%20%20e.preventDefault()%3Be.stopImmediatePropagation()%3B%0A%20%20%20%20set(false)%3B%0A%20%20%20%20if(ui.box.classList.contains('folded'))ui.root.querySelector('.fold').click()%3B%0A%20%20%20%20onPick(el)%3B%0A%20%20%7D%2Copts)%3B%0A%20%20window.addEventListener('keydown'%2Ce%3D%3E%7B%0A%20%20%20%20if(e.key%3D%3D%3D'Escape'%26%26active)%7Be.stopPropagation()%3Bset(false)%7D%0A%20%20%7D%2Copts)%3B%0A%20%20return%20set%3B%0A%7D%0Afunction%20watchScope(ignore)%7B%0A%20%20const%20ui%3Dpanel(ignore%3F'changes-ignore'%3A'changes-section'%2Cignore%3F'Page%20changes%20%C2%B7%20Ignore%20elements'%3A'Page%20changes%20%C2%B7%20Selected%20section')%3B%0A%20%20const%20store%3DpageStore(ui)%3Bif(!store)return%3B%0A%20%20const%20%7Bfield%2Cresults%7D%3Dbrowse(ui%2C490)%3B%0A%20%20const%20selector%3Dfield(ignore%3F'CSS%20selectors%20to%20ignore'%3A'Section%20CSS%20selector'%2C'text')%3B%0A%20%20selector.placeholder%3Dignore%3F'.advert%2C%20%23clock'%3A'%23story'%3B%0A%20%20const%20live%3Dfield('Compare%20every%205%20seconds%20while%20open'%2C'checkbox')%3B%0A%20%20const%20view%3Dresults()%3B%0A%20%20let%20saved%3Dstore.saved%3F.lines%26%26Array.isArray(store.saved.lines)%3Fstore.saved%3Anull%3B%0A%20%20function%20path(el)%7B%0A%20%20%20%20const%20parts%3D%5B%5D%3B%0A%20%20%20%20while(el%26%26el!%3D%3Ddocument.body)%7B%0A%20%20%20%20%20%20if(el.id)%7Bparts.unshift('%23'%2BCSS.escape(el.id))%3Bbreak%7D%0A%20%20%20%20%20%20const%20siblings%3D%5B...el.parentNode.children%5D.filter(n%3D%3En.localName%3D%3D%3Del.localName)%3B%0A%20%20%20%20%20%20parts.unshift(CSS.escape(el.localName)%2B(siblings.length%3E1%3F'%3Anth-of-type('%2B(siblings.indexOf(el)%2B1)%2B')'%3A''))%3B%0A%20%20%20%20%20%20el%3Del.parentElement%3B%0A%20%20%20%20%7D%0A%20%20%20%20return%20parts.join('%20%3E%20')%3B%0A%20%20%7D%0A%20%20const%20sel%3DgetSelection()%3B%0A%20%20const%20parent%3Dsel%3F.rangeCount%26%26!sel.isCollapsed%3Fsel.getRangeAt(0).commonAncestorContainer%3Anull%3B%0A%20%20const%20section%3D(parent%3F.nodeType%3D%3D%3D1%3Fparent%3Aparent%3F.parentElement)%3F.closest('p%2Carticle%2Csection%2Cmain%2Cdiv%2Cli%2Ctable%2Cpre%2Cblockquote')%3B%0A%20%20selector.value%3Dsaved%3F.selector%7C%7C(!ignore%26%26section%3Fpath(section)%3A'')%3B%0A%20%20const%20pick%3DelementPicker(ui%2Cel%3D%3E%7B%0A%20%20%20%20const%20key%3Dpath(el)%3B%0A%20%20%20%20selector.value%3Dignore%26%26selector.value.trim()%3Fselector.value.trim()%2B'%2C%20'%2Bkey%3Akey%3B%0A%20%20%20%20compare()%3B%0A%20%20%7D)%3B%0A%20%20function%20snapshot()%7B%0A%20%20%20%20const%20query%3Dselector.value.trim()%3B%0A%20%20%20%20if(!query)throw%20Error('Pick%20an%20element%20or%20enter%20a%20CSS%20selector.')%3B%0A%20%20%20%20let%20matches%3B%0A%20%20%20%20try%7Bmatches%3Ddocument.body.querySelectorAll(query)%7Dcatch%7Bthrow%20Error('Check%20your%20CSS%20selector.')%7D%0A%20%20%20%20if(!ignore%26%26matches.length!%3D%3D1)throw%20Error(matches.length%3F'Choose%20a%20selector%20matching%20just%20one%20section.'%3A'Section%20not%20found.%20The%20saved%20snapshot%20was%20kept.')%3B%0A%20%20%20%20const%20blocked%3Dignore%3Fnew%20Set(matches)%3Anew%20Set()%3B%0A%20%20%20%20const%20root%3Dignore%3Fdocument.body%3Amatches%5B0%5D%3B%0A%20%20%20%20const%20chunks%3D%5B%5D%3B%0A%20%20%20%20function%20read(el)%7B%0A%20%20%20%20%20%20if(blocked.has(el)%7C%7Cel.matches('script%2Cstyle%2Cnoscript%2Ctemplate%2Ctextarea%2Cselect%2C%5Bhidden%5D'))return%3B%0A%20%20%20%20%20%20const%20s%3DgetComputedStyle(el)%3B%0A%20%20%20%20%20%20if(s.display%3D%3D%3D'none'%7C%7Cs.visibility%3D%3D%3D'hidden'%7C%7Cs.contentVisibility%3D%3D%3D'hidden')return%3B%0A%20%20%20%20%20%20const%20block%3D!s.display.startsWith('inline')%26%26s.display!%3D%3D'contents'%7C%7Cel.tagName%3D%3D%3D'BR'%3B%0A%20%20%20%20%20%20if(block)chunks.push('%5Cn')%3B%0A%20%20%20%20%20%20for(const%20child%20of%20el.childNodes)%7B%0A%20%20%20%20%20%20%20%20if(child.nodeType%3D%3D%3D3)chunks.push(child.data.replace(%2F%5Cs%2B%2Fg%2C'%20'))%3B%0A%20%20%20%20%20%20%20%20else%20if(child.nodeType%3D%3D%3D1)read(child)%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20if(block)chunks.push('%5Cn')%3B%0A%20%20%20%20%7D%0A%20%20%20%20read(root)%3B%0A%20%20%20%20const%20lines%3Dchunks.join('').split('%5Cn').map(s%3D%3Es.trim().replace(%2F%5Cs%2B%2Fg%2C'%20')).filter(Boolean)%3B%0A%20%20%20%20if(!lines.length)throw%20Error('No%20visible%20text%20in%20this%20scope.')%3B%0A%20%20%20%20return%20%7Blines%2Cselector%3Aquery%2Ctime%3ADate.now()%2Cmatches%3Amatches.length%7D%3B%0A%20%20%7D%0A%20%20function%20compare()%7B%0A%20%20%20%20view.replaceChildren()%3Bsave.disabled%3Dtrue%3Bforget.disabled%3D!saved%3B%0A%20%20%20%20let%20current%3B%0A%20%20%20%20try%7Bcurrent%3Dsnapshot()%7Dcatch(e)%7Bui.status.textContent%3De.message%3Breturn%7D%0A%20%20%20%20save.disabled%3Dfalse%3B%0A%20%20%20%20const%20same%3Dsaved%26%26current.selector%3D%3D%3Dsaved.selector%3B%0A%20%20%20%20save.textContent%3Dsame%3F'Update%20snapshot'%3Asaved%3F'Replace%20snapshot'%3A'Save%20snapshot'%3B%0A%20%20%20%20if(!same)%7B%0A%20%20%20%20%20%20node(view%2C'p'%2Ccurrent.lines.slice(0%2C6).join('%5Cn')).style.whiteSpace%3D'pre-line'%3B%0A%20%20%20%20%20%20ui.status.textContent%3Dcurrent.lines.length%2B'%20lines'%2B(ignore%3F'%20%C2%B7%20'%2Bcurrent.matches%2B'%20ignored%20elements'%3A'')%2B'.%20This%20site%20can%20read%20saved%20text.%20Avoid%20sensitive%20pages.'%3B%0A%20%20%20%20%20%20return%3B%0A%20%20%20%20%7D%0A%20%20%20%20const%20positions%3Dnew%20Map()%3B%0A%20%20%20%20saved.lines.forEach((line%2Ci)%3D%3E%7B%0A%20%20%20%20%20%20if(!positions.has(line))positions.set(line%2C%5B%5D)%3B%0A%20%20%20%20%20%20positions.get(line).push(i)%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20const%20tails%3D%5B%5D%3B%0A%20%20%20%20for(let%20j%3Dcurrent.lines.length-1%3Bj%3E%3D0%3Bj--)%7B%0A%20%20%20%20%20%20const%20i%3Dpositions.get(current.lines%5Bj%5D)%3F.pop()%3B%0A%20%20%20%20%20%20if(i%3D%3D%3Dundefined)continue%3B%0A%20%20%20%20%20%20let%20lo%3D0%2Chi%3Dtails.length%3B%0A%20%20%20%20%20%20while(lo%3Chi)%7B%0A%20%20%20%20%20%20%20%20const%20mid%3D(lo%2Bhi)%3E%3E1%3B%0A%20%20%20%20%20%20%20%20if(tails%5Bmid%5D.i%3Ei)lo%3Dmid%2B1%3Belse%20hi%3Dmid%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20tails%5Blo%5D%3D%7Bi%2Cj%2Cnext%3Atails%5Blo-1%5D%7D%3B%0A%20%20%20%20%7D%0A%20%20%20%20function%20line(value%2Cadd)%7B%0A%20%20%20%20%20%20const%20p%3Dnode(view%2C'p'%2C(add%3F'%2B%20'%3A'%E2%88%92%20')%2Bvalue)%3B%0A%20%20%20%20%20%20p.style.cssText%3D'padding%3A6px%3Bmargin%3A3px%200%3B'%2B(add%3F'background%3A%23dcfce7%3Bcolor%3A%2314532d'%3A'background%3A%23fee2e2%3Bcolor%3A%23881337')%3B%0A%20%20%20%20%7D%0A%20%20%20%20let%20i%3D0%2Cj%3D0%3B%0A%20%20%20%20for(let%20match%3Dtails.at(-1)%3B%3Bmatch%3Dmatch.next)%7B%0A%20%20%20%20%20%20while(i%3C(match%3F.i%3F%3Fsaved.lines.length))line(saved.lines%5Bi%2B%2B%5D%2Cfalse)%3B%0A%20%20%20%20%20%20while(j%3C(match%3F.j%3F%3Fcurrent.lines.length))line(current.lines%5Bj%2B%2B%5D%2Ctrue)%3B%0A%20%20%20%20%20%20if(!match)break%3B%0A%20%20%20%20%20%20i%2B%2B%3Bj%2B%2B%3B%0A%20%20%20%20%7D%0A%20%20%20%20const%20added%3Dcurrent.lines.length-tails.length%2Cremoved%3Dsaved.lines.length-tails.length%3B%0A%20%20%20%20ui.status.textContent%3D(added%7C%7Cremoved%3Fadded%2B'%20added%20%C2%B7%20'%2Bremoved%2B'%20removed'%3A'No%20text%20changes.')%2B'%20%C2%B7%20'%2Bnew%20Date(saved.time).toLocaleString()%3B%0A%20%20%7D%0A%20%20button(ui.actions%2C'Compare'%2Ccompare)%3B%0A%20%20const%20save%3Dbutton(ui.actions%2C'Save%20snapshot'%2C()%3D%3E%7B%0A%20%20%20%20try%7B%0A%20%20%20%20%20%20const%20now%3Dsnapshot()%3B%0A%20%20%20%20%20%20if(saved%26%26saved.selector!%3D%3Dnow.selector%26%26!confirm('Replace%20the%20saved%20snapshot%20for%20this%20mode%3F'))return%3B%0A%20%20%20%20%20%20if(store.write(now))%7Bsaved%3Dnow%3Bcompare()%3Bui.status.textContent%3D'Snapshot%20saved.%20Run%20again%20or%20choose%20Compare.'%7D%0A%20%20%20%20%7Dcatch(e)%7Bui.status.textContent%3De.message%7D%0A%20%20%7D)%3B%0A%20%20const%20forget%3Dbutton(ui.actions%2C'Delete%20snapshot'%2C()%3D%3E%7B%0A%20%20%20%20if(confirm('Delete%20this%20snapshot%3F')%26%26store.write(null))%7Bsaved%3Dnull%3Bcompare()%7D%0A%20%20%7D)%3B%0A%20%20selector.oninput%3Dcompare%3B%0A%20%20const%20timer%3DsetInterval(()%3D%3E%7Bif(live.checked%26%26!document.hidden)compare()%7D%2C5000)%3B%0A%20%20ui.signal.addEventListener('abort'%2C()%3D%3EclearInterval(timer))%3B%0A%20%20compare()%3B%0A%7D%0AwatchScope(false)%3B%0A%7D)()">Monitor selected section</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20browse(ui%2C%20width%20%3D%20430)%20%7B%0A%20%20node(ui.root%2C%20'style'%2C%20%5B%0A%20%20%20%20'section%7Bwidth%3Amin('%2Bwidth%2B'px%2C100vw%20-%2024px)%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'label%7Bdisplay%3Ablock%3Bmargin%3A8px%200%3Bfont-weight%3A600%7D'%2C%0A%20%20%20%20'input%2Cselect%7Bmax-width%3A100%25%3Bfont%3Ainherit%3Bcolor%3Ainherit%3Baccent-color%3A%231655ae%7D'%2C%0A%20%20%20%20'input%3Anot(%5Btype%3Dcheckbox%5D)%2Cselect%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bpadding%3A7px%3Bborder%3A1px%20solid%20%23a2b4cd%3Bbackground%3Awhite%3Bborder-radius%3A8px%7D'%2C%0A%20%20%20%20'input%5Btype%3Dcheckbox%5D%7Bwidth%3A17px%3Bheight%3A17px%3Bvertical-align%3Amiddle%3Bmargin%3A0%207px%200%200%7D'%2C%0A%20%20%20%20'.results%7Bmax-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3Bmargin%3A10px%200%7D'%2C%0A%20%20%20%20'.results%20button%7Bdisplay%3Ablock%3Btext-align%3Aleft%3Bwidth%3A100%25%3Bmargin%3A3px%200%3Bfont-weight%3A400%3Bline-height%3A1.5%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'.results%20button%5Baria-current%3Dtrue%5D%7Bbackground%3A%23174992%3Bcolor%3Awhite%7D'%2C%0A%20%20%20%20'.results%20b%7Bdisplay%3Ablock%7D.results%20%3Afocus-visible%7Boutline-offset%3A-3px%7D'%2C%0A%20%20%20%20'header%20strong%7Bflex%3A1%7Dfooter%7Bmargin-top%3A10px%7Dp%3Aempty%7Bdisplay%3Anone%7D'%0A%20%20%5D.join(''))%3B%0A%20%20%2F%2F%20Keep%20page%20targets%20reachable%20even%20when%20the%20panel%20fills%20a%20narrow%20screen.%0A%20%20const%20head%20%3D%20ui.box.querySelector('header')%3B%0A%20%20if%20(!head.querySelector('.fold'))%20%7B%0A%20%20%20%20node(ui.root%2C'style'%2C'section.folded%7Bwidth%3Amin(345px%2C100vw%20-%2024px)%7Dsection.folded%3E%3Anot(header)%7Bdisplay%3Anone%7Dheader%20button%7Bpadding%3A6px%208px%7D')%3B%0A%20%20%20%20const%20fold%20%3D%20button(head%2C'Minimize'%2C()%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20folded%20%3D%20ui.box.classList.toggle('folded')%3B%0A%20%20%20%20%20%20fold.textContent%20%3D%20folded%20%3F%20'Expand'%20%3A%20'Minimize'%3B%0A%20%20%20%20%20%20fold.setAttribute('aria-expanded'%2CString(!folded))%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20fold.className%20%3D%20'fold'%3B%0A%20%20%20%20fold.setAttribute('aria-expanded'%2C'true')%3B%0A%20%20%20%20fold.onmousedown%20%3D%20e%20%3D%3E%20e.preventDefault()%3B%0A%20%20%20%20head.insertBefore(fold%2Chead.querySelector('.close'))%3B%0A%20%20%7D%0A%20%20ui.box.addEventListener('keydown'%2C%20e%20%3D%3E%20%7B%0A%20%20%20%20e.stopPropagation()%3B%0A%20%20%20%20if%20(e.key%20%3D%3D%3D%20'Escape')%20ui.close()%3B%0A%20%20%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%20%20function%20field(title%2C%20type%20%3D%20'search'%2C%20parent%20%3D%20ui.body)%20%7B%0A%20%20%20%20const%20label%20%3D%20node(parent%2C%20'label'%2C%20title)%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'select')%20return%20node(label%2C%20'select')%3B%0A%20%20%20%20const%20input%20%3D%20node(label%2C%20'input')%3B%0A%20%20%20%20input.type%20%3D%20type%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'checkbox')%20label.prepend(input)%3B%0A%20%20%20%20return%20input%3B%0A%20%20%7D%0A%20%20function%20results()%20%7B%0A%20%20%20%20const%20list%20%3D%20node(ui.body%2C%20'div')%3B%0A%20%20%20%20list.className%20%3D%20'results'%3B%0A%20%20%20%20return%20list%3B%0A%20%20%7D%0A%20%20return%20%7Bfield%2C%20results%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Afunction%20elementPicker(ui%2ConPick)%7B%0A%20%20let%20active%3Dfalse%3B%0A%20%20const%20overlay%3Dnode(ui.root%2C'div')%3B%0A%20%20overlay.style.cssText%3D'position%3Afixed%3Bpointer-events%3Anone%3Boutline%3A3px%20solid%20%23236dff%3Bbackground%3A%23236dff18%3Bdisplay%3Anone'%3B%0A%20%20function%20target(e)%7B%0A%20%20%20%20if(!active%7C%7Ce.composedPath().includes(ui.host))return%3B%0A%20%20%20%20const%20el%3De.target%3B%0A%20%20%20%20if(el%3F.style%26%26document.body.contains(el)%26%26el!%3D%3Ddocument.body)return%20el%3B%0A%20%20%7D%0A%20%20function%20set(on)%7B%0A%20%20%20%20active%3Don%3B%0A%20%20%20%20overlay.style.display%3D'none'%3B%0A%20%20%20%20toggle.textContent%3Don%3F'Cancel%20picking'%3A'Pick%20element'%3B%0A%20%20%20%20if(on)ui.status.textContent%3D'Click%20a%20page%20element.%20Minimize%20the%20panel%20to%20reach%20content%20behind%20it.'%3B%0A%20%20%20%20else%20ui.status.textContent%3D''%3B%0A%20%20%7D%0A%20%20const%20toggle%3Dbutton(ui.actions%2C'Pick%20element'%2C()%3D%3Eset(!active))%3B%0A%20%20const%20opts%3D%7Bsignal%3Aui.signal%2Ccapture%3Atrue%7D%3B%0A%20%20window.addEventListener('pointermove'%2Ce%3D%3E%7B%0A%20%20%20%20const%20el%3Dtarget(e)%3B%0A%20%20%20%20if(!el)%7Boverlay.style.display%3D'none'%3Breturn%7D%0A%20%20%20%20const%20r%3Del.getBoundingClientRect()%3B%0A%20%20%20%20Object.assign(overlay.style%2C%7Bdisplay%3A'block'%2Cleft%3Ar.left%2B'px'%2Ctop%3Ar.top%2B'px'%2Cwidth%3Ar.width%2B'px'%2Cheight%3Ar.height%2B'px'%7D)%3B%0A%20%20%7D%2Copts)%3B%0A%20%20window.addEventListener('click'%2Ce%3D%3E%7B%0A%20%20%20%20const%20el%3Dtarget(e)%3B%0A%20%20%20%20if(!el)return%3B%0A%20%20%20%20e.preventDefault()%3Be.stopImmediatePropagation()%3B%0A%20%20%20%20set(false)%3B%0A%20%20%20%20if(ui.box.classList.contains('folded'))ui.root.querySelector('.fold').click()%3B%0A%20%20%20%20onPick(el)%3B%0A%20%20%7D%2Copts)%3B%0A%20%20window.addEventListener('keydown'%2Ce%3D%3E%7B%0A%20%20%20%20if(e.key%3D%3D%3D'Escape'%26%26active)%7Be.stopPropagation()%3Bset(false)%7D%0A%20%20%7D%2Copts)%3B%0A%20%20return%20set%3B%0A%7D%0Afunction%20watchScope(ignore)%7B%0A%20%20const%20ui%3Dpanel(ignore%3F'changes-ignore'%3A'changes-section'%2Cignore%3F'Page%20changes%20%C2%B7%20Ignore%20elements'%3A'Page%20changes%20%C2%B7%20Selected%20section')%3B%0A%20%20const%20store%3DpageStore(ui)%3Bif(!store)return%3B%0A%20%20const%20%7Bfield%2Cresults%7D%3Dbrowse(ui%2C490)%3B%0A%20%20const%20selector%3Dfield(ignore%3F'CSS%20selectors%20to%20ignore'%3A'Section%20CSS%20selector'%2C'text')%3B%0A%20%20selector.placeholder%3Dignore%3F'.advert%2C%20%23clock'%3A'%23story'%3B%0A%20%20const%20live%3Dfield('Compare%20every%205%20seconds%20while%20open'%2C'checkbox')%3B%0A%20%20const%20view%3Dresults()%3B%0A%20%20let%20saved%3Dstore.saved%3F.lines%26%26Array.isArray(store.saved.lines)%3Fstore.saved%3Anull%3B%0A%20%20function%20path(el)%7B%0A%20%20%20%20const%20parts%3D%5B%5D%3B%0A%20%20%20%20while(el%26%26el!%3D%3Ddocument.body)%7B%0A%20%20%20%20%20%20if(el.id)%7Bparts.unshift('%23'%2BCSS.escape(el.id))%3Bbreak%7D%0A%20%20%20%20%20%20const%20siblings%3D%5B...el.parentNode.children%5D.filter(n%3D%3En.localName%3D%3D%3Del.localName)%3B%0A%20%20%20%20%20%20parts.unshift(CSS.escape(el.localName)%2B(siblings.length%3E1%3F'%3Anth-of-type('%2B(siblings.indexOf(el)%2B1)%2B')'%3A''))%3B%0A%20%20%20%20%20%20el%3Del.parentElement%3B%0A%20%20%20%20%7D%0A%20%20%20%20return%20parts.join('%20%3E%20')%3B%0A%20%20%7D%0A%20%20const%20sel%3DgetSelection()%3B%0A%20%20const%20parent%3Dsel%3F.rangeCount%26%26!sel.isCollapsed%3Fsel.getRangeAt(0).commonAncestorContainer%3Anull%3B%0A%20%20const%20section%3D(parent%3F.nodeType%3D%3D%3D1%3Fparent%3Aparent%3F.parentElement)%3F.closest('p%2Carticle%2Csection%2Cmain%2Cdiv%2Cli%2Ctable%2Cpre%2Cblockquote')%3B%0A%20%20selector.value%3Dsaved%3F.selector%7C%7C(!ignore%26%26section%3Fpath(section)%3A'')%3B%0A%20%20const%20pick%3DelementPicker(ui%2Cel%3D%3E%7B%0A%20%20%20%20const%20key%3Dpath(el)%3B%0A%20%20%20%20selector.value%3Dignore%26%26selector.value.trim()%3Fselector.value.trim()%2B'%2C%20'%2Bkey%3Akey%3B%0A%20%20%20%20compare()%3B%0A%20%20%7D)%3B%0A%20%20function%20snapshot()%7B%0A%20%20%20%20const%20query%3Dselector.value.trim()%3B%0A%20%20%20%20if(!query)throw%20Error('Pick%20an%20element%20or%20enter%20a%20CSS%20selector.')%3B%0A%20%20%20%20let%20matches%3B%0A%20%20%20%20try%7Bmatches%3Ddocument.body.querySelectorAll(query)%7Dcatch%7Bthrow%20Error('Check%20your%20CSS%20selector.')%7D%0A%20%20%20%20if(!ignore%26%26matches.length!%3D%3D1)throw%20Error(matches.length%3F'Choose%20a%20selector%20matching%20just%20one%20section.'%3A'Section%20not%20found.%20The%20saved%20snapshot%20was%20kept.')%3B%0A%20%20%20%20const%20blocked%3Dignore%3Fnew%20Set(matches)%3Anew%20Set()%3B%0A%20%20%20%20const%20root%3Dignore%3Fdocument.body%3Amatches%5B0%5D%3B%0A%20%20%20%20const%20chunks%3D%5B%5D%3B%0A%20%20%20%20function%20read(el)%7B%0A%20%20%20%20%20%20if(blocked.has(el)%7C%7Cel.matches('script%2Cstyle%2Cnoscript%2Ctemplate%2Ctextarea%2Cselect%2C%5Bhidden%5D'))return%3B%0A%20%20%20%20%20%20const%20s%3DgetComputedStyle(el)%3B%0A%20%20%20%20%20%20if(s.display%3D%3D%3D'none'%7C%7Cs.visibility%3D%3D%3D'hidden'%7C%7Cs.contentVisibility%3D%3D%3D'hidden')return%3B%0A%20%20%20%20%20%20const%20block%3D!s.display.startsWith('inline')%26%26s.display!%3D%3D'contents'%7C%7Cel.tagName%3D%3D%3D'BR'%3B%0A%20%20%20%20%20%20if(block)chunks.push('%5Cn')%3B%0A%20%20%20%20%20%20for(const%20child%20of%20el.childNodes)%7B%0A%20%20%20%20%20%20%20%20if(child.nodeType%3D%3D%3D3)chunks.push(child.data.replace(%2F%5Cs%2B%2Fg%2C'%20'))%3B%0A%20%20%20%20%20%20%20%20else%20if(child.nodeType%3D%3D%3D1)read(child)%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20if(block)chunks.push('%5Cn')%3B%0A%20%20%20%20%7D%0A%20%20%20%20read(root)%3B%0A%20%20%20%20const%20lines%3Dchunks.join('').split('%5Cn').map(s%3D%3Es.trim().replace(%2F%5Cs%2B%2Fg%2C'%20')).filter(Boolean)%3B%0A%20%20%20%20if(!lines.length)throw%20Error('No%20visible%20text%20in%20this%20scope.')%3B%0A%20%20%20%20return%20%7Blines%2Cselector%3Aquery%2Ctime%3ADate.now()%2Cmatches%3Amatches.length%7D%3B%0A%20%20%7D%0A%20%20function%20compare()%7B%0A%20%20%20%20view.replaceChildren()%3Bsave.disabled%3Dtrue%3Bforget.disabled%3D!saved%3B%0A%20%20%20%20let%20current%3B%0A%20%20%20%20try%7Bcurrent%3Dsnapshot()%7Dcatch(e)%7Bui.status.textContent%3De.message%3Breturn%7D%0A%20%20%20%20save.disabled%3Dfalse%3B%0A%20%20%20%20const%20same%3Dsaved%26%26current.selector%3D%3D%3Dsaved.selector%3B%0A%20%20%20%20save.textContent%3Dsame%3F'Update%20snapshot'%3Asaved%3F'Replace%20snapshot'%3A'Save%20snapshot'%3B%0A%20%20%20%20if(!same)%7B%0A%20%20%20%20%20%20node(view%2C'p'%2Ccurrent.lines.slice(0%2C6).join('%5Cn')).style.whiteSpace%3D'pre-line'%3B%0A%20%20%20%20%20%20ui.status.textContent%3Dcurrent.lines.length%2B'%20lines'%2B(ignore%3F'%20%C2%B7%20'%2Bcurrent.matches%2B'%20ignored%20elements'%3A'')%2B'.%20This%20site%20can%20read%20saved%20text.%20Avoid%20sensitive%20pages.'%3B%0A%20%20%20%20%20%20return%3B%0A%20%20%20%20%7D%0A%20%20%20%20const%20positions%3Dnew%20Map()%3B%0A%20%20%20%20saved.lines.forEach((line%2Ci)%3D%3E%7B%0A%20%20%20%20%20%20if(!positions.has(line))positions.set(line%2C%5B%5D)%3B%0A%20%20%20%20%20%20positions.get(line).push(i)%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20const%20tails%3D%5B%5D%3B%0A%20%20%20%20for(let%20j%3Dcurrent.lines.length-1%3Bj%3E%3D0%3Bj--)%7B%0A%20%20%20%20%20%20const%20i%3Dpositions.get(current.lines%5Bj%5D)%3F.pop()%3B%0A%20%20%20%20%20%20if(i%3D%3D%3Dundefined)continue%3B%0A%20%20%20%20%20%20let%20lo%3D0%2Chi%3Dtails.length%3B%0A%20%20%20%20%20%20while(lo%3Chi)%7B%0A%20%20%20%20%20%20%20%20const%20mid%3D(lo%2Bhi)%3E%3E1%3B%0A%20%20%20%20%20%20%20%20if(tails%5Bmid%5D.i%3Ei)lo%3Dmid%2B1%3Belse%20hi%3Dmid%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20tails%5Blo%5D%3D%7Bi%2Cj%2Cnext%3Atails%5Blo-1%5D%7D%3B%0A%20%20%20%20%7D%0A%20%20%20%20function%20line(value%2Cadd)%7B%0A%20%20%20%20%20%20const%20p%3Dnode(view%2C'p'%2C(add%3F'%2B%20'%3A'%E2%88%92%20')%2Bvalue)%3B%0A%20%20%20%20%20%20p.style.cssText%3D'padding%3A6px%3Bmargin%3A3px%200%3B'%2B(add%3F'background%3A%23dcfce7%3Bcolor%3A%2314532d'%3A'background%3A%23fee2e2%3Bcolor%3A%23881337')%3B%0A%20%20%20%20%7D%0A%20%20%20%20let%20i%3D0%2Cj%3D0%3B%0A%20%20%20%20for(let%20match%3Dtails.at(-1)%3B%3Bmatch%3Dmatch.next)%7B%0A%20%20%20%20%20%20while(i%3C(match%3F.i%3F%3Fsaved.lines.length))line(saved.lines%5Bi%2B%2B%5D%2Cfalse)%3B%0A%20%20%20%20%20%20while(j%3C(match%3F.j%3F%3Fcurrent.lines.length))line(current.lines%5Bj%2B%2B%5D%2Ctrue)%3B%0A%20%20%20%20%20%20if(!match)break%3B%0A%20%20%20%20%20%20i%2B%2B%3Bj%2B%2B%3B%0A%20%20%20%20%7D%0A%20%20%20%20const%20added%3Dcurrent.lines.length-tails.length%2Cremoved%3Dsaved.lines.length-tails.length%3B%0A%20%20%20%20ui.status.textContent%3D(added%7C%7Cremoved%3Fadded%2B'%20added%20%C2%B7%20'%2Bremoved%2B'%20removed'%3A'No%20text%20changes.')%2B'%20%C2%B7%20'%2Bnew%20Date(saved.time).toLocaleString()%3B%0A%20%20%7D%0A%20%20button(ui.actions%2C'Compare'%2Ccompare)%3B%0A%20%20const%20save%3Dbutton(ui.actions%2C'Save%20snapshot'%2C()%3D%3E%7B%0A%20%20%20%20try%7B%0A%20%20%20%20%20%20const%20now%3Dsnapshot()%3B%0A%20%20%20%20%20%20if(saved%26%26saved.selector!%3D%3Dnow.selector%26%26!confirm('Replace%20the%20saved%20snapshot%20for%20this%20mode%3F'))return%3B%0A%20%20%20%20%20%20if(store.write(now))%7Bsaved%3Dnow%3Bcompare()%3Bui.status.textContent%3D'Snapshot%20saved.%20Run%20again%20or%20choose%20Compare.'%7D%0A%20%20%20%20%7Dcatch(e)%7Bui.status.textContent%3De.message%7D%0A%20%20%7D)%3B%0A%20%20const%20forget%3Dbutton(ui.actions%2C'Delete%20snapshot'%2C()%3D%3E%7B%0A%20%20%20%20if(confirm('Delete%20this%20snapshot%3F')%26%26store.write(null))%7Bsaved%3Dnull%3Bcompare()%7D%0A%20%20%7D)%3B%0A%20%20selector.oninput%3Dcompare%3B%0A%20%20const%20timer%3DsetInterval(()%3D%3E%7Bif(live.checked%26%26!document.hidden)compare()%7D%2C5000)%3B%0A%20%20ui.signal.addEventListener('abort'%2C()%3D%3EclearInterval(timer))%3B%0A%20%20compare()%3B%0A%7D%0AwatchScope(true)%3B%0A%7D)()">Ignore specified elements</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" data-helpers="panel storage" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20ui%20%3D%20panel('changes'%2C%20'Page%20Change%20Detector')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Aconst%20current%20%3D%20document.body.innerText.split(%2F%5Cn%2B%2F).map(s%20%3D%3E%20s.trim()).filter(Boolean)%3B%0Aif%20(!current.length)%20%7B%0A%20%20ui.status.textContent%20%3D%20'No%20visible%20text%20found.%20Try%20again%20after%20the%20page%20loads.'%3B%0A%20%20return%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(%7Btime%3ADate.now()%2C%20lines%3Acurrent%7D))%20%7B%0A%20%20%20%20ui.body.replaceChildren()%3B%0A%20%20%20%20ui.status.textContent%20%3D%20'Snapshot%20saved.%20Run%20again%20to%20compare%20this%20page.'%3B%0A%20%20%20%20ui.actions.replaceChildren()%3B%0A%20%20%20%20forget()%3B%0A%20%20%7D%0A%7D%0Afunction%20forget()%20%7B%0A%20%20button(ui.actions%2C%20'Delete%20snapshot'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(store.write(null))%20ui.close()%3B%0A%20%20%7D)%3B%0A%7D%0Aconst%20before%20%3D%20store.saved%3F.lines%3B%0Aif%20(!Array.isArray(before))%20%7B%0A%20%20ui.status.textContent%20%3D%20'Save%20visible%20page%20text%20in%20this%20site%E2%80%99s%20local%20storage%3F%20The%20site%20can%20read%20it.%20Avoid%20sensitive%20pages.'%3B%0A%20%20button(ui.actions%2C%20'Save%20snapshot'%2C%20save)%3B%0A%20%20return%3B%0A%7D%0A%2F%2F%20Match%20repeated%20lines%20in%20occurrence%20order%2C%20then%20find%20an%20increasing%20sequence%0A%2F%2F%20of%20old%20line%20numbers.%20This%20avoids%20a%20quadratic%20matrix%20on%20long%20articles.%0Aconst%20positions%20%3D%20new%20Map()%3B%0Abefore.forEach((line%2C%20i)%20%3D%3E%20%7B%0A%20%20if%20(!positions.has(line))%20positions.set(line%2C%20%5B%5D)%3B%0A%20%20positions.get(line).push(i)%3B%0A%7D)%3B%0Aconst%20tails%20%3D%20%5B%5D%3B%0Afor%20(let%20j%20%3D%20current.length%20-%201%3B%20j%20%3E%3D%200%3B%20j--)%20%7B%0A%20%20const%20i%20%3D%20positions.get(current%5Bj%5D)%3F.pop()%3B%0A%20%20if%20(i%20%3D%3D%3D%20undefined)%20continue%3B%0A%20%20let%20low%20%3D%200%2C%20high%20%3D%20tails.length%3B%0A%20%20while%20(low%20%3C%20high)%20%7B%0A%20%20%20%20const%20mid%20%3D%20(low%20%2B%20high)%20%3E%3E%201%3B%0A%20%20%20%20if%20(tails%5Bmid%5D.i%20%3E%20i)%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20else%20high%20%3D%20mid%3B%0A%20%20%7D%0A%20%20tails%5Blow%5D%20%3D%20%7Bi%2C%20j%2C%20next%3Atails%5Blow%20-%201%5D%7D%3B%0A%7D%0Aconst%20added%20%3D%20current.length%20-%20tails.length%3B%0Aconst%20deleted%20%3D%20before.length%20-%20tails.length%3B%0Anode(ui.body%2C%20'p'%2C%20'Compared%20with%20'%20%2B%20new%20Date(store.saved.time).toLocaleString())%3B%0Aui.status.textContent%20%3D%20added%20%7C%7C%20deleted%20%3F%20added%20%2B%20'%20added%20%C2%B7%20'%20%2B%20deleted%20%2B%20'%20removed'%20%3A%20'No%20text%20changes.'%3B%0Aconst%20changes%20%3D%20node(ui.body%2C%20'div')%3B%0Achanges.style.cssText%20%3D%20'max-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain'%3B%0Afunction%20line(text%2C%20add)%20%7B%0A%20%20const%20entry%20%3D%20node(changes%2C%20'p'%2C%20(add%20%3F%20'%2B%20'%20%3A%20'%E2%88%92%20')%20%2B%20text)%3B%0A%20%20entry.style.cssText%20%3D%20'margin%3A3px%200%3Bpadding%3A6px%3Bborder-radius%3A5px%3B'%20%2B%0A%20%20%20%20(add%20%3F%20'background%3A%23dcfce7%3Bcolor%3A%2314532d'%20%3A%20'background%3A%23fee2e2%3Bcolor%3A%23881337%3Btext-decoration%3Aline-through')%3B%0A%7D%0Alet%20i%20%3D%200%2C%20j%20%3D%200%3B%0Afor%20(let%20match%20%3D%20tails.at(-1)%3B%20%3B%20match%20%3D%20match.next)%20%7B%0A%20%20while%20(i%20%3C%20(match%3F.i%20%3F%3F%20before.length))%20line(before%5Bi%2B%2B%5D%2C%20false)%3B%0A%20%20while%20(j%20%3C%20(match%3F.j%20%3F%3F%20current.length))%20line(current%5Bj%2B%2B%5D%2C%20true)%3B%0A%20%20if%20(!match)%20break%3B%0A%20%20i%2B%2B%3B%20j%2B%2B%3B%0A%7D%0Abutton(ui.actions%2C%20'Update%20snapshot'%2C%20save)%3B%0Aforget()%3B%0A%7D)()">Page Change Detector</a>
+<a class="bookmarklet-btn" id="bm-link" data-sources="page-change-detector panel+browse+storage+elementpick+watchscope+monitor-section panel+browse+storage+elementpick+watchscope+ignore-elements" data-helpers="panel storage" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20pageStore(ui)%20%7B%0A%20%20const%20route%20%3D%20%2F%5E%23!%3F%5C%2F%2F.test(location.hash)%20%3F%20location.hash%20%3A%20''%3B%0A%20%20const%20key%20%3D%20ui.host.id%20%2B%20'%3Av1%3A'%20%2B%20location.pathname%20%2B%20location.search%20%2B%20route%3B%0A%20%20function%20write(value)%20%7B%0A%20%20%20%20try%20%7B%0A%20%20%20%20%20%20if%20(value%20%3D%3D%3D%20null)%20localStorage.removeItem(key)%3B%0A%20%20%20%20%20%20else%20localStorage.setItem(key%2C%20JSON.stringify(value))%3B%0A%20%20%20%20%20%20return%20true%3B%0A%20%20%20%20%7D%20catch%20%7B%0A%20%20%20%20%20%20ui.status.textContent%20%3D%20'Could%20not%20save%20changes.%20Site%20storage%20is%20blocked%20or%20full.'%3B%0A%20%20%20%20%20%20return%20false%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20try%20%7B%0A%20%20%20%20return%20%7Bsaved%3A%20JSON.parse(localStorage.getItem(key))%2C%20write%7D%3B%0A%20%20%7D%20catch%20%7B%0A%20%20%20%20ui.status.textContent%20%3D%20'Cannot%20read%20saved%20data.%20Check%20site%20storage%20settings.'%3B%0A%20%20%20%20return%20null%3B%0A%20%20%7D%0A%7D%0Aconst%20ui%20%3D%20panel('changes'%2C%20'Page%20Change%20Detector')%3B%0Aconst%20store%20%3D%20pageStore(ui)%3B%0Aif%20(!store)%20return%3B%0Aconst%20current%20%3D%20document.body.innerText.split(%2F%5Cn%2B%2F).map(s%20%3D%3E%20s.trim()).filter(Boolean)%3B%0Aif%20(!current.length)%20%7B%0A%20%20ui.status.textContent%20%3D%20'No%20visible%20text%20found.%20Try%20again%20after%20the%20page%20loads.'%3B%0A%20%20return%3B%0A%7D%0Afunction%20save()%20%7B%0A%20%20if%20(store.write(%7Btime%3ADate.now()%2C%20lines%3Acurrent%7D))%20%7B%0A%20%20%20%20ui.body.replaceChildren()%3B%0A%20%20%20%20ui.status.textContent%20%3D%20'Snapshot%20saved.%20Run%20again%20to%20compare%20this%20page.'%3B%0A%20%20%20%20ui.actions.replaceChildren()%3B%0A%20%20%20%20forget()%3B%0A%20%20%7D%0A%7D%0Afunction%20forget()%20%7B%0A%20%20button(ui.actions%2C%20'Delete%20snapshot'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(store.write(null))%20ui.close()%3B%0A%20%20%7D)%3B%0A%7D%0Aconst%20before%20%3D%20store.saved%3F.lines%3B%0Aif%20(!Array.isArray(before))%20%7B%0A%20%20ui.status.textContent%20%3D%20'Save%20visible%20page%20text%20in%20this%20site%E2%80%99s%20local%20storage%3F%20The%20site%20can%20read%20it.%20Avoid%20sensitive%20pages.'%3B%0A%20%20button(ui.actions%2C%20'Save%20snapshot'%2C%20save)%3B%0A%20%20return%3B%0A%7D%0A%2F%2F%20Match%20repeated%20lines%20in%20occurrence%20order%2C%20then%20find%20an%20increasing%20sequence%0A%2F%2F%20of%20old%20line%20numbers.%20This%20avoids%20a%20quadratic%20matrix%20on%20long%20articles.%0Aconst%20positions%20%3D%20new%20Map()%3B%0Abefore.forEach((line%2C%20i)%20%3D%3E%20%7B%0A%20%20if%20(!positions.has(line))%20positions.set(line%2C%20%5B%5D)%3B%0A%20%20positions.get(line).push(i)%3B%0A%7D)%3B%0Aconst%20tails%20%3D%20%5B%5D%3B%0Afor%20(let%20j%20%3D%20current.length%20-%201%3B%20j%20%3E%3D%200%3B%20j--)%20%7B%0A%20%20const%20i%20%3D%20positions.get(current%5Bj%5D)%3F.pop()%3B%0A%20%20if%20(i%20%3D%3D%3D%20undefined)%20continue%3B%0A%20%20let%20low%20%3D%200%2C%20high%20%3D%20tails.length%3B%0A%20%20while%20(low%20%3C%20high)%20%7B%0A%20%20%20%20const%20mid%20%3D%20(low%20%2B%20high)%20%3E%3E%201%3B%0A%20%20%20%20if%20(tails%5Bmid%5D.i%20%3E%20i)%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20else%20high%20%3D%20mid%3B%0A%20%20%7D%0A%20%20tails%5Blow%5D%20%3D%20%7Bi%2C%20j%2C%20next%3Atails%5Blow%20-%201%5D%7D%3B%0A%7D%0Aconst%20added%20%3D%20current.length%20-%20tails.length%3B%0Aconst%20deleted%20%3D%20before.length%20-%20tails.length%3B%0Anode(ui.body%2C%20'p'%2C%20'Compared%20with%20'%20%2B%20new%20Date(store.saved.time).toLocaleString())%3B%0Aui.status.textContent%20%3D%20added%20%7C%7C%20deleted%20%3F%20added%20%2B%20'%20added%20%C2%B7%20'%20%2B%20deleted%20%2B%20'%20removed'%20%3A%20'No%20text%20changes.'%3B%0Aconst%20changes%20%3D%20node(ui.body%2C%20'div')%3B%0Achanges.style.cssText%20%3D%20'max-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain'%3B%0Afunction%20line(text%2C%20add)%20%7B%0A%20%20const%20entry%20%3D%20node(changes%2C%20'p'%2C%20(add%20%3F%20'%2B%20'%20%3A%20'%E2%88%92%20')%20%2B%20text)%3B%0A%20%20entry.style.cssText%20%3D%20'margin%3A3px%200%3Bpadding%3A6px%3Bborder-radius%3A5px%3B'%20%2B%0A%20%20%20%20(add%20%3F%20'background%3A%23dcfce7%3Bcolor%3A%2314532d'%20%3A%20'background%3A%23fee2e2%3Bcolor%3A%23881337%3Btext-decoration%3Aline-through')%3B%0A%7D%0Alet%20i%20%3D%200%2C%20j%20%3D%200%3B%0Afor%20(let%20match%20%3D%20tails.at(-1)%3B%20%3B%20match%20%3D%20match.next)%20%7B%0A%20%20while%20(i%20%3C%20(match%3F.i%20%3F%3F%20before.length))%20line(before%5Bi%2B%2B%5D%2C%20false)%3B%0A%20%20while%20(j%20%3C%20(match%3F.j%20%3F%3F%20current.length))%20line(current%5Bj%2B%2B%5D%2C%20true)%3B%0A%20%20if%20(!match)%20break%3B%0A%20%20i%2B%2B%3B%20j%2B%2B%3B%0A%7D%0Abutton(ui.actions%2C%20'Update%20snapshot'%2C%20save)%3B%0Aforget()%3B%0A%7D)()">Page Change Detector</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -314,7 +569,12 @@ footer{color:#475569}
 <h2>Key Features</h2>
 <h3>Using this tool</h3>
 <p>Choose Save snapshot. Run again after the page loads to see additions in green and deletions in red. Update snapshot replaces the saved comparison point. Delete snapshot clears it.</p>
-<p>Compares visible text on demand. Changing ads, timestamps and moved lines may appear as changes. This site can read its local storage, so avoid saving sensitive pages.</p>
+<div data-version-help="1"><p>Compares visible text on demand. Changing ads, timestamps and moved lines may appear as changes. This site can read its local storage, so avoid saving sensitive pages.</p></div>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Whole page — <span class="version-note">Save a text snapshot and compare it on your next visit. See added and removed lines in color.</span></li>
+<li><a href="../Versions/page-change-detector-v2.html">Monitor selected section</a> — <span class="version-note">Select text in a section or pick an element. Save a snapshot, then compare on demand or every five seconds while open. The site can read saved text.</span></li>
+<li><a href="../Versions/page-change-detector-v3.html">Ignore specified elements</a> — <span class="version-note">Pick elements or enter comma-separated CSS selectors to exclude from a page snapshot. Save and compare in this mode. The site can read saved text.</span></li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -401,6 +661,19 @@ footer{color:#475569}
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
 })();
 </script>
 </body>

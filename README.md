@@ -46,12 +46,12 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Back to Previous Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/back-to-previous-position.html) — Jump between the last two places you stopped scrolling on a page.
 - [Footnote Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/footnote-preview.html) — Read linked footnotes in a floating preview without leaving your place.
 - [Typography Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/typography-controls.html) — Adjust the font, size, line height, paragraph spacing and column width while reading.
-- [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Jump between headings using a floating, collapsible outline. · Versions: Collapsible outline / Heading Inspector
+- [Heading Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/heading-map-bookmarklet-install.html) — Navigate headings with an outline or breadcrumbs, inspect the structure or count section words. · Versions: Collapsible outline / Heading Inspector / Reading breadcrumbs / Section word counts
 - [Save Reading Position](https://hypercub3.github.io/Bookmarklets/Bookmarklets/save-reading-position.html) — Save your place manually or let Silent remember where you stop reading. · Versions: Standard / Silent
 - [Page Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-bookmarks.html) — Save several named places on one page and jump between them.
 - [Collapse by Heading](https://hypercub3.github.io/Bookmarklets/Bookmarklets/collapse-by-heading.html) — Fold and reopen sections under headings, individually or all at once.
 - [Text to Speech](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-to-speech.html) — Listen to selected text or the main article with adjustable voice and speed.
-- [Page Change Detector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-change-detector.html) — Save a text snapshot and compare it on your next visit. See added and removed lines in color.
+- [Page Change Detector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-change-detector.html) — Compare visible page text with a saved snapshot of the page or a section, with optional exclusions. · Versions: Whole page / Monitor selected section / Ignore specified elements
 - [Sticky Notes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/sticky-notes.html) — Write, color and resize sticky notes. Run again to reopen them on your next visit.
 - [+ Auto-Scroll](https://hypercub3.github.io/Bookmarklets/Bookmarklets/auto-scroll.html) — Scroll down 500 pixels at a time while a long page loads more results. Run again to stop. · Versions: Standard / Stop button · quiet / Stop button · show summary / Stop button · 200 px
 - [Expand & Collapse](https://hypercub3.github.io/Bookmarklets/Bookmarklets/expand-collapse.html) — Toggle disclosure panels, dropdowns and accordion buttons across the page.
@@ -64,6 +64,12 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Pop Out](https://hypercub3.github.io/Bookmarklets/Bookmarklets/pop-out.html) — Open this page in a separate 1000 × 700 window.
 
 ### Highlighting
+- [Highlight by Pattern](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-by-pattern.html) — Highlight text with a regular expression or a preset for email addresses, dates, measurements, prices or identifiers.
+- [Highlight Numbers](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-numbers.html) — Color-code percentages, currencies, measurements and other numbers on the page.
+- [Highlight by Frequency](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-by-frequency.html) — Highlight repeated words in deeper shades of orange as their frequency increases.
+- [Highlight Between Terms](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-between-terms.html) — Mark text between two words or phrases, with an option to include the start and end text.
+- [Highlight Review Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-review-mode.html) — Hide highlighted passages for self-testing and reveal them one at a time by clicking or tapping.
+- [Highlight Overlap](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-overlap.html) — Color paragraphs according to how many distinct search terms they contain.
 - [★ Translucent Highlighter · HSLA](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsla.html) — Mark every match with a transparent color on light or dark pages. Repeat a term to change its color. · Versions: Standard / With console logging
 - [★ Pastel Highlighter · HSL](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-hsl.html) — Give each search a random pastel background and set matching text to black.
 - [Adaptive Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-adaptive.html) — Check the background at your selection and choose a matching light or dark palette. · Versions: Standard / Early build · keep selection / Early build · simple
@@ -73,7 +79,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Highlight Navigator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-navigator.html) — Browse a list that updates as you highlight. Jump between matches, hide, recolor or remove them.
 - [Clear Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/clear-highlights.html) — Remove labeled highlights without reloading the page or deleting saved passages.
 - [Highlight Selection Only](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-selection-only.html) — Highlight only the passage you select, even when it occurs elsewhere.
-- [Persistent Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/persistent-highlighter.html) — Save selected passages with colors and notes on this site. Click a highlight to view its note or delete that passage. · Versions: Standard / Floating palette
+- [Persistent Highlighter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/persistent-highlighter.html) — Save passages with colors and notes on this site, review them or transfer them using a JSON backup. · Versions: Standard / Floating palette / Review mode / Import and export saved passages
 - [Highlight Heatmap](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-heatmap.html) — Show clickable colored markers along the right edge at highlighted passages.
 - [Highlight Paragraphs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-paragraphs.html) — Highlight entire paragraphs containing selected or entered text.
 - [Highlight Sentences](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-sentences.html) — Highlight complete sentences containing selected or entered text.
@@ -85,6 +91,14 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Export Highlights](https://hypercub3.github.io/Bookmarklets/Bookmarklets/export-highlights.html) — Download marked passages in page order as Markdown, HTML, JSON or plain text.
 
 ### Display & editing
+- [Font Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/font-inspector.html) — Click text to inspect its computed font family, size, weight, spacing and colors and copy the CSS.
+- [Color Palette Extractor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/color-palette-extractor.html) — Rank text, background and border colors by the number of page elements using each color and copy hex values.
+- [Contrast Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/contrast-inspector.html) — Select text or pick an element to estimate foreground and background contrast and check AA and AAA text thresholds.
+- [Hide Repeated Elements](https://hypercub3.github.io/Bookmarklets/Bookmarklets/hide-repeated-elements.html) — Pick an element, preview similar items on the page and hide the matching group temporarily.
+- [Distraction-Free Mode](https://hypercub3.github.io/Bookmarklets/Bookmarklets/distraction-free-mode.html) — Read the article in a separate view with adjustable fonts, spacing, column width and reading colors.
+- [Screenshot Preparation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/screenshot-preparation.html) — Temporarily hide floating controls and scrollbars, pause CSS animations and mask text or elements for a screenshot.
+- [Unlock Text Selection & Paste](https://hypercub3.github.io/Bookmarklets/Bookmarklets/unlock-text-selection-and-paste.html) — Re-enable blocked text selection, copying and pasting in restricted pages and form fields.
+- [Page Ruler & Element Measurer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-ruler-and-element-measurer.html) — Drag to measure pixel distances or hover and pin elements to inspect dimensions, padding, margins and gaps.
 - [Selective Redaction](https://hypercub3.github.io/Bookmarklets/Bookmarklets/selective-redaction.html) — Temporarily cover selected text, images or page elements with black rectangles for screenshots or printing.
 - [Remove Sticky Elements](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remove-sticky-elements.html) — Temporarily hide fixed and sticky headers, footers and floating widgets.
 - [Restore Scrolling](https://hypercub3.github.io/Bookmarklets/Bookmarklets/restore-scrolling.html) — Re-enable page scrolling when the document remains locked.
@@ -113,6 +127,14 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Markdown Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/markdown-preview.html) — Open a Marky preview of the current article in MultiMarkdown format.
 
 ### Copy, print & export
+- [Copy Multiple Selections](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-multiple-selections.html) — Collect separate passages from one page, reorder them and copy them together.
+- [Copy as Rich Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-rich-text.html) — Copy selected text with headings, emphasis, lists, tables and links for pasting into a formatted document.
+- [Repair Line Breaks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/repair-line-breaks.html) — Rejoin hard-wrapped lines in selected or pasted text and optionally remove hyphens that split words.
+- [Copy as Checklist](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-checklist.html) — Copy selected list items or lines of text as Markdown checkboxes, keeping nested items and checked states.
+- [Export Article as HTML](https://hypercub3.github.io/Bookmarklets/Bookmarklets/export-article-as-html.html) — Download a simplified, self-contained HTML reading copy of an article, a page or a selected passage.
+- [Extract Lists](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-lists.html) — Collect numbered and bulleted lists with their nesting intact. Copy one list or all of them.
+- [Print with Annotations](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-with-annotations.html) — Print a simplified page with numbered highlights and optional notes from Persistent Highlighter and Sticky Notes.
+- [Print Layout Controls](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-layout-controls.html) — Set print margins, text size, line spacing, columns and page breaks before printing or saving a PDF.
 - [Table Explorer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/table-explorer.html) — Sort and filter an HTML table under fixed headings and download the matching rows as CSV.
 - [Extract Repeating Items](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-repeating-items.html) — Click a repeated item, preview similar entries and export titles, links, images and text as CSV.
 - [Copy for AI](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-for-ai.html) — Prepare article text and source details as editable Markdown with an estimated token count, entirely in your browser.
@@ -120,12 +142,12 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Copy Markdown Link](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-markdown-link.html) — Copy a Markdown link using the current page title and address.
 - [Copy All Headings](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-all-headings.html) — Copy visible page headings as a nested Markdown outline.
 - [Copy All Code Blocks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-all-code-blocks.html) — Collect visible code blocks in one Markdown document with code fences.
-- [Copy Table](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-table.html) — Copy an HTML table as tab-separated text for Excel or Google Sheets.
+- [Copy Table](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-table.html) — Copy tables as spreadsheet text, CSV, Markdown or JSON. · Versions: Tab-separated text / CSV / Markdown table / JSON
 - [Extract Email Addresses](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-email-addresses.html) — List unique email addresses found in visible page text.
 - [Extract File Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/extract-file-links.html) — Find, filter and export links to PDFs, archives, documents and other downloads.
 - [Copy Page Metadata](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-page-metadata.html) — Copy the page title, author, publication date, description, canonical URL and current address.
 - [Copy Selection](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-as-markdown.html) — Copy selected content as Markdown, plain text or HTML. · Versions: Markdown / Plain text / HTML
-- [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Remove extra blank lines, redundant spaces, soft hyphens and stray invisible characters from selected text.
+- [Copy Clean Text](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-clean-text.html) — Clean selected text, repair hard line breaks or remove hyphenation from split words. · Versions: Standard / Repair line breaks / Remove hyphenation
 - [Copy Article](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-article.html) — Copy the main article as plain text while filtering out navigation, sidebars and other clutter.
 - [Copy Image URLs](https://hypercub3.github.io/Bookmarklets/Bookmarklets/copy-image-urls.html) — Copy unique web addresses for page images, one per line in page order.
 - [Print Links as Footnotes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/print-links-as-footnotes.html) — Number web links in the print layout and append a list of unique destinations.
@@ -140,6 +162,11 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [dotEPUB](https://hypercub3.github.io/Bookmarklets/Bookmarklets/dotepub.html) — Convert a public article into an EPUB e-book with dotEPUB.
 
 ### Images
+- [Image Slideshow](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-slideshow.html) — Play loaded page images as a slideshow with adjustable timing, transitions and full-screen viewing.
+- [Image Sequence Viewer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-sequence-viewer.html) — Choose page images and read them in one continuous vertical strip.
+- [Image Ruler](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-ruler.html) — Measure distances and rectangular areas in the original pixel dimensions of a loaded image.
+- [Image Annotation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-annotation.html) — Draw arrows, circles, boxes and labels on a page image and save a PNG where permitted.
+- [Image Dimensions Comparator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-dimensions-comparator.html) — Sort images by intrinsic size, displayed size or scaling percentage and locate them on the page.
 - [Image Viewer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-viewer.html) — Magnify a page image or change the background behind transparent pixels. · Versions: Image Magnifier / Image Background Switcher
 - [Image Comparison](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-comparison.html) — Compare two images side by side, with a divider, by blending or by difference.
 - [Image Contact Sheet](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-contact-sheet.html) — Print a thumbnail grid with filenames and intrinsic dimensions.
@@ -152,7 +179,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [SVG Extractor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/svg-extractor.html) — Preview and save a sanitized copy of an inline SVG graphic.
 - [Advanced Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/advanced-image-gallery.html) — Filter and sort page images by resolution, shape, format and available byte size.
 - [Image Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-inspector.html) — Browse page images with intrinsic and displayed dimensions, estimated format and source URL.
-- [Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-gallery.html) — Browse unique page images in a lightbox with captions.
+- [Image Gallery](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-gallery.html) — Browse unique page images manually, as an automatic slideshow or in a continuous vertical view. · Versions: Lightbox / Automatic slideshow / Continuous vertical viewer
 - [Largest Image](https://hypercub3.github.io/Bookmarklets/Bookmarklets/largest-image.html) — Open the loaded image with the largest intrinsic pixel area in a new tab.
 - [Background Image Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/background-image-finder.html) — Browse CSS background image URLs and locate the elements that use them.
 - [Image Filter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/image-filter.html) — Temporarily hide loaded images below a minimum width or height.
@@ -166,6 +193,9 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Find Free Icons](https://hypercub3.github.io/Bookmarklets/Bookmarklets/icons.html) — Search Iconfinder with its free price filter applied.
 
 ### Media
+- [Video Chapters](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-chapters.html) — Find chapter times in page text and timestamp links and jump to them in a video.
+- [Video Notes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-notes.html) — Write timestamped video notes and export them as Markdown with playback links on supported pages.
+- [Audio Equalizer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/audio-equalizer.html) — Adjust five frequency bands or use a speech, bass or treble preset for a compatible audio or video player.
 - [Searchable Video Transcript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/searchable-video-transcript.html) — Search readable video captions, follow playback and choose a line to jump to its timestamp.
 - [Video Navigation](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-navigation.html) — Step through a video by estimated frames or jump by seconds. · Versions: Video Frame Stepper / Video Seek Controls
 - [Video Bookmarks](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-bookmarks.html) — Save named timestamps or repeating sections for a video. · Versions: Video Bookmarks / Video Loop Manager
@@ -174,7 +204,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Video Viewing Modes](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-viewing-modes.html) — Enlarge the player, dim the page or hide the picture. · Versions: Video Theater Mode / Lights Out / Audio Only
 - [Video Information](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-information.html) — View live playback statistics or estimate remaining time at the current speed. · Versions: Video Information / Video Remaining Time
 - [Video Sleep Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-sleep-timer.html) — Pause the chosen video after a specified number of minutes.
-- [Subtitles](https://hypercub3.github.io/Bookmarklets/Bookmarklets/subtitles.html) — Restyle readable captions or export them as text, SRT or WebVTT. · Versions: Subtitle Controls / Subtitle Extractor
+- [Subtitles](https://hypercub3.github.io/Bookmarklets/Bookmarklets/subtitles.html) — Restyle, export or search readable captions, or display two tracks together. · Versions: Subtitle Controls / Subtitle Extractor / Searchable transcript / Dual-language captions
 - [Media Control Panel](https://hypercub3.github.io/Bookmarklets/Bookmarklets/media-control-panel.html) — Control several players, mute them together or locate their sources. · Versions: Media Control Panel / Mute All Media / Media Finder
 - [Video Speed Controller](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-speed-controller.html) — Set the selected video speed with presets or steps of 0.05×.
 - [Video Loop A-B](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-loop-a-b.html) — Repeat a section of a video between two times you choose.
@@ -185,6 +215,16 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Video Frame Capture](https://hypercub3.github.io/Bookmarklets/Bookmarklets/video-frame-capture.html) — Save the current frame of a permitted video as a PNG at its original dimensions.
 
 ### Links & page details
+- [Link Domain Summary](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-domain-summary.html) — Group outbound web links by hostname and expand each group to see destinations and counts.
+- [Duplicate Link Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/duplicate-link-finder.html) — Find repeated web addresses, compare their link text and locate each occurrence on the page.
+- [Broken Anchor Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/broken-anchor-finder.html) — Find same-page links to missing section IDs and named anchors and locate the links on the page.
+- [URL Parameter Editor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/url-parameter-editor.html) — Edit, remove and copy query parameters in decoded or encoded form while preserving repeated names and their order.
+- [Link Numbering](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-numbering.html) — Number visible web links on the page and enter a number to locate or open its destination.
+- [Favicon Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/favicon-finder.html) — Preview declared favicons, Apple touch icons and web app icons with their sizes and download links.
+- [Social Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/social-preview.html) — Preview a shared link using the page’s Open Graph and X or Twitter Card metadata.
+- [Structured Data Viewer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/structured-data-viewer.html) — Explore embedded JSON-LD as an expandable tree and copy individual objects, arrays or their paths.
+- [Section Anchor Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/section-anchor-links.html) — Show clickable # badges next to headings and elements with IDs to copy direct fragment links.
+- [Structured Data Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/structured-data-inspector.html) — Inspect JSON-LD schemas, Open Graph tags, Twitter Cards, meta tags and microdata in a collapsible panel.
 - [Internal Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/internal-links.html) — Show a floating list of links whose hostname matches the current page.
 - [List Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/list-links.html) — Open a numbered list of the page’s links in a separate window. Hover to see the original link text. · Versions: Standard / Compact · 400 × 600
 - [Linked Page Previews](https://hypercub3.github.io/Bookmarklets/Bookmarklets/link-frames.html) — Open a window with a frame for each selected link, or for all links if none are selected. · Versions: Standard / All links
@@ -206,7 +246,7 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Highlight External Links](https://hypercub3.github.io/Bookmarklets/Bookmarklets/highlight-external-links.html) — Color-code external, internal, email and download links.
 - [Reveal Link Destinations](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reveal-link-destinations.html) — Show full web, email and phone addresses beside links.
 - [RSS Feed Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/rss-feed-finder.html) — Find and copy declared RSS, Atom and JSON Feed addresses.
-- [QR Code Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/qr-code-generator.html) — Generate a QR code locally for the current URL and save it as a PNG.
+- [QR Code Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/qr-code-generator.html) — Generate a QR code locally from the page URL, a selection or custom text and save it as a PNG. · Versions: Current URL / Selected text / Custom text
 - [URL Incrementer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/url-incrementer.html) — Increase or decrease a number in the URL and preview the next address.
 - [Shorten with is.gd](https://hypercub3.github.io/Bookmarklets/Bookmarklets/isgd.html) — Send the current URL to is.gd to create a short link.
 - [Text Anchor](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-anchor.html) — Enter a short passage to add a text fragment to the current address. · Versions: Enter text / Copy Link to Selection
@@ -214,18 +254,26 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [GitHub HTML Preview](https://hypercub3.github.io/Bookmarklets/Bookmarklets/html-preview.html) — Preview a public GitHub HTML file through htmlpreview.github.io.
 
 ### Search & research
+- [Article Statistics](https://hypercub3.github.io/Bookmarklets/Bookmarklets/article-statistics.html) — Count words, sentences and paragraphs, compare paragraph lengths and estimate vocabulary diversity and English readability.
+- [Phrase Frequency](https://hypercub3.github.io/Bookmarklets/Bookmarklets/phrase-frequency.html) — Rank repeated phrases of two to five words and jump between occurrences in the article.
+- [Duplicate Passage Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/duplicate-passage-finder.html) — Find repeated sentences or paragraphs and jump to each occurrence.
+- [Definition Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/definition-finder.html) — Collect glossary entries, marked terms and likely definitions with links back to the article.
+- [DOI & ISBN Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/doi-isbn-finder.html) — Find and copy DOI and ISBN identifiers. Optionally look them up on DOI.org or Google Books.
+- [Reference Cross-Checker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reference-cross-checker.html) — Compare numbered citations with the reference list and flag missing, duplicate or possibly unused numbers.
+- [Question Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/question-finder.html) — List questions from an article, filter them by text and jump to the original sentences.
+- [Article Structure Map](https://hypercub3.github.io/Bookmarklets/Bookmarklets/article-structure-map.html) — Compare section lengths in a bar chart and select a heading to jump there.
 - [Proximity Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/proximity-search.html) — Find passages containing two or more words in any order within a word limit you set.
 - [Acronym Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/acronym-finder.html) — Collect abbreviations and likely definitions from the article and jump to their first appearances.
 - [Article Timeline](https://hypercub3.github.io/Bookmarklets/Bookmarklets/article-timeline.html) — Arrange dates from an article in chronological order with their surrounding sentences.
-- [Research Clipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/research-clipper.html) — Save quotations, source URLs and personal notes for this page in your browser.
+- [Research Clipper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/research-clipper.html) — Save quotations and notes for a page, export them as Markdown or print a research report. · Versions: Save quotations / Markdown export / Printable research notes
 - [Citation Generator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/citation-generator.html) — Draft an editable APA, MLA, Chicago or BibTeX citation from page metadata.
 - [Find Publication Date](https://hypercub3.github.io/Bookmarklets/Bookmarklets/find-publication-date.html) — Compare publication and revision dates from metadata, structured data, time elements and article text.
 - [Exact Phrase Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/exact-phrase-search.html) — Search Google for selected or entered words enclosed in quotation marks.
 - [Multi-Engine Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/multi-engine-search.html) — Send selected or entered text to your choice of Google, Bing, DuckDuckGo and Google Scholar.
 - [Search Within Path](https://hypercub3.github.io/Bookmarklets/Bookmarklets/search-within-path.html) — Choose a section of the current website and search it with Google.
 - [Find References](https://hypercub3.github.io/Bookmarklets/Bookmarklets/find-references.html) — Collect marked citations, footnotes and outbound article links for copying.
-- [Word Frequency](https://hypercub3.github.io/Bookmarklets/Bookmarklets/word-frequency.html) — Rank the 100 most frequent words in the article with an editable list of ignored words.
-- [Concordance](https://hypercub3.github.io/Bookmarklets/Bookmarklets/concordance.html) — Show each match in context and select a row to jump to that passage.
+- [Word Frequency](https://hypercub3.github.io/Bookmarklets/Bookmarklets/word-frequency.html) — Rank words or phrases in the article or count words in a selection. · Versions: Article words / Phrase frequency / Selected text only
+- [Concordance](https://hypercub3.github.io/Bookmarklets/Bookmarklets/concordance.html) — Find passages by text, whole words, regular expressions or nearby terms and jump to each match. · Versions: Partial matches / Whole words / Regular expressions / Proximity search
 - [Site Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/site-google.html) — Search the current site with Google, Bing or Yandex in the same tab or a new one. · Versions: Google · new tab / Google · same tab / Bing · new tab / Bing · same tab / Yandex · new tab / Yandex · same tab
 - [Yandex URL Search](https://hypercub3.github.io/Bookmarklets/Bookmarklets/yandex-url.html) — Search within the current URL path or limit the search to this exact address. · Versions: Standard / Exact URL / Path · same tab
 - [YouTubeToTranscript](https://hypercub3.github.io/Bookmarklets/Bookmarklets/youtube-transcript.html) — Open the current YouTube video in YouTubeToTranscript and request an English transcript.
@@ -271,6 +319,11 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Save to Archive.ph](https://hypercub3.github.io/Bookmarklets/Bookmarklets/archive-ph-save.html) — Pass the current address to the Archive.ph submission page.
 
 ### Bookmarklets for bookmarklets
+- [Bookmarklet Exporter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-exporter.html) — Download selected tools or favorites from this catalog as a browser bookmarks HTML file with a folder for each category.
+- [Bookmarklet Beautifier](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-beautifier.html) — Decode a bookmarklet and format its JavaScript with adjustable indentation for reading and copying.
+- [Bookmarklet Compatibility Checker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-compatibility-checker.html) — Review a bookmarklet for browser-specific features, permission requirements, external dependencies and URL length without running it.
+- [Bookmarklet Test Playground](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-test-playground.html) — Open a disposable sample page with an article, pictures, links, a table and a form for testing trusted bookmarklets.
+- [Bookmarklet Cheat Sheet](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-cheat-sheet.html) — Choose bookmarklets from the catalog or page, edit descriptions and usage notes and print a reference sheet or save it as a PDF.
 - [Bookmarklet Launcher](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-launcher.html) — Run one of eight built-in tools from a searchable floating menu.
 - [Bookmarklet Finder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-finder.html) — List JavaScript links on the page and copy their URLs without running them.
 - [Bookmarklet Decoder](https://hypercub3.github.io/Bookmarklets/Bookmarklets/bookmarklet-decoder.html) — Turn a percent-encoded bookmarklet URL into JavaScript without executing it.
@@ -282,7 +335,15 @@ Start the link title with ★ or + to recommend a tool, or omit the marker for a
 - [Safari Bookmarklet Helper](https://hypercub3.github.io/Bookmarklets/Bookmarklets/safari-bookmarklets.html) — Highlight bookmarklet links and prefix their addresses with #removeme_ for manual installation in Safari.
 
 ### Utilities
-- [Corner Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/corner-timer.html) — Start a floating stopwatch or switch to a countdown with a chime. Drag the timer anywhere.
+- [Selection Calculator](https://hypercub3.github.io/Bookmarklets/Bookmarklets/selection-calculator.html) — Calculate a selected arithmetic expression locally with percentages, parentheses and powers.
+- [Unit Converter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/unit-converter.html) — Select measurements to see common equivalents for length, weight, temperature, volume, speed, area and time.
+- [Time Zone Converter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/time-zone-converter.html) — Convert a selected date and time with a UTC offset or named region to local time and UTC.
+- [Sum Selected Numbers](https://hypercub3.github.io/Bookmarklets/Bookmarklets/sum-selected-numbers.html) — Calculate the count, sum, average, minimum, maximum and median of numbers in selected text.
+- [Text Case Converter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/text-case-converter.html) — Convert selected text to sentence case, title case, uppercase or lowercase and copy the result.
+- [List Sorter](https://hypercub3.github.io/Bookmarklets/Bookmarklets/list-sorter.html) — Alphabetize, sort naturally, reverse, shuffle or deduplicate selected lines.
+- [Character Inspector](https://hypercub3.github.io/Bookmarklets/Bookmarklets/character-inspector.html) — Inspect Unicode code points, counts, hidden spaces and unusual punctuation in selected text.
+- [Page Stopwatch](https://hypercub3.github.io/Bookmarklets/Bookmarklets/page-stopwatch.html) — Track time while the page is visible and automatically pause when the tab is hidden.
+- [Corner Timer](https://hypercub3.github.io/Bookmarklets/Bookmarklets/corner-timer.html) — Use a draggable stopwatch, countdown, Pomodoro clock or repeating interval timer. · Versions: Stopwatch and countdown / Pomodoro / Repeating interval timer
 - [Filled Form Bookmarklet Maker](https://hypercub3.github.io/Bookmarklets/Bookmarklets/filled_form_bookmarklet_maker.html) — Create a second bookmark that restores form values without submitting them. Avoid sensitive information.
 - [Reveal Password Fields](https://hypercub3.github.io/Bookmarklets/Bookmarklets/reveal.html) — Show the contents of password fields as plain text on the current page.
 - [Enable Form Autocomplete](https://hypercub3.github.io/Bookmarklets/Bookmarklets/remember-password.html) — Turn on existing autocomplete attributes and clear inline form submission handlers.

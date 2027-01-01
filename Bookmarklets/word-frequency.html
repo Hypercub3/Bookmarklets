@@ -6,21 +6,18 @@
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0iIzIyNTVkZCIvPjxwYXRoIGQ9Ik0xMCA3aDEydjE4bC02LTQtNiA0WiIgZmlsbD0id2hpdGUiLz48L3N2Zz4K">
 <title>Word Frequency · Bookmarklets</title>
-<meta name="description" content="Rank the 100 most frequent words in the article with an editable list of ignored words.">
+<meta name="description" content="Rank words or phrases in the article or count words in a selection.">
 <style data-installer>
-
     :root {
-      --bg: #f8fafc;
+      --bg: #eef2f6;
       --card: #ffffff;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
-      --slate-400: #94a3b8;
-      --border: #e2e8f0;
-      --blue-600: #2563eb;
-      --blue-700: #1d4ed8;
-      --blue-50: #eff6ff;
-      --blue-100: #dbeafe;
+      --ink: #0b1220;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-bright: #2563eb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
@@ -29,108 +26,244 @@
 
     body {
       margin: 0;
-      padding: 40px 20px 80px;
-      background: var(--bg);
-      color: var(--slate-800);
+      padding: 28px 20px 72px;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-underline-offset: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font: 600 13px/1.3 var(--mono);
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .back:hover {
+      color: var(--ink);
+      border-color: #94a3b8;
+      background: #f8fafc;
+      text-decoration: none;
     }
 
     .hero {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      font: 600 11.5px/1.2 var(--mono);
       text-transform: uppercase;
-      color: var(--blue-700);
-      background: var(--blue-100);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
     }
 
     a.badge {
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     a.badge:hover {
-      background: #bfdbfe;
-      text-decoration: underline;
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .pick {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #d97706;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 2rem;
-      line-height: 1.2;
-      color: var(--slate-900);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.8vw, 2.05rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
     }
 
     .lead {
-      margin: 0 0 28px;
-      font-size: 1.05rem;
-      color: var(--slate-600);
+      margin: 0 0 22px;
+      font-size: 1rem;
+      line-height: 1.58;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .config {
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .config:empty {
+      display: none;
+    }
+
+    label {
+      font: 600 12px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    select,
+    input,
+    textarea {
+      font: 500 14.5px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    select {
+      padding-right: 34px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      cursor: pointer;
+    }
+
+    select:hover,
+    input:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      width: 100%;
+      font: 13px/1.5 var(--mono);
+    }
+
+    #choice-note,
+    #color-description {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      padding: 8px 11px;
+      border-radius: 6px;
     }
 
     .install-box {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      padding: 20px;
-      background: var(--blue-50);
-      border: 1px dashed #93c5fd;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
     }
 
     .bookmarklet-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      background: var(--slate-800);
-      color: #ffffff;
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #f8fafc;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      font-weight: 650;
+      font-size: 14.5px;
+      border-radius: 7px;
+      border: 1px solid #020617;
+      box-shadow: 0 2px 0 #020617;
       cursor: grab;
-      transition: transform 0.12s ease, background 0.15s ease;
+      overflow-wrap: anywhere;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .bookmarklet-btn:before {
+      content: '';
+      width: 10px;
+      height: 14px;
+      background: #60a5fa;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+      flex-shrink: 0;
     }
 
     .bookmarklet-btn:hover {
-      background: var(--blue-700);
+      background: #1e293b;
       transform: translateY(-1px);
     }
 
     .bookmarklet-btn:active {
       cursor: grabbing;
-      transform: translateY(0);
+      transform: translateY(1px);
+      box-shadow: none;
     }
 
     .copy-btn {
-      padding: 11px 16px;
-      background: var(--card);
-      color: var(--slate-800);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 10px 16px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      box-shadow: 0 1px 0 var(--line);
+      font-family: inherit;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -142,97 +275,220 @@
 
     .drag-hint {
       width: 100%;
-      margin: 2px 0 0;
+      margin: 4px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
       font-size: 13px;
-      color: var(--slate-600);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .drag-hint strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    #status:empty {
+      display: none;
+    }
+
+    #status {
+      width: 100%;
+      margin: 4px 0 0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font: 600 13px/1.4 var(--mono);
+    }
+
+    [aria-disabled=true],
+    :disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
     }
 
     section {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 30px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      color: var(--slate-900);
+      margin: -22px -30px 18px;
+      padding: 12px 30px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      border-radius: 9px 9px 0 0;
+      font: 700 13px/1.4 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     h3 {
-      margin: 20px 0 8px;
-      font-size: 1.05rem;
-      color: var(--slate-800);
+      margin: 18px 0 7px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    ul, ol {
-      margin: 0;
+    h2 + h3 {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 11px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 12px;
       padding-left: 20px;
     }
 
+    ul:last-child,
+    ol:last-child {
+      margin-bottom: 0;
+    }
+
     li {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: var(--ink);
       background: #f1f5f9;
-      padding: 2px 6px;
+      border: 1px solid var(--line);
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
+    .sample {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent-bright);
+      padding: 11px 14px;
+      border-radius: 6px;
+    }
+
     details {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    details:first-of-type {
       margin-top: 16px;
     }
 
     summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1e293b;
+      color: #e2e8f0;
       cursor: pointer;
-      font-weight: 600;
-      color: var(--blue-700);
+      font: 600 12.5px/1.4 var(--mono);
       user-select: none;
+      list-style: none;
+      transition: background 0.15s ease;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: '$';
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    summary:hover {
+      background: #273549;
     }
 
     pre {
-      margin: 12px 0 0;
-      padding: 14px;
-      background: var(--slate-900);
-      color: #e2e8f0;
-      border-radius: 8px;
+      margin: 0;
+      padding: 14px 16px;
+      background: #0b1220;
+      color: #cbd5e1;
       overflow-x: auto;
-      font-size: 12px;
-      line-height: 1.5;
+      font: 12px/1.55 var(--mono);
       white-space: pre-wrap;
       word-break: break-all;
     }
 
     footer {
       text-align: center;
-      font-size: 13px;
-      color: var(--slate-400);
-      margin-top: 32px;
+      font: 500 12.5px/1.5 var(--mono);
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
     }
-  
-a{color:var(--blue-700)}
-.back{display:inline-flex;margin-bottom:18px;font-weight:600;text-decoration:none}
-.back:hover{text-decoration:underline}
-.pick{color:#854d0e;background:#fef3c7}
-.config{margin-bottom:18px;display:grid;gap:12px}
-label{font-weight:600;display:grid;gap:4px;min-width:0}
-select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:8px;color:inherit;background:white}
-textarea{width:100%;font:14px monospace}
-#status:empty,.config:empty{display:none}
-#status{font-size:14px;color:#1d4ed8;margin:0;width:100%}
-[aria-disabled=true],:disabled{opacity:.6;cursor:default}
-.bookmarklet-btn:before{content:'';width:12px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);flex-shrink:0}
-.bookmarklet-btn{overflow-wrap:anywhere}
-.sample{border-left:3px solid #60a5fa;padding:0 15px}
-p:last-child{margin-bottom:0}
-footer{color:#475569}
-@media(max-width:540px){body{padding:16px 12px 48px}.hero,section{padding:20px 16px}.install-box{padding:14px}.bookmarklet-btn,.copy-btn{width:100%;justify-content:center}h1{font-size:1.65rem}select{width:100%}}
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 14px 12px 44px;
+      }
+
+      .hero,
+      section {
+        padding: 18px 16px;
+      }
+
+      h2 {
+        margin: -18px -16px 14px;
+        padding: 11px 16px;
+      }
+
+      .install-box {
+        padding: 14px;
+      }
+
+      .bookmarklet-btn,
+      .copy-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      select {
+        width: 100%;
+      }
+    }
 </style>
 </head>
 <body>
@@ -240,16 +496,15 @@ footer{color:#475569}
 <a class="back" href="../index.html">← All bookmarklets</a>
 <div class="hero">
 <style data-favorite>
-.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px }
+.installer-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px }
 .installer-tools .badge { margin:0 }
-.installer-tools a.badge { text-decoration:none; transition:background 0.15s ease }
-.installer-tools a.badge:hover { text-decoration:underline }
-.installer-tools a.badge:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
-#favorite { font:600 14px/1.5 system-ui,sans-serif; padding:7px 12px; border:1px solid #cbd5e1; border-radius:999px; background:white; color:#334155; cursor:pointer }
-#favorite:hover { border-color:currentColor }
-#favorite:focus-visible { outline:3px solid #2563eb; outline-offset:2px }
-#favorite[aria-pressed=true] { color:#854d0e; background:#fef3c7; border-color:#eab308 }
-#favorite-note:not(:empty) { display:block; color:#9f3212; margin-bottom:12px }
+.installer-tools a.badge { text-decoration:none; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease }
+.installer-tools a.badge:focus-visible { outline:2px solid #2563eb; outline-offset:2px }
+#favorite { font:600 12.5px/1.3 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; padding:5px 11px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#475569; cursor:pointer; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease }
+#favorite:hover { background:#fffbeb; border-color:#d97706; color:#92400e }
+#favorite:focus-visible { outline:2px solid #2563eb; outline-offset:2px }
+#favorite[aria-pressed=true] { color:#92400e; background:#fef3c7; border-color:#d97706 }
+#favorite-note:not(:empty) { display:block; font-size:13px; color:#b91c1c; margin-bottom:10px }
 </style>
 <div class="installer-tools">
   <a class="badge" href="../index.html#search-research">Search &amp; research</a>
@@ -300,10 +555,10 @@ footer{color:#475569}
 })();
 </script>
 <h1>Word Frequency</h1>
-<p class="lead">Rank the 100 most frequent words in the article with an editable list of ignored words.</p>
-<div class="config"></div>
+<p class="lead">Rank words or phrases in the article or count words in a selection.</p>
+<div class="config"><label>Version<select id="version" data-default-description="Rank the 100 most frequent words in the article with an editable list of ignored words."><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Aconst%20main%3Ddocument.querySelector('article')%7C%7Cdocument.querySelector('main')%7C%7Cdocument.body%3B%0Aconst%20words%3Dmain.innerText.toLocaleLowerCase().match(%2F%5Cp%7BL%7D%5B%5Cp%7BL%7D%5Cp%7BM%7D%E2%80%99'%5D*%2Fgu)%7C%7C%5B%5D%3B%0Aconst%20ui%3Dpanel('word-frequency'%2C'Word%20Frequency')%3B%0Aconst%20ignore%3Dnode(node(ui.body%2C'label'%2C'Ignore%20words')%2C'textarea')%3B%0Aignore.value%3D'a%20an%20and%20are%20as%20at%20be%20been%20being%20but%20by%20can%20did%20do%20does%20for%20from%20had%20has%20have%20he%20her%20his%20how%20i%20if%20in%20into%20is%20it%20its%20may%20more%20my%20no%20not%20of%20on%20or%20our%20out%20she%20so%20than%20that%20the%20their%20them%20then%20there%20these%20they%20this%20those%20to%20up%20us%20was%20we%20were%20what%20when%20where%20which%20who%20will%20with%20would%20you%20your'%3B%0Aconst%20table%3Dnode(ui.body%2C'div')%3B%0Afunction%20count()%7B%0A%20%20table.replaceChildren()%3B%0A%20%20const%20skip%3Dnew%20Set(ignore.value.toLocaleLowerCase().split(%2F%5B%5Cs%2C%5D%2B%2F))%2C%20counts%3Dnew%20Map()%3B%0A%20%20for(const%20w%20of%20words)if(!skip.has(w))counts.set(w%2C(counts.get(w)%7C%7C0)%2B1)%3B%0A%20%20const%20ranked%3D%5B...counts%5D.sort((a%2Cb)%3D%3Eb%5B1%5D-a%5B1%5D%7C%7Ca%5B0%5D.localeCompare(b%5B0%5D))%3B%0A%20%20ui.status.textContent%3Dwords.length%2B'%20words%20%C2%B7%20'%2Branked.length%2B'%20distinct%20after%20exclusions'%3B%0A%20%20for(const%20%5Bword%2Cn%5D%20of%20ranked.slice(0%2C100))%7B%0A%20%20%20%20const%20row%3Dnode(table%2C'p')%3B%0A%20%20%20%20row.style.cssText%3D'display%3Aflex%3Bjustify-content%3Aspace-between%3Bborder-bottom%3A1px%20solid%20%23dae3ef'%3B%0A%20%20%20%20node(row%2C'span'%2Cword)%3Bnode(row%2C'strong'%2CString(n))%3B%0A%20%20%7D%0A%7D%0Abutton(ui.actions%2C'Recount'%2Ccount)%3B%0Acount()%3B%0A%7D)()">Article words</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20browse(ui%2C%20width%20%3D%20430)%20%7B%0A%20%20node(ui.root%2C%20'style'%2C%20%5B%0A%20%20%20%20'section%7Bwidth%3Amin('%2Bwidth%2B'px%2C100vw%20-%2024px)%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'label%7Bdisplay%3Ablock%3Bmargin%3A8px%200%3Bfont-weight%3A600%7D'%2C%0A%20%20%20%20'input%2Cselect%7Bmax-width%3A100%25%3Bfont%3Ainherit%3Bcolor%3Ainherit%3Baccent-color%3A%231655ae%7D'%2C%0A%20%20%20%20'input%3Anot(%5Btype%3Dcheckbox%5D)%2Cselect%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bpadding%3A7px%3Bborder%3A1px%20solid%20%23a2b4cd%3Bbackground%3Awhite%3Bborder-radius%3A8px%7D'%2C%0A%20%20%20%20'input%5Btype%3Dcheckbox%5D%7Bwidth%3A17px%3Bheight%3A17px%3Bvertical-align%3Amiddle%3Bmargin%3A0%207px%200%200%7D'%2C%0A%20%20%20%20'.results%7Bmax-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3Bmargin%3A10px%200%7D'%2C%0A%20%20%20%20'.results%20button%7Bdisplay%3Ablock%3Btext-align%3Aleft%3Bwidth%3A100%25%3Bmargin%3A3px%200%3Bfont-weight%3A400%3Bline-height%3A1.5%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'.results%20button%5Baria-current%3Dtrue%5D%7Bbackground%3A%23174992%3Bcolor%3Awhite%7D'%2C%0A%20%20%20%20'.results%20b%7Bdisplay%3Ablock%7D.results%20%3Afocus-visible%7Boutline-offset%3A-3px%7D'%2C%0A%20%20%20%20'header%20strong%7Bflex%3A1%7Dfooter%7Bmargin-top%3A10px%7Dp%3Aempty%7Bdisplay%3Anone%7D'%0A%20%20%5D.join(''))%3B%0A%20%20%2F%2F%20Keep%20page%20targets%20reachable%20even%20when%20the%20panel%20fills%20a%20narrow%20screen.%0A%20%20const%20head%20%3D%20ui.box.querySelector('header')%3B%0A%20%20if%20(!head.querySelector('.fold'))%20%7B%0A%20%20%20%20node(ui.root%2C'style'%2C'section.folded%7Bwidth%3Amin(345px%2C100vw%20-%2024px)%7Dsection.folded%3E%3Anot(header)%7Bdisplay%3Anone%7Dheader%20button%7Bpadding%3A6px%208px%7D')%3B%0A%20%20%20%20const%20fold%20%3D%20button(head%2C'Minimize'%2C()%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20folded%20%3D%20ui.box.classList.toggle('folded')%3B%0A%20%20%20%20%20%20fold.textContent%20%3D%20folded%20%3F%20'Expand'%20%3A%20'Minimize'%3B%0A%20%20%20%20%20%20fold.setAttribute('aria-expanded'%2CString(!folded))%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20fold.className%20%3D%20'fold'%3B%0A%20%20%20%20fold.setAttribute('aria-expanded'%2C'true')%3B%0A%20%20%20%20fold.onmousedown%20%3D%20e%20%3D%3E%20e.preventDefault()%3B%0A%20%20%20%20head.insertBefore(fold%2Chead.querySelector('.close'))%3B%0A%20%20%7D%0A%20%20ui.box.addEventListener('keydown'%2C%20e%20%3D%3E%20%7B%0A%20%20%20%20e.stopPropagation()%3B%0A%20%20%20%20if%20(e.key%20%3D%3D%3D%20'Escape')%20ui.close()%3B%0A%20%20%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%20%20function%20field(title%2C%20type%20%3D%20'search'%2C%20parent%20%3D%20ui.body)%20%7B%0A%20%20%20%20const%20label%20%3D%20node(parent%2C%20'label'%2C%20title)%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'select')%20return%20node(label%2C%20'select')%3B%0A%20%20%20%20const%20input%20%3D%20node(label%2C%20'input')%3B%0A%20%20%20%20input.type%20%3D%20type%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'checkbox')%20label.prepend(input)%3B%0A%20%20%20%20return%20input%3B%0A%20%20%7D%0A%20%20function%20results()%20%7B%0A%20%20%20%20const%20list%20%3D%20node(ui.body%2C%20'div')%3B%0A%20%20%20%20list.className%20%3D%20'results'%3B%0A%20%20%20%20return%20list%3B%0A%20%20%7D%0A%20%20return%20%7Bfield%2C%20results%7D%3B%0A%7D%0Afunction%20frequencyList(phrases)%7B%0A%20%20const%20initial%3DgetSelection()%3F.toString().trim()%7C%7C''%3B%0A%20%20const%20ui%3Dpanel('word-frequency'%2Cphrases%3F'Word%20Frequency%20%C2%B7%20Phrases'%3A'Word%20Frequency%20%C2%B7%20Selected%20text')%3B%0A%20%20const%20%7Bfield%2Cresults%7D%3Dbrowse(ui%2C475)%3B%0A%20%20const%20size%3Dphrases%3Ffield('Words%20per%20phrase'%2C'select')%3Anull%3B%0A%20%20if(size)for(let%20n%3D2%3Bn%3C%3D5%3Bn%2B%2B)node(size%2C'option'%2Cn)%3B%0A%20%20const%20source%3Dphrases%3Fnull%3Anode(node(ui.body%2C'label'%2C'Selected%20text')%2C'textarea')%3B%0A%20%20if(source)%7Bsource.rows%3D3%3Bsource.value%3Dinitial%7D%0A%20%20const%20filter%3Dfield('Filter%20ranking')%3B%0A%20%20const%20list%3Dresults()%3B%0A%20%20const%20once%3Dfield('Include%20single%20occurrences'%2C'checkbox')%3Bonce.checked%3D!phrases%3B%0A%20%20let%20lines%3D%5B%5D%3B%0A%20%20function%20update()%7B%0A%20%20%20%20const%20input%3Dphrases%3F(document.querySelector('article')%7C%7Cdocument.querySelector('main')%7C%7Cdocument.body).innerText%3Asource.value%3B%0A%20%20%20%20const%20counts%3Dnew%20Map()%2Clength%3Dsize%3F%2Bsize.value%3A1%3B%0A%20%20%20%20for(const%20sentence%20of%20input.split(%2F%5B.!%3F%E3%80%82%EF%BC%81%EF%BC%9F%5Cn%5D%2B%2Fu))%7B%0A%20%20%20%20%20%20const%20words%3Dsentence.toLocaleLowerCase().match(%2F%5B%5Cp%7BL%7D%5Cp%7BN%7D%5D%5B%5Cp%7BL%7D%5Cp%7BN%7D%5Cp%7BM%7D'%E2%80%99-%5D*%2Fgu)%7C%7C%5B%5D%3B%0A%20%20%20%20%20%20for(let%20i%3D0%3Bi%2Blength%3C%3Dwords.length%3Bi%2B%2B)%7B%0A%20%20%20%20%20%20%20%20const%20key%3Dwords.slice(i%2Ci%2Blength).join('%20')%3B%0A%20%20%20%20%20%20%20%20counts.set(key%2C(counts.get(key)%7C%7C0)%2B1)%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%20%20const%20q%3Dfilter.value.trim().toLocaleLowerCase()%3B%0A%20%20%20%20lines%3D%5B...counts%5D.filter((%5Bword%2Cn%5D)%3D%3E(once.checked%7C%7Cn%3E1)%26%26word.includes(q)).sort((a%2Cb)%3D%3Eb%5B1%5D-a%5B1%5D%7C%7Ca%5B0%5D.localeCompare(b%5B0%5D))%3B%0A%20%20%20%20list.replaceChildren()%3B%0A%20%20%20%20for(const%20%5Bword%2Cn%5D%20of%20lines.slice(0%2C100))%7B%0A%20%20%20%20%20%20const%20row%3Dnode(list%2C'p')%3Bnode(row%2C'strong'%2Cn%2B'%20%C3%97%20')%3Brow.append(word)%3B%0A%20%20%20%20%7D%0A%20%20%20%20copy.disabled%3D!lines.length%3B%0A%20%20%20%20ui.status.textContent%3Dinput%3F'Showing%20'%2BMath.min(lines.length%2C100)%2B'%20of%20'%2Blines.length%2B'%20results.%20Copy%20takes%20the%20full%20filtered%20ranking.'%3A'Select%20text%20on%20the%20page%20or%20paste%20it%20here.'%3B%0A%20%20%7D%0A%20%20if(source)%7B%0A%20%20%20%20button(ui.actions%2C'Use%20selection'%2C()%3D%3E%7Bsource.value%3DgetSelection()%3F.toString().trim()%7C%7C''%3Bupdate()%7D).onmousedown%3De%3D%3Ee.preventDefault()%3B%0A%20%20%20%20source.oninput%3Dupdate%3B%0A%20%20%7Delse%20size.onchange%3Dupdate%3B%0A%20%20const%20copy%3Dbutton(ui.actions%2C'Copy%20ranking'%2Casync()%3D%3E%7B%0A%20%20%20%20const%20text%3Dlines.map((%5Bword%2Cn%5D)%3D%3En%2B'%5Ct'%2Bword).join('%5Cn')%3B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(text)%3Bui.status.textContent%3D'Ranking%20copied.'%7Dcatch%7Bprompt('Copy%20ranking'%2Ctext)%7D%0A%20%20%7D)%3B%0A%20%20once.onchange%3Dupdate%3Bfilter.oninput%3Dupdate%3Bupdate()%3B%0A%7D%0AfrequencyList(true)%3B%0A%7D)()">Phrase frequency</option><option value="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Afunction%20browse(ui%2C%20width%20%3D%20430)%20%7B%0A%20%20node(ui.root%2C%20'style'%2C%20%5B%0A%20%20%20%20'section%7Bwidth%3Amin('%2Bwidth%2B'px%2C100vw%20-%2024px)%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'label%7Bdisplay%3Ablock%3Bmargin%3A8px%200%3Bfont-weight%3A600%7D'%2C%0A%20%20%20%20'input%2Cselect%7Bmax-width%3A100%25%3Bfont%3Ainherit%3Bcolor%3Ainherit%3Baccent-color%3A%231655ae%7D'%2C%0A%20%20%20%20'input%3Anot(%5Btype%3Dcheckbox%5D)%2Cselect%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bpadding%3A7px%3Bborder%3A1px%20solid%20%23a2b4cd%3Bbackground%3Awhite%3Bborder-radius%3A8px%7D'%2C%0A%20%20%20%20'input%5Btype%3Dcheckbox%5D%7Bwidth%3A17px%3Bheight%3A17px%3Bvertical-align%3Amiddle%3Bmargin%3A0%207px%200%200%7D'%2C%0A%20%20%20%20'.results%7Bmax-height%3A44dvh%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3Bmargin%3A10px%200%7D'%2C%0A%20%20%20%20'.results%20button%7Bdisplay%3Ablock%3Btext-align%3Aleft%3Bwidth%3A100%25%3Bmargin%3A3px%200%3Bfont-weight%3A400%3Bline-height%3A1.5%3Boverflow-wrap%3Aanywhere%7D'%2C%0A%20%20%20%20'.results%20button%5Baria-current%3Dtrue%5D%7Bbackground%3A%23174992%3Bcolor%3Awhite%7D'%2C%0A%20%20%20%20'.results%20b%7Bdisplay%3Ablock%7D.results%20%3Afocus-visible%7Boutline-offset%3A-3px%7D'%2C%0A%20%20%20%20'header%20strong%7Bflex%3A1%7Dfooter%7Bmargin-top%3A10px%7Dp%3Aempty%7Bdisplay%3Anone%7D'%0A%20%20%5D.join(''))%3B%0A%20%20%2F%2F%20Keep%20page%20targets%20reachable%20even%20when%20the%20panel%20fills%20a%20narrow%20screen.%0A%20%20const%20head%20%3D%20ui.box.querySelector('header')%3B%0A%20%20if%20(!head.querySelector('.fold'))%20%7B%0A%20%20%20%20node(ui.root%2C'style'%2C'section.folded%7Bwidth%3Amin(345px%2C100vw%20-%2024px)%7Dsection.folded%3E%3Anot(header)%7Bdisplay%3Anone%7Dheader%20button%7Bpadding%3A6px%208px%7D')%3B%0A%20%20%20%20const%20fold%20%3D%20button(head%2C'Minimize'%2C()%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20folded%20%3D%20ui.box.classList.toggle('folded')%3B%0A%20%20%20%20%20%20fold.textContent%20%3D%20folded%20%3F%20'Expand'%20%3A%20'Minimize'%3B%0A%20%20%20%20%20%20fold.setAttribute('aria-expanded'%2CString(!folded))%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20fold.className%20%3D%20'fold'%3B%0A%20%20%20%20fold.setAttribute('aria-expanded'%2C'true')%3B%0A%20%20%20%20fold.onmousedown%20%3D%20e%20%3D%3E%20e.preventDefault()%3B%0A%20%20%20%20head.insertBefore(fold%2Chead.querySelector('.close'))%3B%0A%20%20%7D%0A%20%20ui.box.addEventListener('keydown'%2C%20e%20%3D%3E%20%7B%0A%20%20%20%20e.stopPropagation()%3B%0A%20%20%20%20if%20(e.key%20%3D%3D%3D%20'Escape')%20ui.close()%3B%0A%20%20%7D%2C%20%7Bsignal%3Aui.signal%7D)%3B%0A%20%20function%20field(title%2C%20type%20%3D%20'search'%2C%20parent%20%3D%20ui.body)%20%7B%0A%20%20%20%20const%20label%20%3D%20node(parent%2C%20'label'%2C%20title)%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'select')%20return%20node(label%2C%20'select')%3B%0A%20%20%20%20const%20input%20%3D%20node(label%2C%20'input')%3B%0A%20%20%20%20input.type%20%3D%20type%3B%0A%20%20%20%20if%20(type%20%3D%3D%3D%20'checkbox')%20label.prepend(input)%3B%0A%20%20%20%20return%20input%3B%0A%20%20%7D%0A%20%20function%20results()%20%7B%0A%20%20%20%20const%20list%20%3D%20node(ui.body%2C%20'div')%3B%0A%20%20%20%20list.className%20%3D%20'results'%3B%0A%20%20%20%20return%20list%3B%0A%20%20%7D%0A%20%20return%20%7Bfield%2C%20results%7D%3B%0A%7D%0Afunction%20frequencyList(phrases)%7B%0A%20%20const%20initial%3DgetSelection()%3F.toString().trim()%7C%7C''%3B%0A%20%20const%20ui%3Dpanel('word-frequency'%2Cphrases%3F'Word%20Frequency%20%C2%B7%20Phrases'%3A'Word%20Frequency%20%C2%B7%20Selected%20text')%3B%0A%20%20const%20%7Bfield%2Cresults%7D%3Dbrowse(ui%2C475)%3B%0A%20%20const%20size%3Dphrases%3Ffield('Words%20per%20phrase'%2C'select')%3Anull%3B%0A%20%20if(size)for(let%20n%3D2%3Bn%3C%3D5%3Bn%2B%2B)node(size%2C'option'%2Cn)%3B%0A%20%20const%20source%3Dphrases%3Fnull%3Anode(node(ui.body%2C'label'%2C'Selected%20text')%2C'textarea')%3B%0A%20%20if(source)%7Bsource.rows%3D3%3Bsource.value%3Dinitial%7D%0A%20%20const%20filter%3Dfield('Filter%20ranking')%3B%0A%20%20const%20list%3Dresults()%3B%0A%20%20const%20once%3Dfield('Include%20single%20occurrences'%2C'checkbox')%3Bonce.checked%3D!phrases%3B%0A%20%20let%20lines%3D%5B%5D%3B%0A%20%20function%20update()%7B%0A%20%20%20%20const%20input%3Dphrases%3F(document.querySelector('article')%7C%7Cdocument.querySelector('main')%7C%7Cdocument.body).innerText%3Asource.value%3B%0A%20%20%20%20const%20counts%3Dnew%20Map()%2Clength%3Dsize%3F%2Bsize.value%3A1%3B%0A%20%20%20%20for(const%20sentence%20of%20input.split(%2F%5B.!%3F%E3%80%82%EF%BC%81%EF%BC%9F%5Cn%5D%2B%2Fu))%7B%0A%20%20%20%20%20%20const%20words%3Dsentence.toLocaleLowerCase().match(%2F%5B%5Cp%7BL%7D%5Cp%7BN%7D%5D%5B%5Cp%7BL%7D%5Cp%7BN%7D%5Cp%7BM%7D'%E2%80%99-%5D*%2Fgu)%7C%7C%5B%5D%3B%0A%20%20%20%20%20%20for(let%20i%3D0%3Bi%2Blength%3C%3Dwords.length%3Bi%2B%2B)%7B%0A%20%20%20%20%20%20%20%20const%20key%3Dwords.slice(i%2Ci%2Blength).join('%20')%3B%0A%20%20%20%20%20%20%20%20counts.set(key%2C(counts.get(key)%7C%7C0)%2B1)%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%20%20const%20q%3Dfilter.value.trim().toLocaleLowerCase()%3B%0A%20%20%20%20lines%3D%5B...counts%5D.filter((%5Bword%2Cn%5D)%3D%3E(once.checked%7C%7Cn%3E1)%26%26word.includes(q)).sort((a%2Cb)%3D%3Eb%5B1%5D-a%5B1%5D%7C%7Ca%5B0%5D.localeCompare(b%5B0%5D))%3B%0A%20%20%20%20list.replaceChildren()%3B%0A%20%20%20%20for(const%20%5Bword%2Cn%5D%20of%20lines.slice(0%2C100))%7B%0A%20%20%20%20%20%20const%20row%3Dnode(list%2C'p')%3Bnode(row%2C'strong'%2Cn%2B'%20%C3%97%20')%3Brow.append(word)%3B%0A%20%20%20%20%7D%0A%20%20%20%20copy.disabled%3D!lines.length%3B%0A%20%20%20%20ui.status.textContent%3Dinput%3F'Showing%20'%2BMath.min(lines.length%2C100)%2B'%20of%20'%2Blines.length%2B'%20results.%20Copy%20takes%20the%20full%20filtered%20ranking.'%3A'Select%20text%20on%20the%20page%20or%20paste%20it%20here.'%3B%0A%20%20%7D%0A%20%20if(source)%7B%0A%20%20%20%20button(ui.actions%2C'Use%20selection'%2C()%3D%3E%7Bsource.value%3DgetSelection()%3F.toString().trim()%7C%7C''%3Bupdate()%7D).onmousedown%3De%3D%3Ee.preventDefault()%3B%0A%20%20%20%20source.oninput%3Dupdate%3B%0A%20%20%7Delse%20size.onchange%3Dupdate%3B%0A%20%20const%20copy%3Dbutton(ui.actions%2C'Copy%20ranking'%2Casync()%3D%3E%7B%0A%20%20%20%20const%20text%3Dlines.map((%5Bword%2Cn%5D)%3D%3En%2B'%5Ct'%2Bword).join('%5Cn')%3B%0A%20%20%20%20try%7Bawait%20navigator.clipboard.writeText(text)%3Bui.status.textContent%3D'Ranking%20copied.'%7Dcatch%7Bprompt('Copy%20ranking'%2Ctext)%7D%0A%20%20%7D)%3B%0A%20%20once.onchange%3Dupdate%3Bfilter.oninput%3Dupdate%3Bupdate()%3B%0A%7D%0AfrequencyList(false)%3B%0A%7D)()">Selected text only</option></select></label></div>
 <div class="install-box">
-<a class="bookmarklet-btn" id="bm-link" data-helpers="panel" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Aconst%20main%3Ddocument.querySelector('article')%7C%7Cdocument.querySelector('main')%7C%7Cdocument.body%3B%0Aconst%20words%3Dmain.innerText.toLocaleLowerCase().match(%2F%5Cp%7BL%7D%5B%5Cp%7BL%7D%5Cp%7BM%7D%E2%80%99'%5D*%2Fgu)%7C%7C%5B%5D%3B%0Aconst%20ui%3Dpanel('word-frequency'%2C'Word%20Frequency')%3B%0Aconst%20ignore%3Dnode(node(ui.body%2C'label'%2C'Ignore%20words')%2C'textarea')%3B%0Aignore.value%3D'a%20an%20and%20are%20as%20at%20be%20been%20being%20but%20by%20can%20did%20do%20does%20for%20from%20had%20has%20have%20he%20her%20his%20how%20i%20if%20in%20into%20is%20it%20its%20may%20more%20my%20no%20not%20of%20on%20or%20our%20out%20she%20so%20than%20that%20the%20their%20them%20then%20there%20these%20they%20this%20those%20to%20up%20us%20was%20we%20were%20what%20when%20where%20which%20who%20will%20with%20would%20you%20your'%3B%0Aconst%20table%3Dnode(ui.body%2C'div')%3B%0Afunction%20count()%7B%0A%20%20table.replaceChildren()%3B%0A%20%20const%20skip%3Dnew%20Set(ignore.value.toLocaleLowerCase().split(%2F%5B%5Cs%2C%5D%2B%2F))%2C%20counts%3Dnew%20Map()%3B%0A%20%20for(const%20w%20of%20words)if(!skip.has(w))counts.set(w%2C(counts.get(w)%7C%7C0)%2B1)%3B%0A%20%20const%20ranked%3D%5B...counts%5D.sort((a%2Cb)%3D%3Eb%5B1%5D-a%5B1%5D%7C%7Ca%5B0%5D.localeCompare(b%5B0%5D))%3B%0A%20%20ui.status.textContent%3Dwords.length%2B'%20words%20%C2%B7%20'%2Branked.length%2B'%20distinct%20after%20exclusions'%3B%0A%20%20for(const%20%5Bword%2Cn%5D%20of%20ranked.slice(0%2C100))%7B%0A%20%20%20%20const%20row%3Dnode(table%2C'p')%3B%0A%20%20%20%20row.style.cssText%3D'display%3Aflex%3Bjustify-content%3Aspace-between%3Bborder-bottom%3A1px%20solid%20%23dae3ef'%3B%0A%20%20%20%20node(row%2C'span'%2Cword)%3Bnode(row%2C'strong'%2CString(n))%3B%0A%20%20%7D%0A%7D%0Abutton(ui.actions%2C'Recount'%2Ccount)%3B%0Acount()%3B%0A%7D)()">Word Frequency</a>
+<a class="bookmarklet-btn" id="bm-link" data-sources="word-frequency panel+browse+frequencylist+word-phrases panel+browse+frequencylist+word-selection" data-helpers="panel" href="javascript:(()%20%3D%3E%20%7B%0Afunction%20node(parent%2C%20tag%2C%20text%20%3D%20'')%20%7B%0A%20%20const%20el%20%3D%20document.createElement(tag)%3B%0A%20%20el.textContent%20%3D%20text%3B%0A%20%20parent.append(el)%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20button(parent%2C%20label%2C%20action)%20%7B%0A%20%20const%20el%20%3D%20node(parent%2C%20'button'%2C%20label)%3B%0A%20%20el.type%20%3D%20'button'%3B%0A%20%20el.onclick%20%3D%20action%3B%0A%20%20return%20el%3B%0A%7D%0A%0Afunction%20panel(id%2C%20title)%20%7B%0A%20%20const%20prior%20%3D%20document.getElementById('hc-'%20%2B%20id)%3B%0A%20%20prior%3F.shadowRoot%3F.querySelector('.close')%3F.click()%3B%0A%20%20const%20host%20%3D%20node(document.documentElement%2C%20'div')%3B%0A%20%20host.id%20%3D%20'hc-'%20%2B%20id%3B%0A%20%20host.style.cssText%20%3D%20'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A12px!important%3Bright%3A12px!important%3Bz-index%3A2147483647!important'%3B%0A%20%20const%20root%20%3D%20host.attachShadow(%7Bmode%3A'open'%7D)%3B%0A%20%20node(root%2C%20'style'%2C%20%60%0A%20%20%20%20*%7Bbox-sizing%3Aborder-box%7D%0A%20%20%20%20section%7Bcolor-scheme%3Alight%3Bbackground%3Awhite%3Bcolor%3A%23162439%3Bfont%3A14px%2F1.5%20system-ui%2Csans-serif%3B%0A%20%20%20%20%20%20width%3Amin(365px%2C100vw%20-%2024px)%3Bmax-height%3Acalc(100dvh%20-%2024px)%3Boverflow%3Aauto%3Boverscroll-behavior%3Acontain%3B%0A%20%20%20%20%20%20border%3A1px%20solid%20%23cbd5e1%3Bborder-radius%3A16px%3Bbox-shadow%3A0%206px%2032px%20%230f172a38%3Bpadding%3A14px%7D%0A%20%20%20%20header%2Cfooter%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D%0A%20%20%20%20header%7Bjustify-content%3Aspace-between%3Bfont-size%3A16px%7D%0A%20%20%20%20p%7Bmargin%3A10px%200%3Boverflow-wrap%3Aanywhere%7D%0A%20%20%20%20button%2Cselect%7Bborder%3A0%3Bbackground%3A%23e9eff7%3Bcolor%3A%23193456%3Bborder-radius%3A9px%3Bcursor%3Apointer%3B%0A%20%20%20%20%20%20font%3A600%2014px%20system-ui%3Bmin-height%3A36px%3Bpadding%3A7px%2011px%7D%0A%20%20%20%20button%3Ahover%7Bbackground%3A%23d7e5f7%7D%0A%20%20%20%20footer%20button%3Afirst-child%7Bbackground%3A%23164ea6%3Bcolor%3Awhite%7D%0A%20%20%20%20button%3Adisabled%7Bopacity%3A.5%3Bcursor%3Adefault%7D%0A%20%20%20%20textarea%7Bwidth%3A100%25%3Bborder%3A1px%20solid%20%23bbc9de%3Bborder-radius%3A8px%3Bpadding%3A8px%3Bfont%3A14px%2F1.45%20system-ui%3Bresize%3Avertical%7D%0A%20%20%20%20%3Afocus-visible%7Boutline%3A3px%20solid%20%23538cf3%3Boutline-offset%3A1px%7D%0A%20%20%60)%3B%0A%20%20const%20box%20%3D%20node(root%2C%20'section')%3B%0A%20%20box.setAttribute('aria-label'%2C%20title)%3B%0A%20%20const%20head%20%3D%20node(box%2C%20'header')%3B%0A%20%20node(head%2C%20'strong'%2C%20title)%3B%0A%20%20const%20events%20%3D%20new%20AbortController()%3B%0A%20%20const%20close%20%3D%20()%20%3D%3E%20%7B%20events.abort()%3B%20host.remove()%3B%20%7D%3B%0A%20%20button(head%2C%20'Close'%2C%20close).className%20%3D%20'close'%3B%0A%20%20const%20body%20%3D%20node(box%2C%20'div')%3B%0A%20%20const%20status%20%3D%20node(box%2C%20'p')%3B%0A%20%20status.setAttribute('role'%2C%20'status')%3B%0A%20%20const%20actions%20%3D%20node(box%2C%20'footer')%3B%0A%20%20return%20%7Bhost%2C%20root%2C%20box%2C%20body%2C%20status%2C%20actions%2C%20close%2C%20signal%3A%20events.signal%7D%3B%0A%7D%0Aconst%20main%3Ddocument.querySelector('article')%7C%7Cdocument.querySelector('main')%7C%7Cdocument.body%3B%0Aconst%20words%3Dmain.innerText.toLocaleLowerCase().match(%2F%5Cp%7BL%7D%5B%5Cp%7BL%7D%5Cp%7BM%7D%E2%80%99'%5D*%2Fgu)%7C%7C%5B%5D%3B%0Aconst%20ui%3Dpanel('word-frequency'%2C'Word%20Frequency')%3B%0Aconst%20ignore%3Dnode(node(ui.body%2C'label'%2C'Ignore%20words')%2C'textarea')%3B%0Aignore.value%3D'a%20an%20and%20are%20as%20at%20be%20been%20being%20but%20by%20can%20did%20do%20does%20for%20from%20had%20has%20have%20he%20her%20his%20how%20i%20if%20in%20into%20is%20it%20its%20may%20more%20my%20no%20not%20of%20on%20or%20our%20out%20she%20so%20than%20that%20the%20their%20them%20then%20there%20these%20they%20this%20those%20to%20up%20us%20was%20we%20were%20what%20when%20where%20which%20who%20will%20with%20would%20you%20your'%3B%0Aconst%20table%3Dnode(ui.body%2C'div')%3B%0Afunction%20count()%7B%0A%20%20table.replaceChildren()%3B%0A%20%20const%20skip%3Dnew%20Set(ignore.value.toLocaleLowerCase().split(%2F%5B%5Cs%2C%5D%2B%2F))%2C%20counts%3Dnew%20Map()%3B%0A%20%20for(const%20w%20of%20words)if(!skip.has(w))counts.set(w%2C(counts.get(w)%7C%7C0)%2B1)%3B%0A%20%20const%20ranked%3D%5B...counts%5D.sort((a%2Cb)%3D%3Eb%5B1%5D-a%5B1%5D%7C%7Ca%5B0%5D.localeCompare(b%5B0%5D))%3B%0A%20%20ui.status.textContent%3Dwords.length%2B'%20words%20%C2%B7%20'%2Branked.length%2B'%20distinct%20after%20exclusions'%3B%0A%20%20for(const%20%5Bword%2Cn%5D%20of%20ranked.slice(0%2C100))%7B%0A%20%20%20%20const%20row%3Dnode(table%2C'p')%3B%0A%20%20%20%20row.style.cssText%3D'display%3Aflex%3Bjustify-content%3Aspace-between%3Bborder-bottom%3A1px%20solid%20%23dae3ef'%3B%0A%20%20%20%20node(row%2C'span'%2Cword)%3Bnode(row%2C'strong'%2CString(n))%3B%0A%20%20%7D%0A%7D%0Abutton(ui.actions%2C'Recount'%2Ccount)%3B%0Acount()%3B%0A%7D)()">Word Frequency</a>
 <button class="copy-btn" id="copy-btn" type="button">Copy Bookmarklet Code</button>
 <p class="drag-hint"><strong>Desktop</strong> · Drag the dark button to your bookmarks bar.<br><strong>iPad &amp; mobile</strong> · Copy the code and paste it into a bookmark’s URL field.</p>
 <p role="status" id="status"></p>
@@ -314,6 +569,11 @@ footer{color:#475569}
 <h2>Key Features</h2>
 <h3>Using this tool</h3>
 <p>Change the English exclusions or clear them, then choose Recount. Uses visible text in the first article, main area or page. Words are counted without regard to case.</p>
+<h3>Available versions</h3>
+<p>Choose a version above or open its separate installer below.</p>
+<ul><li>Article words — <span class="version-note">Rank the 100 most frequent words in the article with an editable list of ignored words.</span></li>
+<li><a href="../Versions/word-frequency-v2.html">Phrase frequency</a> — <span class="version-note">Rank phrases of two to five words. Filter the results, include single occurrences or copy the complete filtered ranking.</span></li>
+<li><a href="../Versions/word-frequency-v3.html">Selected text only</a> — <span class="version-note">Count words in selected or pasted text. Filter or copy the ranking without counting the rest of the article.</span></li></ul>
 </section>
 <section>
 <h2>How to install</h2>
@@ -400,6 +660,19 @@ footer{color:#475569}
       message.textContent = 'Select and copy the URL below, then paste it into a bookmark.';
     }
   });
+})();
+</script>
+<script data-version-notes>
+(() => {
+  const menu = document.querySelector("#version");
+  const notes = document.querySelectorAll(".version-note");
+  const hint = document.createElement("output");
+  hint.id = "choice-note";
+  menu.setAttribute("aria-describedby", hint.id);
+  menu.closest(".config").append(hint);
+  function describe() { hint.textContent = notes[menu.selectedIndex].textContent; }
+  menu.addEventListener("change", describe);
+  describe();
 })();
 </script>
 </body>

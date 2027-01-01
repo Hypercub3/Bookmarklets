@@ -1,0 +1,1 @@
+copyTableAs('Markdown table');

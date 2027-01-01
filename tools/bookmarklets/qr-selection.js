@@ -1,0 +1,1 @@
+textQR(true);

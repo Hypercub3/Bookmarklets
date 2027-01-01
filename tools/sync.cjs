@@ -99,6 +99,8 @@ function publishVariants(item, html) {
       .replace(/<meta name="description".*?>/, () => '<meta name="description" content="'+lead+'">')
       .replace(/<h1>.*?<\/h1>/, () => '<h1>'+name+'</h1>')
       .replace(/<p class="lead">.*?<\/p>/, () => '<p class="lead">'+lead+'</p>')
+      .replace(/<div data-version-help="([^"]+)">([^]*?)<\/div>\n?/g,
+        (_, versions, help) => versions.split(' ').includes(String(ids[i])) ? help+'\n' : '')
       .replace(/<script data-version-notes>[^]*?<\/script>\n?/, '')
       .replace(/<label>Version<select[^]*?<\/select><\/label>/,'')
       .replace(/((?:href|data-template)=")javascript:[^"]+">[^<]+<\/a>/, (_,prefix) => prefix+url+'">'+name+'</a>')
@@ -116,19 +118,28 @@ function publishVariants(item, html) {
 // Bundle readable sources and helpers into standalone bookmark URLs.
 function embedBookmarklet(item, html) {
   const helpers = html.match(/data-helpers="([a-z ]+)"/);
-  if (!helpers) return html;
-  const sources = html.match(/data-sources="([^"]+)"/)?.[1].split(' ') || [path.basename(item.path, '.html')];
+  const recipes = html.match(/data-sources="([^"]+)"/)?.[1];
+  if (!helpers && !recipes) return html;
+  // A single name inherits the default helpers. A + list is a complete
+  // bundle in dependency order. A dash keeps an inline legacy option intact.
+  const sources = recipes?.split(' ') || [path.basename(item.path, '.html')];
   const urls = sources.map(source => {
-    const names = [...helpers[1].split(' '), source];
+    if (source === '-') return null;
+    const names = source.includes('+') ? source.split('+') : [...(helpers?.[1].split(' ') || []), source];
+    if (names.some(name => !/^[\w-]+$/.test(name))) throw Error('Invalid source in '+item.path);
     const code = names.map(name => read('tools/bookmarklets/'+name+'.js').trim()).join('\n');
     return 'javascript:' + encodeURIComponent('(() => {\n'+code+'\n})()');
   });
   if (urls.length > 1) {
     let index = 0;
-    html = html.replace(/<option value="javascript:[^"]+"/g, () => '<option value="'+urls[index++]+'"');
+    html = html.replace(/<option value="javascript:[^"]+"/g, original => {
+      const url = urls[index++];
+      return url ? '<option value="'+url+'"' : original;
+    });
     if (index !== urls.length) throw Error('Check source count for '+item.path);
   }
   const url = urls[0];
+  if (!url) return html;
   return html
     .replace(/href="javascript:[^"]*"/, () => 'href="'+url+'"')
     .replace(/<pre id="raw-code">.*?<\/pre>/, () => '<pre id="raw-code">'+url+'</pre>');

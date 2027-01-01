@@ -196,6 +196,21 @@ for (const item of rows) {
     assert.deepEqual([...html.matchAll(/<option value="[^"]+">([^<]+)<\/option>/g)].map(m=>unescape(m[1])),item.labels,item.path);
   }
   if(options.length) assert.equal(options[0],href);
+  const recipes=html.match(/data-sources="([^"]+)"/)?.[1].split(' ');
+  if(recipes?.some(source=>source.includes('+'))){
+    assert.equal(recipes.length,options.length,item.path);
+    for(const [i,source] of recipes.entries()){
+      if(!source.includes('+'))continue;
+      const code=source.split('+').map(name=>read('tools/bookmarklets/'+name+'.js').trim()).join('\n');
+      assert.equal(decodeURIComponent(unescape(options[i]).slice(11)),'(() => {\n'+code+'\n})()',item.path+' option '+(i+1));
+    }
+  }
+  if(html.includes('<script data-version-notes>')){
+    const notes=[...html.matchAll(/<span class="version-note">([^<]+)<\/span>/g)].map(m=>unescape(m[1]));
+    assert.equal(notes.length,options.length,item.path);
+    const key=item.path.slice('Bookmarklets/'.length,-5);
+    assert.deepEqual(notes.slice(1),require('../tools/versions.json')[key],item.path);
+  }
   assert.equal(item.labels.length,options.length,item.path);
   for (const attr of options.length ? options : [href]) {
     const js = decodeURIComponent(unescape(attr).slice(11));

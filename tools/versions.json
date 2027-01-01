@@ -41,14 +41,18 @@
     "Estimate time left at the current playback speed."
   ],
   "subtitles": [
-    "Download accessible text tracks as plain text, SRT or WebVTT."
+    "Download accessible text tracks as plain text, SRT or WebVTT.",
+    "Filter readable captions, choose a line to seek or copy all matching lines with their timestamps.",
+    "Choose two available caption tracks to display together on the video. Adjust the size and minimize the panel. Close to restore the original tracks. No translation is generated."
   ],
   "media-control-panel": [
     "Mute all players and restore their previous mute settings on demand.",
     "List audio and video elements, locate them and copy available source addresses."
   ],
   "persistent-highlighter": [
-    "Drag the palette by its title. It remembers its position on this site. Select text and tap one of six colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages."
+    "Drag the palette by its title. It remembers its position on this site. Select text and tap one of six colors to save it. Repeat without rerunning the bookmarklet. Choose Notes to manage saved passages.",
+    "Review saved passages one at a time with surrounding context. Reveal the text and note or locate the passage on the page.",
+    "Export passages, colors, context and notes to a private JSON file. On the same page, choose a backup and import new entries without replacing existing notes. The site can read imported data."
   ],
   "text-anchor": [
     "Copy a link to selected text using a browser text fragment."
@@ -158,7 +162,9 @@
     "Enable editing for the entire document with designMode. This version stays on until you reload. Print or copy your edits before leaving the page."
   ],
   "heading-map-bookmarklet-install": [
-    "Check for skipped heading levels and hidden headings. Hover over an entry to highlight it on the page."
+    "Check for skipped heading levels and hidden headings. Hover over an entry to highlight it on the page.",
+    "Follow the current heading path while scrolling. Choose a breadcrumb or jump directly from the All headings menu.",
+    "Jump to sections or copy a heading outline with word counts. Turn off Include subsections to count only each heading’s own text."
   ],
   "larger-type": [
     "Decrease inline font sizes by two pixels across the page."
@@ -178,5 +184,43 @@
   ],
   "save-reading-position": [
     "Click once per visit. Silent saves your place as you scroll and jumps back to it on your next visit when you click again. No menus or messages."
+  ],
+  "copy-table": [
+    "Copy comma-separated rows with quoted fields. Formula-like cells get a protective apostrophe.",
+    "Copy a Markdown table with escaped pipes. Choose whether the first row supplies headings.",
+    "Copy rows as JSON objects with unique headings, or turn off headings for arrays of strings."
+  ],
+  "concordance": [
+    "Find complete words or phrases with optional case matching. Choose a result to select the passage.",
+    "Enter a JavaScript pattern without delimiters. Find up to 500 nonempty matches. Requires background workers and stops long searches.",
+    "Enter two or more terms and a word gap. Select a result or copy the matching passages with context."
+  ],
+  "word-frequency": [
+    "Rank phrases of two to five words. Filter the results, include single occurrences or copy the complete filtered ranking.",
+    "Count words in selected or pasted text. Filter or copy the ranking without counting the rest of the article."
+  ],
+  "copy-clean-text": [
+    "Rejoin wrapped lines, clean spacing and preserve paragraphs and lists. A selection copies automatically. Review and adjust the result before pasting.",
+    "Join words split across lines and remove soft hyphens while keeping other line breaks. The selection copies automatically. Check real compounds before pasting."
+  ],
+  "image-gallery": [
+    "Play loaded images once per unique source in each cycle. Change the interval, transition or full-screen setting.",
+    "Start with all unique loaded images stacked in page order. Adjust the width or choose which images to include."
+  ],
+  "page-change-detector": [
+    "Select text in a section or pick an element. Save a snapshot, then compare on demand or every five seconds while open. The site can read saved text.",
+    "Pick elements or enter comma-separated CSS selectors to exclude from a page snapshot. Save and compare in this mode. The site can read saved text."
+  ],
+  "research-clipper": [
+    "Preview, copy or download saved clips for this page as Markdown, including sources and dates. Personal notes are optional.",
+    "Set a title, choose whether to include personal notes and print the saved quotations, sources and dates or save them as a PDF."
+  ],
+  "qr-code-generator": [
+    "Select text before running to generate a QR code. Edit and regenerate if needed. Save PNG downloads the code.",
+    "Type or paste text or a URL and choose Generate. Save the resulting QR code as a PNG. Anyone scanning it can read the content."
+  ],
+  "corner-timer": [
+    "Set focus and break lengths in minutes and the number of focus rounds. Every fourth break is longer. Choose zero rounds to keep cycling. Pause, skip, reset or enable a beep.",
+    "Enter minutes, seconds and a repeat count. Zero repeats runs continuously. Start, pause or skip intervals and optionally beep at each change."
   ]
 }
