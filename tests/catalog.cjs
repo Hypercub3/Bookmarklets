@@ -172,7 +172,10 @@ function checkDetails(file, html, category, title, desc) {
   const field = pattern => unescape(html.match(pattern)?.[1] ?? '');
   assert.equal(field(/<title>([^<]*)</), title+' \u00b7 Bookmarklets',file);
   assert.equal(field(/<h1>([^<]*)</), title,file);
-  assert.equal(field(/<span class="badge">([^<]*)</), category,file);
+  const badge = html.match(/<a class="badge" href="([^"]+)">([^<]*)<\/a>/);
+  assert(badge, file);
+  assert.equal(badge[1], '../index.html#' + parse.slugify(category), file);
+  assert.equal(unescape(badge[2]), category, file);
   assert.equal(field(/<p class="lead">([^<]*)</), desc,file);
   assert.equal(field(/<meta name="description" content="([^"]*)"/), desc,file);
   assert.equal(field(/<a [^>]*id="(?:bm-link|bookmark)"[^>]*>(?:\s*<span>&#9201;<\/span>\s*<span data-name>|\u2726 )?([^<]*)</),title,file);

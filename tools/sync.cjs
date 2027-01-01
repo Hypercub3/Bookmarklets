@@ -26,9 +26,10 @@ function addFavicon(html) {
     html.replace(/<title>/, () => favicon + '\n<title>');
 }
 // Include custom installers and pass the primary path on to all variants.
+const badgeTag = /<(span|a) class="badge"[^>]*>[^<]*<\/\1>/;
 function addFavorite(html, path) {
   const aliases = [...parse.aliases].filter(([,target]) => target === path).map(([old]) => old);
-  const badge = html.match(/<span class="badge">[^<]*<\/span>/)?.[0];
+  const badge = html.match(badgeTag)?.[0];
   if (!badge) throw Error('Missing badge in '+path);
   const block = `<style data-favorite>
 ${favoriteStyle}
@@ -41,7 +42,7 @@ ${favoriteStyle}
 <script data-favorite>
 ${favoriteScript}
 </script>`;
-  return html.replace(/<style data-favorite>[^]*?<\/script>|<span class="badge">[^<]*<\/span>/, () => block);
+  return html.replace(new RegExp('<style data-favorite>[^]*?</script>|' + badgeTag.source), () => block);
 }
 
 const descriptions = require('./versions.json');
@@ -52,10 +53,12 @@ fs.mkdirSync(path.join(root,'Versions'),{recursive:true});
 function syncDetails(html, {title, desc}, category) {
   const name = escape(title);
   const lead = escape(desc);
+  const slug = parse.slugify(category);
+  const href = slug ? '../index.html#'+slug : '../index.html';
   return html
     .replace(/<title>.*?<\/title>/, () => '<title>'+name+' \u00b7 Bookmarklets</title>')
     .replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="'+lead+'">')
-    .replace(/<span class="badge">[^<]*<\/span>/, () => '<span class="badge">'+escape(category)+'</span>')
+    .replace(badgeTag, () => '<a class="badge" href="'+href+'">'+escape(category)+'</a>')
     .replace(/<h1>[^<]*<\/h1>/, () => '<h1>'+name+'</h1>')
     .replace(/<p class="lead">[^]*?<\/p>/, () => '<p class="lead">'+lead+'</p>')
     .replace(/(<a [^>]*id="bm-link"[^>]*>)[^<]*<\/a>/, (_,open) => open+name+'</a>')
